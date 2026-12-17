@@ -1,0 +1,35 @@
+const API_BASE = '/api';
+
+async function request(path, options = {}) {
+  const res = await fetch(`${API_BASE}${path}`, {
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    ...options
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || `Request failed (${res.status})`);
+  }
+  return data;
+}
+
+export const api = {
+  getHealth: () => request('/health'),
+  getUniversities: () => request('/universities'),
+  getCourses: (universityId) => request(`/universities/${encodeURIComponent(universityId)}/courses`),
+  getUnits: (courseId) => request(`/courses/${encodeURIComponent(courseId)}/units`),
+  getUnitProducts: (unitId) => request(`/units/${encodeURIComponent(unitId)}/products`),
+  generateStudyGuide: (unitId, candidateName = '', cohortLabel = '') =>
+    request(`/generate/study-guide/${encodeURIComponent(unitId)}?candidateName=${encodeURIComponent(candidateName)}&cohortLabel=${encodeURIComponent(cohortLabel)}`),
+  generateExamSet: (unitId, setLetter = 'A', candidateName = '', cohortLabel = '') =>
+    request(`/generate/exam-set/${encodeURIComponent(unitId)}/${encodeURIComponent(setLetter)}?candidateName=${encodeURIComponent(candidateName)}&cohortLabel=${encodeURIComponent(cohortLabel)}`),
+  validatePromo: (code) => request('/promo/validate', { method: 'POST', body: JSON.stringify({ code }) }),
+  createOrder: (payload) => request('/orders', { method: 'POST', body: JSON.stringify(payload) }),
+  getOrders: (email = '') => request(`/orders${email ? `?email=${encodeURIComponent(email)}` : ''}`),
+  // Admin CRUD
+  createUniversity: (payload) => request('/admin/universities', { method: 'POST', body: JSON.stringify(payload) }),
+  deleteUniversity: (id) => request(`/admin/universities/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  createCourse: (payload) => request('/admin/courses', { method: 'POST', body: JSON.stringify(payload) }),
+  deleteCourse: (id) => request(`/admin/courses/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  createUnit: (payload) => request('/admin/units', { method: 'POST', body: JSON.stringify(payload) }),
+  deleteUnit: (id) => request(`/admin/units/${encodeURIComponent(id)}`, { method: 'DELETE' })
+};

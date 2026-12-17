@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: nursingexamguides
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    # To persist new SQLite orders and Admin Curriculum edits across redeploys,
+    # upgrade plan to "starter" ($7/mo) and uncomment the disk block below:
+    # disk:
+    #   name: nursingexamguides-sqlite
+    #   mountPath: /app/data
+    #   sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: DATA_DIR
+        value: /app/data
+      - key: APP_URL
+        value: https://nursingexamguides.com
+      - key: WWW_URL
+        value: https://www.nursingexamguides.com
+      - key: CANONICAL_HOST
+        value: nursingexamguides.com
+      - key: SUPPORT_EMAIL
+        value: support@nursingexamguides.com
+      - key: ALLOWED_ORIGINS
+        value: https://nursingexamguides.com,https://www.nursingexamguides.com
+      - key: AUTH_CALLBACK_URL
+        value: https://nursingexamguides.com/api/auth/callback
+      - key: PAYMENT_SUCCESS_URL
+        value: https://nursingexamguides.com/?checkout=success
+      - key: PAYMENT_CANCEL_URL
+        value: https://nursingexamguides.com/?checkout=cancelled

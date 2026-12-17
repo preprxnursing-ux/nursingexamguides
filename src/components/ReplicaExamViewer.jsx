@@ -1,0 +1,550 @@
+import React, { useEffect, useState } from 'react';
+import { Printer, Download, BookOpen, CheckSquare, Clock, Award, RotateCcw, FileCheck2 } from 'lucide-react';
+import { api } from '../api.js';
+
+export default function ReplicaExamViewer({
+  unitId,
+  initialMode = 'set',
+  initialSetLetter = 'A',
+  isPurchased = false,
+  onAddBundleToCart
+}) {
+  const [docMode, setDocMode] = useState(initialMode); // 'guide' | 'set'
+  const [setLetter, setSetLetter] = useState(initialSetLetter);
+  const [examMode, setExamMode] = useState('audit'); // 'audit' | 'proctored'
+  const [candidateName, setCandidateName] = useState('Jordan Taylor, SN');
+  const [cohortLabel, setCohortLabel] = useState('Cohort 2026');
+  const [payload, setPayload] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  // Interactive Proctored Sitting Simulator state
+  const [answers, setAnswers] = useState({}); // { [questionNumber]: ['A', ...] }
+  const [submitted, setSubmitted] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(45 * 60);
+
+  useEffect(() => {
+    setDocMode(initialMode);
+  }, [initialMode]);
+
+  useEffect(() => {
+    setSetLetter(initialSetLetter);
+  }, [initialSetLetter]);
+
+  useEffect(() => {
+    if (!unitId) return;
+    let cancelled = false;
+    setLoading(true);
+    setError('');
+    setAnswers({});
+    setSubmitted(false);
+    setSecondsLeft(45 * 60);
+
+    const loader = docMode === 'guide'
+      ? api.generateStudyGuide(unitId, candidateName, cohortLabel)
+      : api.generateExamSet(unitId, setLetter, candidateName, cohortLabel);
+
+    loader
+      .then((data) => {
+        if (!cancelled) setPayload(data);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => { cancelled = true; };
+  }, [unitId, docMode, setLetter]);
+
+  // Countdown timer in Proctored Sitting Mode
+  useEffect(() => {
+    if (docMode !== 'set' || examMode !== 'proctored' || submitted) return;
+    const timer = setInterval(() => {
+      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [docMode, examMode, submitted]);
+
+  const toggleAnswer = (qNum, optKey, type) => {
+    if (examMode !== 'proctored' || submitted) return;
+    setAnswers((prev) => {
+      const current = prev[qNum] || [];
+      if (type === 'single') {
+        return { ...prev, [qNum]: [optKey] };
+      }
+      const next = current.includes(optKey)
+        ? current.filter((k) => k !== optKey)
+        : [...current, optKey].sort();
+      return { ...prev, [qNum]: next };
+    });
+  };
+
+  const computeScore = () => {
+    if (!payload || !payload.items) return { correct: 0, total: 25, pct: 0 };
+    let correct = 0;
+    for (const item of payload.items) {
+      const userAns = [...(answers[item.questionNumber] || [])].sort().join(',');
+      const truth = [...item.correctKeys].sort().join(',');
+      if (userAns === truth) correct++;
+    }
+    return {
+      correct,
+      total: payload.items.length,
+      pct: Math.round((correct / payload.items.length) * 100)
+    };
+  };
+
+  const formatTimer = (sec) => {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  };
+
+  if (!unitId) {
+    return (
+      <div className="container page-section">
+        <div className="selector-panel" style={{ textAlign: 'center', padding: 48 }}>
+          <FileCheck2 size={40} color="#0b2545" />
+          <h2 style={{ margin: '12px 0 6px', color: '#0b2545' }}>School-Specific Replica Exam Engine</h2>
+          <p style={{ color: '#64748b', maxWidth: 560, margin: '0 auto 18px' }}>
+            Use the 3-Step Cascading Selector on the Storefront or Catalog page to select any University, Course Code, and Course Unit to launch its authentic proctored replica template.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const u = payload?.university;
+  const c = payload?.course;
+  const unit = payload?.unit;
+  const isSerif = u?.font_style?.includes('serif');
+  const scoreSummary = submitted ? computeScore() : null;
+  const showAuditBoxes = examMode === 'audit' || submitted;
+  const exportUrl = `/api/export/html/${docMode === 'guide' ? 'guide' : 'set'}/${encodeURIComponent(unitId)}?setLetter=${encodeURIComponent(setLetter)}&candidateName=${encodeURIComponent(candidateName)}&cohortLabel=${encodeURIComponent(cohortLabel)}`;
+
+  return (
+    <div className="container page-section">
+      {/* Interactive Toolbar (Hidden in PDF Print) */}
+      <div className="replica-controls no-print">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <button
+            className={docMode === 'guide' ? 'btn-primary' : 'btn-secondary'}
+            onClick={() => setDocMode('guide')}
+          >
+            <BookOpen size={15} /> Blended Master Study Guide
+          </button>
+          <button
+            className={docMode === 'set' ? 'btn-primary' : 'btn-secondary'}
+            onClick={() => setDocMode('set')}
+          >
+            <CheckSquare size={15} /> Post-Exam Sets A–G
+          </button>
+
+          {docMode === 'set' && (
+            <div style={{ display: 'inline-flex', gap: 4, marginLeft: 6 }}>
+              {['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((letter) => (
+                <button
+                  key={letter}
+                  className={`set-pill-btn ${setLetter === letter ? 'selected' : ''}`}
+                  onClick={() => setSetLetter(letter)}
+                >
+                  {letter}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          {docMode === 'set' && (
+            <>
+              <button
+                className={examMode === 'audit' ? 'btn-primary' : 'btn-secondary'}
+                onClick={() => { setExamMode('audit'); setSubmitted(false); }}
+              >
+                Post-Exam Audit View
+              </button>
+              <button
+                className={examMode === 'proctored' ? 'btn-gold' : 'btn-secondary'}
+                onClick={() => { setExamMode('proctored'); setSubmitted(false); setAnswers({}); setSecondsLeft(45 * 60); }}
+              >
+                <Clock size={14} /> Sitting Exam Simulator
+              </button>
+            </>
+          )}
+
+          <button className="btn-secondary" onClick={() => window.print()}>
+            <Printer size={15} /> Print / Export PDF
+          </button>
+          <a className="btn-secondary" href={exportUrl} style={{ textDecoration: 'none' }}>
+            <Download size={15} /> Download Replica HTML
+          </a>
+        </div>
+      </div>
+
+      {/* Candidate Personalization Strip & Proctored Timer Bar */}
+      <div className="replica-controls no-print" style={{ padding: '10px 18px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+          <label style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>
+            Candidate Name:
+            <input
+              className="input-field"
+              style={{ width: 190, marginLeft: 8, padding: '5px 9px' }}
+              value={candidateName}
+              onChange={(e) => setCandidateName(e.target.value)}
+            />
+          </label>
+          <label style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>
+            Cohort / Term:
+            <input
+              className="input-field"
+              style={{ width: 140, marginLeft: 8, padding: '5px 9px' }}
+              value={cohortLabel}
+              onChange={(e) => setCohortLabel(e.target.value)}
+            />
+          </label>
+          <span style={{ fontSize: 12, color: isPurchased ? '#15803d' : '#0b2545', fontWeight: 700 }}>
+            {isPurchased ? 'Full Purchased Access Unlocked' : 'Interactive Storefront Preview (All 25 Items & Rationales Active)'}
+          </span>
+        </div>
+
+        {docMode === 'set' && examMode === 'proctored' && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ fontWeight: 800, fontSize: 14, color: secondsLeft < 300 ? '#b91c1c' : '#0b2545' }}>
+              <Clock size={14} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+              {formatTimer(secondsLeft)}
+            </span>
+            {!submitted ? (
+              <button className="btn-primary" onClick={() => setSubmitted(true)}>
+                Submit Sitting Exam
+              </button>
+            ) : (
+              <button className="btn-secondary" onClick={() => { setSubmitted(false); setAnswers({}); setSecondsLeft(45 * 60); }}>
+                <RotateCcw size={14} /> Retake Set {setLetter}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {submitted && scoreSummary && (
+        <div
+          className="replica-controls no-print"
+          style={{
+            background: scoreSummary.pct >= 78 ? '#ecfdf5' : '#fef2f2',
+            borderColor: scoreSummary.pct >= 78 ? '#10b981' : '#ef4444'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Award size={22} color={scoreSummary.pct >= 78 ? '#047857' : '#b91c1c'} />
+            <div>
+              <strong style={{ fontSize: 15 }}>
+                Sitting Exam Score: {scoreSummary.correct} / {scoreSummary.total} ({scoreSummary.pct}%)
+              </strong>
+              <div style={{ fontSize: 12.5, color: '#334155' }}>
+                {scoreSummary.pct >= 78
+                  ? 'Benchmark Met (≥ 78%) — Post-Examination Distractor Audit Boxes unlocked below for every question.'
+                  : 'Below 78% Institutional Benchmark — Review all shaded Post-Examination Distractor Audit Boxes below.'}
+              </div>
+            </div>
+          </div>
+          {onAddBundleToCart && !isPurchased && (
+            <button className="btn-gold" onClick={() => onAddBundleToCart(unitId)}>
+              Unlock Complete Unit Mastery Bundle
+            </button>
+          )}
+        </div>
+      )}
+
+      {loading && (
+        <div className="replica-paper" style={{ padding: 48, textAlign: 'center', fontWeight: 600 }}>
+          Rendering {docMode === 'guide' ? 'Blended Master Study Guide' : `Post-Examination Set ${setLetter}`} inside school replica template...
+        </div>
+      )}
+
+      {error && (
+        <div className="replica-paper" style={{ padding: 32, color: '#b91c1c', fontWeight: 700 }}>
+          {error}
+        </div>
+      )}
+
+      {/* ==================== AUTHENTIC SCHOOL REPLICA TEMPLATE ==================== */}
+      {payload && !loading && (
+        <div className={`replica-paper ${isSerif ? 'font-serif' : 'font-sans'}`}>
+          {/* School-Specific Banner */}
+          <div
+            className="replica-banner"
+            style={{
+              background: u.primary_color,
+              borderBottom: `5px solid ${u.accent_color}`
+            }}
+          >
+            <div>
+              <h1 className="replica-school-title">{u.name}</h1>
+              <p className="replica-school-sub">{u.header_subtitle} &bull; {u.exam_platform}</p>
+            </div>
+            <span className="replica-doc-pill" style={{ background: u.accent_color }}>
+              {docMode === 'guide' ? 'Blended Master Study Guide' : `Post-Exam Set ${payload.setLetter} (${payload.totalQuestions} Qs • ${payload.sataCount} SATA)`}
+            </span>
+          </div>
+
+          {/* Candidate Metadata Strip */}
+          <div className="candidate-strip" style={{ background: u.surface_color }}>
+            <div>
+              <label style={{ color: u.primary_color }}>Program Track &amp; Course</label>
+              <strong>{c.code} ({c.program_track})</strong>
+            </div>
+            <div>
+              <label style={{ color: u.primary_color }}>Exam Module / Unit</label>
+              <strong>{unit.title}</strong>
+            </div>
+            <div>
+              <label style={{ color: u.primary_color }}>Candidate / Cohort</label>
+              <strong>{candidateName} ({cohortLabel})</strong>
+            </div>
+            <div>
+              <label style={{ color: u.primary_color }}>Blueprint Code / Date</label>
+              <strong>{payload.candidateMeta.documentCode} &bull; {payload.candidateMeta.examDate}</strong>
+            </div>
+          </div>
+
+          <div className="replica-body">
+            {/* School-Specific Rubric / Competency Grid */}
+            <div className="rubric-panel">
+              <div className="rubric-bar" style={{ background: u.secondary_color }}>
+                {u.rubric_title}
+              </div>
+              <table className="clinical-table">
+                <thead>
+                  <tr style={{ background: u.surface_color, color: u.primary_color }}>
+                    {payload.rubric.columns.map((col, idx) => (
+                      <th key={idx}>{col}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {payload.rubric.rows.map((row, rIdx) => (
+                    <tr key={rIdx}>
+                      {row.map((cell, cIdx) => (
+                        <td key={cIdx} dangerouslySetInnerHTML={{ __html: cell }} />
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* BLENDED STUDY GUIDE RENDERER */}
+            {docMode === 'guide' && payload.sections && (
+              <>
+                <section className="replica-guide-card">
+                  <h2 className="guide-section-title" style={{ color: u.primary_color }}>
+                    I. Pathophysiology &amp; Bedside Clinical Mechanics
+                  </h2>
+                  <p style={{ fontWeight: 700, fontSize: 13.5, color: u.secondary_color, margin: '0 0 10px' }}>
+                    {payload.sections.unitFocusHeader}
+                  </p>
+                  <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 8 }}>
+                    {payload.sections.pathophysiology.map((para, idx) => (
+                      <li key={idx} dangerouslySetInnerHTML={{ __html: para }} />
+                    ))}
+                  </ul>
+                </section>
+
+                <section className="replica-guide-card">
+                  <h2 className="guide-section-title" style={{ color: u.primary_color }}>
+                    II. Pharmacology &amp; Hold-Limit Safety Matrix
+                  </h2>
+                  <table className="clinical-table">
+                    <thead>
+                      <tr style={{ background: u.surface_color, color: u.primary_color }}>
+                        <th>Medication</th>
+                        <th>Class</th>
+                        <th>Hold Parameter / Contraindication</th>
+                        <th>Rescue / Antidote</th>
+                        <th>Priority Bedside Cue</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {payload.sections.holdLimits.map((row, idx) => (
+                        <tr key={idx}>
+                          <td><strong>{row.drug}</strong></td>
+                          <td>{row.className}</td>
+                          <td dangerouslySetInnerHTML={{ __html: row.holdLimit }} />
+                          <td dangerouslySetInnerHTML={{ __html: row.rescue }} />
+                          <td dangerouslySetInnerHTML={{ __html: row.cue }} />
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+
+                <section className="replica-guide-card">
+                  <h2 className="guide-section-title" style={{ color: u.primary_color }}>
+                    III. {payload.sections.comparisonMatrix.title}
+                  </h2>
+                  <table className="clinical-table">
+                    <thead>
+                      <tr style={{ background: u.surface_color, color: u.primary_color }}>
+                        {payload.sections.comparisonMatrix.headers.map((h, i) => (
+                          <th key={i}>{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {payload.sections.comparisonMatrix.rows.map((r, rIdx) => (
+                        <tr key={rIdx}>
+                          {r.map((cell, cIdx) => (
+                            <td key={cIdx} dangerouslySetInnerHTML={{ __html: cell }} />
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+
+                <section className="replica-guide-card">
+                  <h2 className="guide-section-title" style={{ color: u.primary_color }}>
+                    IV. Bedside Priority Algorithm &amp; Clinical Cue Callouts
+                  </h2>
+                  <ol style={{ margin: '0 0 12px', paddingLeft: 20, display: 'grid', gap: 6 }}>
+                    {payload.sections.priorityAlgorithm.map((step, idx) => (
+                      <li key={idx} dangerouslySetInnerHTML={{ __html: step }} />
+                    ))}
+                  </ol>
+                  {payload.sections.clinicalCueCallouts.map((cue, idx) => (
+                    <div key={idx} className="cue-callout-box" dangerouslySetInnerHTML={{ __html: cue }} />
+                  ))}
+                </section>
+              </>
+            )}
+
+            {/* POST-EXAMINATION ANALYSIS REVIEW SET RENDERER (25 ITEMS, 5-6 SATA) */}
+            {docMode === 'set' && payload.items && (
+              <>
+                <div
+                  style={{
+                    background: u.surface_color,
+                    borderLeft: `4px solid ${u.primary_color}`,
+                    padding: '10px 14px',
+                    borderRadius: 6,
+                    marginBottom: 16,
+                    fontSize: 13,
+                    fontWeight: 600
+                  }}
+                >
+                  {payload.setLabel} &bull; {payload.totalQuestions} Proctored Items ({payload.sataCount} SATA Items) &bull; Critical patient cues, abnormal labs, vital signs &amp; hold limits highlighted in yellow.
+                </div>
+
+                {payload.items.map((item) => {
+                  const selectedKeys = answers[item.questionNumber] || [];
+
+                  return (
+                    <article key={`${payload.setLetter}-${item.questionNumber}`} className="replica-question-card">
+                      <div className="q-meta-bar">
+                        <strong style={{ color: u.primary_color, fontSize: 14 }}>
+                          Question {item.questionNumber} of {payload.totalQuestions}
+                        </strong>
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                          <span className={`q-type-badge ${item.type === 'sata' ? 'q-type-sata' : 'q-type-sba'}`}>
+                            {item.type === 'sata' ? 'SATA — Select All That Apply' : 'Single Best Answer'}
+                          </span>
+                          <span className="q-type-badge q-type-sba">{item.ncjmm}</span>
+                        </div>
+                      </div>
+
+                      <div
+                        className="q-cues-bar"
+                        style={{ borderLeft: `3px solid ${u.accent_color}` }}
+                      >
+                        <strong>Patient Cues: </strong>
+                        <span dangerouslySetInnerHTML={{ __html: item.cues }} />
+                      </div>
+
+                      <div className="q-stem-text" dangerouslySetInnerHTML={{ __html: item.stem }} />
+
+                      <div className="q-options-stack">
+                        {item.options.map((opt) => {
+                          const isSelected = selectedKeys.includes(opt.key);
+                          const isCorrect = item.correctKeys.includes(opt.key);
+
+                          let cls = 'q-option-item';
+                          if (showAuditBoxes) {
+                            if (isCorrect) cls += ' correct-revealed';
+                            else if (isSelected && !isCorrect) cls += ' wrong-revealed';
+                          } else if (isSelected) {
+                            cls += ' selected';
+                          }
+
+                          return (
+                            <button
+                              type="button"
+                              key={opt.key}
+                              className={cls}
+                              onClick={() => toggleAnswer(item.questionNumber, opt.key, item.type)}
+                            >
+                              <span style={{ fontWeight: 800, color: u.primary_color, minWidth: 22 }}>
+                                {item.type === 'sata' ? (isSelected || (showAuditBoxes && isCorrect) ? '☑' : '☐') : ''} {opt.key}.
+                              </span>
+                              <span>{opt.text}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* Shaded 4-Part Post-Examination Analysis & Distractor Audit Box */}
+                      {showAuditBoxes && (
+                        <div
+                          className="audit-box"
+                          style={{
+                            background: u.surface_color,
+                            borderLeft: `4px solid ${u.primary_color}`
+                          }}
+                        >
+                          <div className="audit-box-header" style={{ color: u.primary_color }}>
+                            Post-Examination Analysis &amp; Distractor Audit Box
+                          </div>
+
+                          <p style={{ margin: '0 0 6px' }}>
+                            <strong>1. Correct Answer:</strong> {item.correctAnswerSummary}
+                          </p>
+
+                          <p style={{ margin: '0 0 6px' }}>
+                            <strong>2. Pathophysiology &amp; Priority Clinical Rationale (Why This Comes First): </strong>
+                            <span dangerouslySetInnerHTML={{ __html: item.pathoRationale }} />
+                          </p>
+
+                          <div>
+                            <strong>3. Option-by-Option Distractor Trap Analysis (Why Every Wrong Option Is Unsafe/Premature):</strong>
+                            <ul className="audit-sublist">
+                              {item.options.map((opt) => (
+                                <li key={opt.key}>
+                                  <strong>Option {opt.key}:</strong>{' '}
+                                  <span dangerouslySetInnerHTML={{ __html: item.distractorAudit[opt.key] || '' }} />
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="mastery-rule-line" style={{ color: u.primary_color }}>
+                            <strong>4. Unit Mastery Rule:</strong> {item.masteryRule}
+                          </div>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </>
+            )}
+          </div>
+
+          <footer className="replica-watermark">
+            {u.watermark_text} &bull; Official Institutional Sitting-Exam Replica Template &bull; Support: support@nursingexamguides.com &bull; Doc ID: {payload.candidateMeta.documentCode}
+          </footer>
+        </div>
+      )}
+    </div>
+  );
+}

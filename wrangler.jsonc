@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nursingexamguides",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/robots.txt",
+      "/sitemap.xml"
+    ]
+  },
+  "vars": {
+    "APP_URL": "https://nursingexamguides.com",
+    "WWW_URL": "https://www.nursingexamguides.com",
+    "CANONICAL_HOST": "nursingexamguides.com",
+    "SUPPORT_EMAIL": "support@nursingexamguides.com",
+    "ALLOWED_ORIGINS": "https://nursingexamguides.com,https://www.nursingexamguides.com",
+    "AUTH_CALLBACK_URL": "https://nursingexamguides.com/api/auth/callback",
+    "PAYMENT_SUCCESS_URL": "https://nursingexamguides.com/?checkout=success",
+    "PAYMENT_CANCEL_URL": "https://nursingexamguides.com/?checkout=cancelled"
+  }
+  // Optional: To persist orders & Admin Curriculum edits permanently on Cloudflare D1:
+  // 1. Run: npx wrangler d1 create nursingexamguides-db
+  // 2. Run: npx wrangler d1 execute nursingexamguides-db --remote --file=./d1/schema.sql
+  // 3. Uncomment and fill in your database_id below:
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "nursingexamguides-db",
+  //     "database_id": "<YOUR_D1_DATABASE_ID>"
+  //   }
+  // ]
+}
