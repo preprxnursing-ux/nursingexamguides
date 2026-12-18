@@ -179,27 +179,29 @@ export default function SchoolsShowcase({
 
   return (
     <section id="all-schools-section" className="schools-section">
-      <div className="section-heading">
-        <div>
-          <h2>All Nursing Schools &amp; Exam Boards Together</h2>
-          <p>
-            Select your institution below to open its official course catalog, unit blueprints, Blended Study Guides, and Post-Exam Sets A–G.
-          </p>
-        </div>
-      </div>
+      <div className="schools-showcase-frame-3d">
+        <div className="schools-showcase-bevel-3d">
+          <div className="schools-showcase-tray-3d">
+            <h2 className="schools-showcase-title-3d">All Nursing Schools &amp; Exam Boards Together</h2>
+            <p className="schools-showcase-sub-3d">
+              Select your institution below to open its official course catalog, unit blueprints, Blended Study Guides, and Post-Exam Sets A–G.
+            </p>
 
-      {/* Track Filter Pills */}
-      <div className="track-filter-bar" role="group" aria-label="Filter schools by program track">
-        {TRACK_FILTERS.map((track) => (
-          <button
-            key={track}
-            type="button"
-            className={`track-filter-pill ${activeTrack === track ? 'active' : ''}`}
-            onClick={() => onSelectTrack(track)}
-          >
-            {track === 'ALL' ? `All Institutions (${universities.length})` : track}
-          </button>
-        ))}
+            {/* Recessed Tactile 3D Keycap Track Filter Bar */}
+            <div className="track-filter-tray-3d" role="group" aria-label="Filter schools by program track">
+              {TRACK_FILTERS.map((track) => (
+                <button
+                  key={track}
+                  type="button"
+                  className={`track-keycap-3d ${activeTrack === track ? 'active' : ''}`}
+                  onClick={() => onSelectTrack(track)}
+                >
+                  {track === 'ALL' ? `All Institutions (${universities.length})` : track}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       {filteredUniversities.length === 0 ? (
