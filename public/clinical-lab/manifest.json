@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T21:57:54.683Z",
+  "syncedAt": "2026-12-18T22:06:55.725Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 22,
+  "totalAssets": 64,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -14,6 +14,49 @@
     "zoomClarityNote": "Keep medical grids, ECG calipers, and syringe tick marks at >=1200px width (or vector SVG) and compress rasters to WebP q=88 so mobile zoom stays sharp and payload stays small."
   },
   "items": [
+    {
+      "id": "anatomy-patho-abdominal-aorta-major-branches",
+      "key": "local:anatomy-patho/abdominal-aorta-major-branches.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/abdominal-aorta-major-branches.webp",
+      "url": "/clinical-lab/anatomy-patho/abdominal-aorta-major-branches.webp",
+      "title": "Abdominal Aorta Major Branches (Celiac, SMA, Renal & Common Iliacs)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Systemic arterial tree labeling celiac trunk, superior mesenteric artery (SMA), bilateral renal arteries, abdominal aorta, and left/right common iliac bifurcations.",
+      "altText": "Arterial diagram of the torso labeling thoracic aorta, celiac artery, superior mesenteric artery, renal arteries, abdominal aorta, and common iliac arteries",
+      "rationaleVisualCue": "Trace <mark>suprarenal celiac/SMA branches versus infrarenal aortic bifurcation</mark> when monitoring urine output and pedal pulses after AAA repair.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 60854,
+      "sizeKB": 59.4,
+      "dimensions": {
+        "width": 353,
+        "height": 319
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:47.248Z"
+    },
     {
       "id": "anatomy-patho-abdominal-cavity-anterior-viscera",
       "key": "local:anatomy-patho/abdominal-cavity-anterior-viscera.webp",
@@ -99,6 +142,135 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:39.810Z"
+    },
+    {
+      "id": "anatomy-patho-adrenal-cortex-medulla-histology",
+      "key": "local:anatomy-patho/adrenal-cortex-medulla-histology.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/adrenal-cortex-medulla-histology.webp",
+      "url": "/clinical-lab/anatomy-patho/adrenal-cortex-medulla-histology.webp",
+      "title": "Adrenal Gland Cross-Section: Outer Cortex vs. Inner Medulla",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Histological cutaway distinguishing outer steroid-producing Adrenal Cortex from central catecholamine-secreting Adrenal Medulla.",
+      "altText": "Cross-sectional diagram of an adrenal gland labeling outer Cortex and inner Medulla",
+      "rationaleVisualCue": "Remember <mark>Never palpate abdomen in suspected pheochromocytoma (medulla tumor)</mark> to avoid triggering lethal catecholamine hypertensive crisis.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 75652,
+      "sizeKB": 73.9,
+      "dimensions": {
+        "width": 474,
+        "height": 355
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:52.197Z"
+    },
+    {
+      "id": "anatomy-patho-adrenal-glands-superior-renal-poles",
+      "key": "local:anatomy-patho/adrenal-glands-superior-renal-poles.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/adrenal-glands-superior-renal-poles.webp",
+      "url": "/clinical-lab/anatomy-patho/adrenal-glands-superior-renal-poles.webp",
+      "title": "Suprarenal (Adrenal) Glands Positioned on Superior Renal Poles",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Bilaterally paired adrenal glands resting atop the superior poles of the right and left kidneys adjacent to renal hilum vessels.",
+      "altText": "Diagram of right and left kidneys with yellow adrenal glands resting on the superior poles",
+      "rationaleVisualCue": "Connect <mark>adrenal cortex (cortisol/aldosterone) and medulla (catecholamines)</mark> with Addisonian shock, Cushing hypertension, and pheochromocytoma crises.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 26546,
+      "sizeKB": 25.9,
+      "dimensions": {
+        "width": 244,
+        "height": 276
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:51.800Z"
+    },
+    {
+      "id": "anatomy-patho-ampulla-of-vater-duodenal-papilla",
+      "key": "local:anatomy-patho/ampulla-of-vater-duodenal-papilla.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/ampulla-of-vater-duodenal-papilla.webp",
+      "url": "/clinical-lab/anatomy-patho/ampulla-of-vater-duodenal-papilla.webp",
+      "title": "Ampulla of Vater (Hepatopancreatic Union) & Accessory Duct",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Detailed anatomical cutaway showing the common bile duct and main pancreatic duct converging at the Ampulla of Vater inside the descending duodenum.",
+      "altText": "Detailed anatomical cutaway labeling Common bile duct, Pancreatic duct, Accessory pancreatic duct, Ampulla of Vater, Duodenum, Head and Tail of pancreas",
+      "rationaleVisualCue": "Explain <mark>ERCP post-procedure pancreatitis risk</mark> where cannulation/edema at the Ampulla of Vater blocks pancreatic enzyme outflow.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 132750,
+      "sizeKB": 129.6,
+      "dimensions": {
+        "width": 536,
+        "height": 334
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:51.382Z"
     },
     {
       "id": "anatomy-patho-anatomical-body-planes-overview",
@@ -230,6 +402,92 @@
       "updatedAt": "2026-12-18T21:51:36.040Z"
     },
     {
+      "id": "anatomy-patho-ascending-colon-retroperitoneal-path",
+      "key": "local:anatomy-patho/ascending-colon-retroperitoneal-path.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/ascending-colon-retroperitoneal-path.webp",
+      "url": "/clinical-lab/anatomy-patho/ascending-colon-retroperitoneal-path.webp",
+      "title": "Ascending Colon (Retroperitoneal RLQ Path to Hepatic Flexure)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Targeted torso overlay shading the retroperitoneal ascending colon rising from the RLQ cecum to the right hepatic flexure.",
+      "altText": "Line diagram highlighting the Ascending Colon shaded brown along the right abdomen",
+      "rationaleVisualCue": "Identify <mark>right-sided ascending colon trajectory</mark> as a retroperitoneal segment absorbing water and electrolytes.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 31136,
+      "sizeKB": 30.4,
+      "dimensions": {
+        "width": 350,
+        "height": 378
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:49.602Z"
+    },
+    {
+      "id": "anatomy-patho-biliary-tree-pancreatic-duct-anatomy",
+      "key": "local:anatomy-patho/biliary-tree-pancreatic-duct-anatomy.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/biliary-tree-pancreatic-duct-anatomy.webp",
+      "url": "/clinical-lab/anatomy-patho/biliary-tree-pancreatic-duct-anatomy.webp",
+      "title": "Biliary System & Pancreatic Duct Tree (Hepatic, Cystic & Common Bile Ducts)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Color schematic labeling Right/Left Hepatic Ducts, Common Hepatic Duct, Gallbladder, Cystic Duct, Common Bile Duct, Pancreatic Duct, Pancreas, Stomach, and Duodenum.",
+      "altText": "Diagram of biliary system labeling liver, gallbladder, right/left hepatic ducts, cystic duct, common hepatic duct, common bile duct, pancreatic duct, pancreas, stomach, and duodenum",
+      "rationaleVisualCue": "Trace <mark>gallstone impaction at cystic duct (biliary colic) vs. common bile/pancreatic duct (obstructive jaundice + gallstone pancreatitis)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 31040,
+      "sizeKB": 30.3,
+      "dimensions": {
+        "width": 530,
+        "height": 390
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:50.235Z"
+    },
+    {
       "id": "anatomy-patho-body-habitus-four-types-comparison",
       "key": "local:anatomy-patho/body-habitus-four-types-comparison.webp",
       "sourceType": "local-image",
@@ -271,6 +529,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:40.681Z"
+    },
+    {
+      "id": "anatomy-patho-cecum-ileocecal-valve-appendix",
+      "key": "local:anatomy-patho/cecum-ileocecal-valve-appendix.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cecum-ileocecal-valve-appendix.webp",
+      "url": "/clinical-lab/anatomy-patho/cecum-ileocecal-valve-appendix.webp",
+      "title": "Cecum, Ileocecal Valve & Vermiform Appendix Landmark",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Highlighted schematic isolating the cecum below the ileocecal valve in the RLQ with the appendix projecting 1–2 cm inferiorly.",
+      "altText": "Diagram highlighting the cecum pouch, ileocecal valve, appendix, ascending colon, descending colon, sigmoid colon, rectum, and anus",
+      "rationaleVisualCue": "Recognize <mark>RLQ ileocecal valve & appendix at McBurney point</mark> and note why <mark>cecal volvulus or appendiceal rupture</mark> causes acute RLQ guarding.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 57076,
+      "sizeKB": 55.7,
+      "dimensions": {
+        "width": 410,
+        "height": 380
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:49.534Z"
     },
     {
       "id": "anatomy-patho-cephalad-caudad-directional-axes",
@@ -316,6 +617,49 @@
       "updatedAt": "2026-12-18T21:51:36.202Z"
     },
     {
+      "id": "anatomy-patho-colon-hepatic-splenic-flexures",
+      "key": "local:anatomy-patho/colon-hepatic-splenic-flexures.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/colon-hepatic-splenic-flexures.webp",
+      "url": "/clinical-lab/anatomy-patho/colon-hepatic-splenic-flexures.webp",
+      "title": "Colonic Flexures Overview (Hepatic Flexure vs. Splenic Flexure)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Complete large bowel outline marking the right Hepatic Flexure (under liver) and higher left Splenic Flexure (adjacent to spleen) framing the transverse colon.",
+      "altText": "Line drawing of the large bowel labeling Cecum, Appendix, Ascending Colon, Hepatic Flexure, Transverse Colon, Splenic Flexure, Descending Colon, Sigmoid Colon, and Rectum",
+      "rationaleVisualCue": "Verify <mark>splenic flexure sits higher in LUQ than hepatic flexure in RUQ</mark> when assessing trapped colonic gas pain or colonoscopy landmarks.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 78616,
+      "sizeKB": 76.8,
+      "dimensions": {
+        "width": 515,
+        "height": 347
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:50.003Z"
+    },
+    {
       "id": "anatomy-patho-coronal-frontal-plane-ventral-dorsal",
       "key": "local:anatomy-patho/coronal-frontal-plane-ventral-dorsal.webp",
       "sourceType": "local-image",
@@ -357,6 +701,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:38.246Z"
+    },
+    {
+      "id": "anatomy-patho-descending-colon-retroperitoneal-path",
+      "key": "local:anatomy-patho/descending-colon-retroperitoneal-path.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/descending-colon-retroperitoneal-path.webp",
+      "url": "/clinical-lab/anatomy-patho/descending-colon-retroperitoneal-path.webp",
+      "title": "Descending Colon (Retroperitoneal Left Posterior Path)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Targeted torso diagram shading the retroperitoneal descending colon extending inferiorly from the splenic flexure to the left pelvic brim.",
+      "altText": "Anatomical outline shading the Descending Colon brown along the left flank",
+      "rationaleVisualCue": "Predict <mark>left-sided descending colostomy output is formed stool</mark>, suitable for scheduled colostomy irrigation protocols.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 28354,
+      "sizeKB": 27.7,
+      "dimensions": {
+        "width": 350,
+        "height": 378
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:50.121Z"
     },
     {
       "id": "anatomy-patho-dorsal-ventral-body-cavities",
@@ -402,6 +789,522 @@
       "updatedAt": "2026-12-18T21:51:39.186Z"
     },
     {
+      "id": "anatomy-patho-dorsal-ventral-mediastinal-cavities-detailed",
+      "key": "local:anatomy-patho/dorsal-ventral-mediastinal-cavities-detailed.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/dorsal-ventral-mediastinal-cavities-detailed.webp",
+      "url": "/clinical-lab/anatomy-patho/dorsal-ventral-mediastinal-cavities-detailed.webp",
+      "title": "Dorsal & Ventral Body Cavities (Mediastinum, Pleural, Pericardial & Abdominopelvic)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral and anterior anatomical views highlighting the yellow dorsal cavity (cranial & vertebral) and red ventral cavity (superior mediastinum, pleural, pericardial, diaphragm, abdominal, and pelvic cavities).",
+      "altText": "Lateral and anterior body cavity diagrams color-coding dorsal cranial/vertebral cavities yellow and ventral thoracic/abdominopelvic cavities red",
+      "rationaleVisualCue": "Distinguish <mark>pericardial and pleural subdivisions within the thorax</mark> superior to the diaphragm from <mark>abdominal viscera and pelvic rectum/bladder</mark> inferiorly.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 128112,
+      "sizeKB": 125.1,
+      "dimensions": {
+        "width": 678,
+        "height": 440
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:45.846Z"
+    },
+    {
+      "id": "anatomy-patho-gallbladder-cystic-hepatic-ducts",
+      "key": "local:anatomy-patho/gallbladder-cystic-hepatic-ducts.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/gallbladder-cystic-hepatic-ducts.webp",
+      "url": "/clinical-lab/anatomy-patho/gallbladder-cystic-hepatic-ducts.webp",
+      "title": "Gallbladder Cross-Section, Cystic Duct & Extrahepatic Bile Ducts",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Focused cutaway showing mucosal folds of the gallbladder body tapering through the spiral cystic duct to join the hepatic ducts into the common bile duct.",
+      "altText": "Green anatomical cutaway labeling Gall Bladder, Cystic Duct, Hepatic Ducts, and Bile Duct",
+      "rationaleVisualCue": "Identify <mark>Murphy sign (RUQ inspiratory arrest)</mark> and post-cholecystectomy <mark>bile leak cues (clay-colored stools, dark urine, RUQ shoulder-referred pain)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 18816,
+      "sizeKB": 18.4,
+      "dimensions": {
+        "width": 371,
+        "height": 225
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:50.287Z"
+    },
+    {
+      "id": "anatomy-patho-kidney-gross-coronal-anatomy",
+      "key": "local:anatomy-patho/kidney-gross-coronal-anatomy.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/kidney-gross-coronal-anatomy.webp",
+      "url": "/clinical-lab/anatomy-patho/kidney-gross-coronal-anatomy.webp",
+      "title": "Gross Kidney Coronal Anatomy (Cortex, Medulla, Calyces, Pelvis & Hilum)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "High-clarity coronal kidney section labeling renal cortex, medullary pyramids, minor/major calyces, renal pelvis, renal artery, renal vein, and ureter.",
+      "altText": "Coronal kidney diagram labeling Calyces, Renal Pelvis, Medulla, Cortex, Renal Artery, Renal Vein, and Ureter",
+      "rationaleVisualCue": "Trace urine flow <mark>cortex/medulla → calyces → renal pelvis → ureter</mark> when caring for nephrostomy tubes and obstructive pyelonephritis.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 112028,
+      "sizeKB": 109.4,
+      "dimensions": {
+        "width": 530,
+        "height": 526
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:53.094Z"
+    },
+    {
+      "id": "anatomy-patho-large-intestine-haustra-overview",
+      "key": "local:anatomy-patho/large-intestine-haustra-overview.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/large-intestine-haustra-overview.webp",
+      "url": "/clinical-lab/anatomy-patho/large-intestine-haustra-overview.webp",
+      "title": "Large Intestine Segments & Sacculated Haustra Architecture",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Cutaway large bowel showing Ascending, Transverse, Descending, and Sigmoid Colon, Appendix, Rectum, and characteristic segmented haustral pouches.",
+      "altText": "Labeled colon diagram depicting Ascending Colon, Appendix, Transverse Colon, Descending Colon, Sigmoid Colon, and Rectum with visible haustra",
+      "rationaleVisualCue": "Predict stool consistency across colon segments: <mark>ascending colostomy yields semi-liquid stool</mark> whereas <mark>descending/sigmoid colostomy yields formed stool</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 91272,
+      "sizeKB": 89.1,
+      "dimensions": {
+        "width": 395,
+        "height": 320
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:49.152Z"
+    },
+    {
+      "id": "anatomy-patho-mesenteric-arterial-venous-arcade",
+      "key": "local:anatomy-patho/mesenteric-arterial-venous-arcade.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/mesenteric-arterial-venous-arcade.webp",
+      "url": "/clinical-lab/anatomy-patho/mesenteric-arterial-venous-arcade.webp",
+      "title": "Mesenteric Vascular Arcade Supplying Small & Large Intestines",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anatomical plate displaying mesenteric arterial and venous arcades branching through the peritoneal fold to perfuse jejunum, ileum, and colon.",
+      "altText": "Illustration of superior and inferior mesenteric arteries and veins supplying the small and large bowel loops",
+      "rationaleVisualCue": "Connect <mark>mesenteric vascular occlusion or hypoperfusion</mark> with acute severe abdominal pain out of proportion to physical exam (mesenteric ischemia).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 38844,
+      "sizeKB": 37.9,
+      "dimensions": {
+        "width": 250,
+        "height": 305
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:47.306Z"
+    },
+    {
+      "id": "anatomy-patho-nephron-tubular-segments-schematic",
+      "key": "local:anatomy-patho/nephron-tubular-segments-schematic.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/nephron-tubular-segments-schematic.webp",
+      "url": "/clinical-lab/anatomy-patho/nephron-tubular-segments-schematic.webp",
+      "title": "Nephron Functional Segments (Glomerulus, PCT, Loop of Henle, DCT & Collecting Duct)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Color-coded nephron schematic tracing glomerulus, Bowman’s capsule, proximal convoluted tubule, descending/ascending Loop of Henle, distal convoluted tubule, and collecting duct.",
+      "altText": "Color-coded nephron diagram labeling glomerulus, Bowman capsule, proximal convoluted tubule, loop of Henle, distal convoluted tubule, and collecting duct",
+      "rationaleVisualCue": "Map diuretic targets along the nephron: <mark>furosemide (ascending Loop of Henle)</mark> vs. <mark>hydrochlorothiazide (DCT)</mark> vs. <mark>spironolactone (collecting duct)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 2556,
+      "sizeKB": 2.5,
+      "dimensions": {
+        "width": 321,
+        "height": 299
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:53.128Z"
+    },
+    {
+      "id": "anatomy-patho-pancreas-exocrine-acinar-endocrine-islets",
+      "key": "local:anatomy-patho/pancreas-exocrine-acinar-endocrine-islets.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/pancreas-exocrine-acinar-endocrine-islets.webp",
+      "url": "/clinical-lab/anatomy-patho/pancreas-exocrine-acinar-endocrine-islets.webp",
+      "title": "Pancreas Dual Function: Exocrine Acinar/Duct Cells vs. Endocrine Islets",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Diagram contrasting exocrine pancreatic enzyme/NaHCO3 secretion into the duodenum with endocrine hormone release (insulin, glucagon) from Islets of Langerhans into blood.",
+      "altText": "Cutaway pancreas diagram contrasting exocrine acinar/duct cells secreting enzymes and bicarbonate with endocrine Islets of Langerhans releasing insulin and glucagon into bloodstream",
+      "rationaleVisualCue": "Separate <mark>exocrine amylase/lipase malabsorption (steatorrhea)</mark> from <mark>endocrine beta-cell insulin deficiency (pancreatogenic hyperglycemia)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 104650,
+      "sizeKB": 102.2,
+      "dimensions": {
+        "width": 434,
+        "height": 363
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:50.917Z"
+    },
+    {
+      "id": "anatomy-patho-pancreas-head-body-tail-duodenum",
+      "key": "local:anatomy-patho/pancreas-head-body-tail-duodenum.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/pancreas-head-body-tail-duodenum.webp",
+      "url": "/clinical-lab/anatomy-patho/pancreas-head-body-tail-duodenum.webp",
+      "title": "Pancreas Regional Anatomy (Head in Duodenal C-Loop, Body & Tail)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Monochrome anatomical plate detailing the pancreatic head nestled in the duodenal C-loop alongside the common bile duct, main pancreatic duct, body, and tail.",
+      "altText": "Grayscale diagram labeling Head, Body, and Tail of pancreas, Pancreatic duct, Common bile duct, and Duodenum",
+      "rationaleVisualCue": "Link <mark>pancreatic head mass compressing the common bile duct in the C-loop</mark> to painless obstructive jaundice (elevated bilirubin & dark urine).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 25048,
+      "sizeKB": 24.5,
+      "dimensions": {
+        "width": 400,
+        "height": 292
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:50.510Z"
+    },
+    {
+      "id": "anatomy-patho-psoas-major-iliacus-posterior-wall",
+      "key": "local:anatomy-patho/psoas-major-iliacus-posterior-wall.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/psoas-major-iliacus-posterior-wall.webp",
+      "url": "/clinical-lab/anatomy-patho/psoas-major-iliacus-posterior-wall.webp",
+      "title": "Psoas Major/Minor & Iliacus Posterior Abdominal Wall Anatomy",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "High-res anterior plate illustrating psoas major originating from L1–L5 transverse processes alongside iliacus inside the iliac fossa, inserting on lesser trochanter.",
+      "altText": "Anatomical plate of lumbar spine and pelvis labeling psoas major, psoas minor, iliacus, L5 vertebra, promontory, and lesser trochanter",
+      "rationaleVisualCue": "Recognize <mark>positive Psoas sign (pain on right hip extension)</mark> indicating retrocecal appendicitis irritating the right iliopsoas muscle.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 238790,
+      "sizeKB": 233.2,
+      "dimensions": {
+        "width": 1024,
+        "height": 768
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:54.417Z"
+    },
+    {
+      "id": "anatomy-patho-sacral-promontory-pelvic-inlet-ct",
+      "key": "local:anatomy-patho/sacral-promontory-pelvic-inlet-ct.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/sacral-promontory-pelvic-inlet-ct.webp",
+      "url": "/clinical-lab/anatomy-patho/sacral-promontory-pelvic-inlet-ct.webp",
+      "title": "Sacral Promontory & Inferior Abdominal Cavity Boundary (Sagittal CT + 3D Sacrum)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Sagittal pelvic CT and 3D bone reconstruction marking the sacral promontory (A), sacral concavity (B), coccyx (C), and sacral promontory-to-pubic symphysis plane.",
+      "altText": "Sagittal pelvic CT scan paired with 3D sacral bone reconstruction marking the sacral promontory and true pelvic inlet plane",
+      "rationaleVisualCue": "Locate the <mark>sacral promontory-to-pubic symphysis plane</mark> defining the inferior border of the abdominal cavity and obstetric pelvic inlet diameter.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 53564,
+      "sizeKB": 52.3,
+      "dimensions": {
+        "width": 1220,
+        "height": 750
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:46.419Z"
+    },
+    {
+      "id": "anatomy-patho-sigmoid-colon-pelvic-brim",
+      "key": "local:anatomy-patho/sigmoid-colon-pelvic-brim.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/sigmoid-colon-pelvic-brim.webp",
+      "url": "/clinical-lab/anatomy-patho/sigmoid-colon-pelvic-brim.webp",
+      "title": "Sigmoid Colon (LLQ S-Curve Crossing Sacrum to S3 Rectum)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Targeted diagram shading the S-shaped pelvic sigmoid colon curving medially from the left pelvic brim to join the rectum at S3.",
+      "altText": "Anatomical outline highlighting the S-shaped Sigmoid Colon in the left lower quadrant",
+      "rationaleVisualCue": "Connect <mark>LLQ sigmoid diverticulitis, sigmoid volvulus, and left-lower colostomy</mark> with LLQ tenderness and formed stool output.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 29086,
+      "sizeKB": 28.4,
+      "dimensions": {
+        "width": 350,
+        "height": 378
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:50.185Z"
+    },
+    {
+      "id": "anatomy-patho-small-intestine-duodenum-jejunum-ileum",
+      "key": "local:anatomy-patho/small-intestine-duodenum-jejunum-ileum.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/small-intestine-duodenum-jejunum-ileum.webp",
+      "url": "/clinical-lab/anatomy-patho/small-intestine-duodenum-jejunum-ileum.webp",
+      "title": "Small Intestine Segments (Duodenum, Jejunum & Ileum)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior GI illustration highlighting the proximal C-shaped duodenum, central coiled jejunum (primary nutrient absorption), and distal ileum.",
+      "altText": "Diagram of stomach leading into labeled Duodenum, Jejunum, and Ileum inside abdominal outline",
+      "rationaleVisualCue": "Match ostomy/malabsorption findings: <mark>jejunum absorbs most macronutrients</mark> while <mark>terminal ileum absorbs vitamin B12 & bile salts</mark> (high-output liquid ileostomy).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 50332,
+      "sizeKB": 49.2,
+      "dimensions": {
+        "width": 396,
+        "height": 300
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:48.567Z"
+    },
+    {
       "id": "anatomy-patho-spinal-curvatures-lordosis-kyphosis",
       "key": "local:anatomy-patho/spinal-curvatures-lordosis-kyphosis.webp",
       "sourceType": "local-image",
@@ -445,6 +1348,178 @@
       "updatedAt": "2026-12-18T21:51:37.548Z"
     },
     {
+      "id": "anatomy-patho-spleen-luq-anatomical-relations",
+      "key": "local:anatomy-patho/spleen-luq-anatomical-relations.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/spleen-luq-anatomical-relations.webp",
+      "url": "/clinical-lab/anatomy-patho/spleen-luq-anatomical-relations.webp",
+      "title": "Spleen & LUQ Anatomical Relationships (Diaphragm, Stomach, Left Kidney)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "LUQ anatomical cutaway showing the spleen nestled beneath the left hemidiaphragm posterior to the stomach and superior to the splenic flexure.",
+      "altText": "LUQ anatomical illustration showing the purple Spleen beneath the diaphragm adjacent to stomach ribs and splenic flexure",
+      "rationaleVisualCue": "Assess <mark>left lower rib fracture / blunt LUQ trauma for splenic rupture</mark> (Kehr sign — left shoulder referred pain + hypovolemic shock).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 81396,
+      "sizeKB": 79.5,
+      "dimensions": {
+        "width": 300,
+        "height": 309
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:51.645Z"
+    },
+    {
+      "id": "anatomy-patho-stomach-regions-and-wall-layers",
+      "key": "local:anatomy-patho/stomach-regions-and-wall-layers.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/stomach-regions-and-wall-layers.webp",
+      "url": "/clinical-lab/anatomy-patho/stomach-regions-and-wall-layers.webp",
+      "title": "Gastric Regions (Fundus, Rugae, Pylorus) & 4 Wall Histologic Layers",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Cutaway stomach showing esophagus, fundus, pylorus, duodenum, and internal rugae paired with magnified wall cross-section (Mucosa, Submucosa, Muscle layers, Serosa).",
+      "altText": "Diagram of stomach labeling fundus, rugae, pylorus, and duodenum with inset magnifying mucosa, submucosa, muscularis, and serosa",
+      "rationaleVisualCue": "Identify <mark>pyloric narrowing/obstruction</mark> and note that <mark>submucosal vascular/lymphatic invasion</mark> increases ulcer bleeding and metastasis risk.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 51038,
+      "sizeKB": 49.8,
+      "dimensions": {
+        "width": 520,
+        "height": 280
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:48.078Z"
+    },
+    {
+      "id": "anatomy-patho-thoracic-abdominal-aorta-junction",
+      "key": "local:anatomy-patho/thoracic-abdominal-aorta-junction.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/thoracic-abdominal-aorta-junction.webp",
+      "url": "/clinical-lab/anatomy-patho/thoracic-abdominal-aorta-junction.webp",
+      "title": "Descending Thoracic & Abdominal Aorta Across Diaphragmatic Hiatus",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Close-up vascular schematic illustrating ascending aorta, aortic arch, descending thoracic aorta, and transition through the diaphragm into the abdominal aorta.",
+      "altText": "Diagram of ascending aorta, aortic arch, descending thoracic aorta passing through diaphragm into abdominal aorta",
+      "rationaleVisualCue": "Identify the <mark>diaphragmatic aortic hiatus transition</mark> separating thoracic from abdominal aortic aneurysm (AAA) assessment sites.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 78210,
+      "sizeKB": 76.4,
+      "dimensions": {
+        "width": 400,
+        "height": 390
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:46.959Z"
+    },
+    {
+      "id": "anatomy-patho-thoracic-diaphragm-hiatus-landmarks",
+      "key": "local:anatomy-patho/thoracic-diaphragm-hiatus-landmarks.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/thoracic-diaphragm-hiatus-landmarks.webp",
+      "url": "/clinical-lab/anatomy-patho/thoracic-diaphragm-hiatus-landmarks.webp",
+      "title": "Diaphragm Septum & Caval / Esophageal / Aortic Openings",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior rib-cage plate illustrating asymmetric right (higher over liver) and left hemidiaphragms, central tendon, caval foramen, esophageal hiatus, aortic hiatus, and crura.",
+      "altText": "Anatomical plate of the thoracic rib cage and red muscular diaphragm labeling inferior vena cava opening, esophagus, aorta, central tendon, and crura",
+      "rationaleVisualCue": "Recall <mark>right hemidiaphragm sits higher over the liver</mark> and <mark>IVC, esophagus, and descending aorta traverse distinct diaphragmatic hiatuses</mark> (T8/T10/T12).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 243212,
+      "sizeKB": 237.5,
+      "dimensions": {
+        "width": 1400,
+        "height": 1308
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:46.278Z"
+    },
+    {
       "id": "anatomy-patho-transverse-axial-plane-axes",
       "key": "local:anatomy-patho/transverse-axial-plane-axes.webp",
       "sourceType": "local-image",
@@ -486,6 +1561,135 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:38.318Z"
+    },
+    {
+      "id": "anatomy-patho-transverse-colon-segment",
+      "key": "local:anatomy-patho/transverse-colon-segment.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/transverse-colon-segment.webp",
+      "url": "/clinical-lab/anatomy-patho/transverse-colon-segment.webp",
+      "title": "Transverse Colon (Hepatic Flexure to Splenic Flexure)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Torso schematic highlighting the intraperitoneal transverse colon spanning horizontally across the upper abdomen between the hepatic and splenic flexures.",
+      "altText": "Anatomical line drawing shading the Transverse Colon across the upper abdomen",
+      "rationaleVisualCue": "Identify <mark>transverse loop colostomy positioning</mark> producing mushy, semi-formed effluent and requiring bridge/rod support early post-op.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 26876,
+      "sizeKB": 26.2,
+      "dimensions": {
+        "width": 350,
+        "height": 365
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:50.051Z"
+    },
+    {
+      "id": "anatomy-patho-urinary-bladder-trigone-detrusor-prostate",
+      "key": "local:anatomy-patho/urinary-bladder-trigone-detrusor-prostate.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/urinary-bladder-trigone-detrusor-prostate.webp",
+      "url": "/clinical-lab/anatomy-patho/urinary-bladder-trigone-detrusor-prostate.webp",
+      "title": "Urinary Bladder & Male Outlet Anatomy (Detrusor, Trigone, Orifices & Prostate)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior bladder cutaway showing ureters, detrusor muscle, mucosa/rugae, ureteral openings, trigone triangle, internal/external urethral orifices, and prostate gland.",
+      "altText": "Urinary bladder cutaway labeling Ureter, Detrusor muscle, Rugae, Trigone, Ureteral opening, Internal/External urethral orifices, and Prostate gland",
+      "rationaleVisualCue": "Link <mark>prostatic enlargement compressing the proximal urethra below the bladder neck</mark> with urinary retention, weak stream, and high post-void residual.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 43168,
+      "sizeKB": 42.2,
+      "dimensions": {
+        "width": 483,
+        "height": 273
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:53.423Z"
+    },
+    {
+      "id": "anatomy-patho-urinary-tract-retroperitoneal-vessels",
+      "key": "local:anatomy-patho/urinary-tract-retroperitoneal-vessels.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/urinary-tract-retroperitoneal-vessels.webp",
+      "url": "/clinical-lab/anatomy-patho/urinary-tract-retroperitoneal-vessels.webp",
+      "title": "Retroperitoneal Urinary System & Renal Vascular Supply",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior view labeling kidneys, adrenal glands, renal arteries/veins, IVC, abdominal aorta, ureters, common iliac vessels, and urinary bladder.",
+      "altText": "Anterior anatomical illustration labeling kidneys, adrenal glands, ureters, urinary bladder, inferior vena cava, aorta, and renal/iliac vessels",
+      "rationaleVisualCue": "Note <mark>left kidney lies slightly higher than right kidney</mark> beneath liver and trace ureters crossing anterior to iliac vessels into the bladder.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 64972,
+      "sizeKB": 63.4,
+      "dimensions": {
+        "width": 377,
+        "height": 295
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:52.489Z"
     },
     {
       "id": "fundamentals-wounds-abdominal-four-quadrants-assessment",
@@ -574,6 +1778,307 @@
       "updatedAt": "2026-12-18T21:51:36.150Z"
     },
     {
+      "id": "med-surg-axial-ct-aortic-bifurcation-psoas-muscles",
+      "key": "local:med-surg/axial-ct-aortic-bifurcation-psoas-muscles.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-aortic-bifurcation-psoas-muscles.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-aortic-bifurcation-psoas-muscles.webp",
+      "title": "Annotated Axial Lower Abdomen CT (Aortic Bifurcation, IVC, Psoas & Obliques)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "High-clarity axial CT at aortic bifurcation labeling IVC, bifurcation of aorta, right/left psoas major muscles, rectus abdominis, external/internal obliques, transversus abdominis, and descending/transverse colon.",
+      "altText": "Annotated axial lower abdominal CT scan labeling Bifurcation of Aorta, Inferior vena cava, Right/Left psoas major, Rectus abdominis, abdominal wall obliques, and colon",
+      "rationaleVisualCue": "Identify <mark>three-layer lateral abdominal wall (external oblique, internal oblique, transversus abdominis)</mark> alongside <mark>retroperitoneal IVC/aortic bifurcation & psoas symmetry</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 86072,
+      "sizeKB": 84.1,
+      "dimensions": {
+        "width": 960,
+        "height": 720
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:54.639Z"
+    },
+    {
+      "id": "med-surg-axial-ct-female-pelvis-bladder-uterus",
+      "key": "local:med-surg/axial-ct-female-pelvis-bladder-uterus.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-female-pelvis-bladder-uterus.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-female-pelvis-bladder-uterus.webp",
+      "title": "Axial Female Pelvis CT (Urinary Bladder, Uterus/Cervix, Rectum & Femoral Heads)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Labeled axial CT (`Slice 18/23`) displaying anterior urinary bladder, central uterus/cervix, posterior rectum, femoral heads, external iliac vessels, and gluteal muscles.",
+      "altText": "Labeled axial female pelvis CT showing urinary bladder, uterus cervix, rectum, head of femur, ischium, and coccyx",
+      "rationaleVisualCue": "Confirm <mark>anterior-to-posterior pelvic order: bladder → uterus/cervix → rectum</mark> when prepping for pelvic radiation or assessing rectocele/cystocele.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 21550,
+      "sizeKB": 21,
+      "dimensions": {
+        "width": 512,
+        "height": 254
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:53.477Z"
+    },
+    {
+      "id": "med-surg-axial-ct-gallbladder-pancreas-kidneys-adrenal",
+      "key": "local:med-surg/axial-ct-gallbladder-pancreas-kidneys-adrenal.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-gallbladder-pancreas-kidneys-adrenal.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-gallbladder-pancreas-kidneys-adrenal.webp",
+      "title": "Labeled Axial Abdomen CT (Gallbladder, Pancreas, Kidneys & Left Adrenal)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Detailed axial CT slice labeling liver, hypodense gallbladder, contrast-opacified stomach, retroperitoneal pancreas, aorta, bilateral kidneys, left adrenal gland, and colon.",
+      "altText": "Annotated axial abdominal CT scan labeling liver, gallbladder, stomach, pancreas, aorta, spine, right kidney, left adrenal gland, and intestines",
+      "rationaleVisualCue": "Confirm <mark>retroperitoneal positioning of pancreas, kidneys, and left adrenal gland</mark> adjacent to the spine versus anterior intraperitoneal bowel.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 39286,
+      "sizeKB": 38.4,
+      "dimensions": {
+        "width": 458,
+        "height": 445
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:48.300Z"
+    },
+    {
+      "id": "med-surg-axial-ct-male-pelvis-bladder-prostate",
+      "key": "local:med-surg/axial-ct-male-pelvis-bladder-prostate.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-male-pelvis-bladder-prostate.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-male-pelvis-bladder-prostate.webp",
+      "title": "Axial Male Pelvis CT (Urinary Bladder, Prostate, Rectum & Pelvis Landmarks)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Axial pelvic CT marking rectus abdominis, supravesical/paravesical fossae, urinary bladder, prostate gland, and posterior rectum.",
+      "altText": "Labeled axial male pelvis CT identifying Urinary bladder, Prostate, Rectus abdominis, and pelvic fossae",
+      "rationaleVisualCue": "Orient <mark>prostate directly inferior/posterior to the bladder neck and anterior to the rectum</mark> for DRE and brachytherapy seed precautions.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 26020,
+      "sizeKB": 25.4,
+      "dimensions": {
+        "width": 550,
+        "height": 318
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:53.544Z"
+    },
+    {
+      "id": "med-surg-axial-ct-renal-level-kidneys-ivc",
+      "key": "local:med-surg/axial-ct-renal-level-kidneys-ivc.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-renal-level-kidneys-ivc.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-renal-level-kidneys-ivc.webp",
+      "title": "Axial Abdominal CT at Renal Hilum (Kidneys, Duodenum, Pancreas & Vena Cava)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Contrast axial CT slice (`Omnipaque`) clearly outlining both kidneys (`K`), inferior vena cava, liver, spleen, pancreas, duodenum, and adrenal region.",
+      "altText": "Contrast axial abdominal CT labeling Liver, Colon, Duodenum, Pancreas, Adrenal, Spleen, bilateral Kidneys K, and Vena Cava",
+      "rationaleVisualCue": "Prioritize <mark>iodinated contrast (Omnipaque) pre-scan allergies, baseline creatinine/eGFR, and metformin 48-hour hold</mark> before renal CT.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 16658,
+      "sizeKB": 16.3,
+      "dimensions": {
+        "width": 540,
+        "height": 421
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:52.666Z"
+    },
+    {
+      "id": "med-surg-axial-ct-upper-abdomen-stomach-spleen",
+      "key": "local:med-surg/axial-ct-upper-abdomen-stomach-spleen.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-upper-abdomen-stomach-spleen.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-upper-abdomen-stomach-spleen.webp",
+      "title": "Normal Axial Upper Abdomen CT (Liver, Stomach, Spleen, Aorta & Spine)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Contrast-enhanced axial CT slice showing right-sided homogeneous liver, oral contrast-filled stomach, left-posterior spleen, central aorta anterior to vertebral body.",
+      "altText": "Labeled axial abdominal CT showing Liver on viewer left, contrast-filled Stomach, Spleen, Aorta, and Spine",
+      "rationaleVisualCue": "Orient axial CT standard viewing (<mark>patient right on viewer left</mark>) separating <mark>liver (RUQ) from stomach & spleen (LUQ)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 40540,
+      "sizeKB": 39.6,
+      "dimensions": {
+        "width": 557,
+        "height": 463
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:48.217Z"
+    },
+    {
+      "id": "med-surg-barium-esophagram-fluoroscopy-series",
+      "key": "local:med-surg/barium-esophagram-fluoroscopy-series.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/barium-esophagram-fluoroscopy-series.webp",
+      "url": "/clinical-lab/med-surg/barium-esophagram-fluoroscopy-series.webp",
+      "title": "Contrast Barium Swallow / Esophagram Fluoroscopy (6-View Series)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Six-panel barium esophagram showing pharyngeal swallow, thoracic esophageal lumen tapering, mucosal folds, and gastroesophageal junction entry into the stomach.",
+      "altText": "Six-panel black-and-white fluoroscopic barium swallow X-ray series visualizing esophageal contour and gastroesophageal junction",
+      "rationaleVisualCue": "Monitor post-barium swallow priority care: <mark>encourage oral fluids to clear white/chalky barium stool</mark> and report <mark>severe constipation/impaction or perforation pain</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 148212,
+      "sizeKB": 144.7,
+      "dimensions": {
+        "width": 1400,
+        "height": 1458
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:47.764Z"
+    },
+    {
       "id": "med-surg-ct-simulation-laser-alignment",
       "key": "local:med-surg/ct-simulation-laser-alignment.webp",
       "sourceType": "local-image",
@@ -615,6 +2120,221 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:38.880Z"
+    },
+    {
+      "id": "med-surg-cystogram-contrast-bladder-radiograph",
+      "key": "local:med-surg/cystogram-contrast-bladder-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/cystogram-contrast-bladder-radiograph.webp",
+      "url": "/clinical-lab/med-surg/cystogram-contrast-bladder-radiograph.webp",
+      "title": "Retrograde Cystogram: Contrast-Filled Urinary Bladder Radiograph",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "AP pelvic radiograph demonstrating radiopaque contrast distending the urinary bladder cleanly without extravasation.",
+      "altText": "Pelvic X-ray cystogram showing bright white contrast-filled Urinary Bladder",
+      "rationaleVisualCue": "Check for <mark>extravasation outside bladder wall in pelvic trauma</mark> and confirm <mark>post-cystogram hydration & transient dysuria expectations</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 63686,
+      "sizeKB": 62.2,
+      "dimensions": {
+        "width": 508,
+        "height": 460
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:52.594Z"
+    },
+    {
+      "id": "med-surg-intravenous-pyelogram-ivp-ureters-bladder",
+      "key": "local:med-surg/intravenous-pyelogram-ivp-ureters-bladder.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/intravenous-pyelogram-ivp-ureters-bladder.webp",
+      "url": "/clinical-lab/med-surg/intravenous-pyelogram-ivp-ureters-bladder.webp",
+      "title": "Intravenous Pyelogram (IVP): Bilateral Renal Calyces, Ureters & Bladder",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Excretory urogram (IVP) highlighting contrast-opacified bilateral minor/major calyces, renal pelves, symmetric ureteral drainage, and urinary bladder.",
+      "altText": "Intravenous pyelogram X-ray outlining contrast-filled right and left renal calyces, ureters descending along spine, and bladder",
+      "rationaleVisualCue": "Identify <mark>hydronephrosis / ureteral stone obstruction above a contrast cutoff</mark> and assess <mark>renal function & iodine allergy before IV contrast</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 13006,
+      "sizeKB": 12.7,
+      "dimensions": {
+        "width": 356,
+        "height": 468
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:52.738Z"
+    },
+    {
+      "id": "med-surg-kub-plain-abdominal-radiograph",
+      "key": "local:med-surg/kub-plain-abdominal-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/kub-plain-abdominal-radiograph.webp",
+      "url": "/clinical-lab/med-surg/kub-plain-abdominal-radiograph.webp",
+      "title": "Plain Supine Abdominal Radiograph (KUB) Baseline",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Normal supine KUB X-ray demonstrating vertebral column, ribs, iliac wings, and physiological scattered bowel gas without air-fluid levels or free intraperitoneal air.",
+      "altText": "Plain supine KUB abdominal radiograph showing normal lumbar spine, pelvic bones, and non-obstructed bowel gas distribution",
+      "rationaleVisualCue": "Contrast normal scattered bowel gas against <mark>dilated loops, step-ladder air-fluid levels (obstruction)</mark>, or <mark>subdiaphragmatic free air (perforation emergency)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 25840,
+      "sizeKB": 25.2,
+      "dimensions": {
+        "width": 385,
+        "height": 500
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:48.702Z"
+    },
+    {
+      "id": "med-surg-kub-radiograph-four-quadrants-nine-regions",
+      "key": "local:med-surg/kub-radiograph-four-quadrants-nine-regions.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/kub-radiograph-four-quadrants-nine-regions.webp",
+      "url": "/clinical-lab/med-surg/kub-radiograph-four-quadrants-nine-regions.webp",
+      "title": "Abdominal KUB Radiograph: 4 Quadrants & 9 Clinical Regions Overlay",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Side-by-side supine abdominal radiographs overlaid with the 4 quadrants (RUQ, LUQ, RLQ, LLQ) and 9 anatomical regions (1–9) over lumbar spine and iliac crests.",
+      "altText": "Dual KUB abdominal X-rays overlaid with dashed yellow 4-quadrant lines and dashed white 9-region grid",
+      "rationaleVisualCue": "Correlate <mark>radiographic gas patterns and radiopaque calculi</mark> across RUQ/LUQ/RLQ/LLQ and epigastric/umbilical/hypogastric zones.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 46912,
+      "sizeKB": 45.8,
+      "dimensions": {
+        "width": 996,
+        "height": 587
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:46.551Z"
+    },
+    {
+      "id": "med-surg-kub-radiograph-labeled-kidneys-psoas",
+      "key": "local:med-surg/kub-radiograph-labeled-kidneys-psoas.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/kub-radiograph-labeled-kidneys-psoas.webp",
+      "url": "/clinical-lab/med-surg/kub-radiograph-labeled-kidneys-psoas.webp",
+      "title": "Annotated KUB Radiograph (Renal Outlines, Psoas Margins, Liver Tip & Spleen)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Labeled KUB radiograph demonstrating visible right and left kidney shadows, bilateral psoas muscle borders, gastric air bubble, hepatic tip, and splenic outline.",
+      "altText": "Labeled KUB radiograph marking Right/Left kidneys, Right/Left psoas muscle margins, Tip of liver, Spleen, and Gas in stomach",
+      "rationaleVisualCue": "Note <mark>obliteration of the psoas muscle border on KUB</mark> as a classic radiographic red flag for retroperitoneal hematoma, abscess, or perforation.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 17360,
+      "sizeKB": 17,
+      "dimensions": {
+        "width": 376,
+        "height": 350
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:54.489Z"
     },
     {
       "id": "med-surg-lao-oblique-gantry-positioning",
@@ -875,6 +2595,49 @@
       "updatedAt": "2026-12-18T21:51:38.822Z"
     },
     {
+      "id": "med-surg-small-bowel-follow-through-barium",
+      "key": "local:med-surg/small-bowel-follow-through-barium.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/small-bowel-follow-through-barium.webp",
+      "url": "/clinical-lab/med-surg/small-bowel-follow-through-barium.webp",
+      "title": "Small Bowel Follow-Through (SBFT) Barium Radiograph",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Contrast fluoroscopic SBFT outlining duodenal C-loop, feathery jejunal mucosal valvulae conniventes, coiled ileal loops, and ileocecal transition.",
+      "altText": "Barium small bowel follow-through X-ray highlighting contrast-filled duodenum, feathery jejunal folds, and pelvic ileal loops",
+      "rationaleVisualCue": "Distinguish <mark>feathery mucosal folds of small bowel contrast</mark> from peripheral colonic haustra when evaluating Crohn strictures or partial SBO.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 11998,
+      "sizeKB": 11.7,
+      "dimensions": {
+        "width": 350,
+        "height": 427
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:48.780Z"
+    },
+    {
       "id": "med-surg-tangential-breast-ct-dosimetry",
       "key": "local:med-surg/tangential-breast-ct-dosimetry.webp",
       "sourceType": "local-image",
@@ -959,6 +2722,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:37.025Z"
+    },
+    {
+      "id": "med-surg-upper-gi-double-contrast-gastric-rugae",
+      "key": "local:med-surg/upper-gi-double-contrast-gastric-rugae.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/upper-gi-double-contrast-gastric-rugae.webp",
+      "url": "/clinical-lab/med-surg/upper-gi-double-contrast-gastric-rugae.webp",
+      "title": "Upper GI Fluoroscopy: Double-Contrast Gastric Rugae & Duodenal C-Loop",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Air-barium double-contrast upper GI radiograph demonstrating smooth gastric rugal folds, body curvature, pyloric canal, and proximal duodenal bulb.",
+      "altText": "Double-contrast fluoroscopic radiograph outlining gastric fundus gas, rugae folds along body of stomach, pylorus, and duodenal bulb",
+      "rationaleVisualCue": "Verify <mark>NPO 8 hours pre-UGI</mark> and distinguish normal smooth gastric rugae from cratered peptic ulcer niches or delayed pyloric emptying.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 11502,
+      "sizeKB": 11.2,
+      "dimensions": {
+        "width": 430,
+        "height": 435
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:06:48.138Z"
     }
   ]
 }
