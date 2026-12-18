@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T22:44:13.080Z",
+  "syncedAt": "2026-12-18T22:53:08.724Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 152,
+  "totalAssets": 161,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -3799,6 +3799,92 @@
       "updatedAt": "2026-12-18T22:19:28.946Z"
     },
     {
+      "id": "critical-care-chest-drain-system-ocean-oasis-chambers",
+      "key": "local:critical-care/chest-drain-system-ocean-oasis-chambers.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/chest-drain-system-ocean-oasis-chambers.webp",
+      "url": "/clinical-lab/critical-care/chest-drain-system-ocean-oasis-chambers.webp",
+      "title": "Three-Chamber Chest Drainage Systems (Wet-Suction vs. Dry-Suction)",
+      "subject": "Critical Care & Medical-Surgical Respiratory Management",
+      "clinicalFinding": "Side-by-side wet-suction (Ocean) and dry-suction (Oasis) closed chest drainage units labeling the calibrated Drainage Chamber, Suction Control Chamber/Dial, and Water Seal Chamber.",
+      "altText": "Annotated comparison of wet-suction and dry-suction closed chest tube drainage units labeling drainage chamber, suction control, and water seal chamber",
+      "rationaleVisualCue": "Keep chest drainage unit <mark>upright and strictly below chest level during transfers (never tip or clamp without an order)</mark>; <mark>continuous bubbling in the water seal chamber signals an air leak</mark>, while gentle bubbling in wet suction control is expected.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 238694,
+      "sizeKB": 233.1,
+      "dimensions": {
+        "width": 1076,
+        "height": 486
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:53:07.105Z"
+    },
+    {
+      "id": "critical-care-cuffed-tracheostomy-tube-stoma-ventilator-circuit",
+      "key": "local:critical-care/cuffed-tracheostomy-tube-stoma-ventilator-circuit.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/cuffed-tracheostomy-tube-stoma-ventilator-circuit.webp",
+      "url": "/clinical-lab/critical-care/cuffed-tracheostomy-tube-stoma-ventilator-circuit.webp",
+      "title": "Cuffed Tracheostomy Tube, Cotton Twill Tie & Ventilator Wye Circuit",
+      "subject": "Critical Care & Airway / Tracheostomy Management",
+      "clinicalFinding": "Bedside photograph of an acute tracheostomy showing clear flange secured by white twill ties and stay sutures, blue cuff pilot-balloon inflation line, stoma margin, and corrugated ventilator tubing.",
+      "altText": "Close-up clinical photograph of a cuffed tracheostomy tube in a sutured neck stoma secured with cotton ties and attached to ventilator tubing",
+      "rationaleVisualCue": "Prioritize airway safety with a tracheostomy: keep <mark>suction, Ambu bag, and a spare same-size + one-size-smaller trach + obturator at bedside</mark>, allow <mark>1–2 fingerbreadths slack under twill ties</mark>, and monitor for stoma infection or cuff leaks.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 66992,
+      "sizeKB": 65.4,
+      "dimensions": {
+        "width": 847,
+        "height": 565
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:53:07.224Z"
+    },
+    {
       "id": "fundamentals-wounds-abdominal-four-quadrants-assessment",
       "key": "local:fundamentals-wounds/abdominal-four-quadrants-assessment.webp",
       "sourceType": "local-image",
@@ -3840,6 +3926,135 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:40.583Z"
+    },
+    {
+      "id": "fundamentals-wounds-foley-catheter-indwelling-male-drainage",
+      "key": "local:fundamentals-wounds/foley-catheter-indwelling-male-drainage.webp",
+      "sourceType": "local-image",
+      "folder": "fundamentals-wounds",
+      "file": "fundamentals-wounds/foley-catheter-indwelling-male-drainage.webp",
+      "url": "/clinical-lab/fundamentals-wounds/foley-catheter-indwelling-male-drainage.webp",
+      "title": "Indwelling Foley Catheter Placement, Retention Balloon & Dependent Drainage",
+      "subject": "Fundamentals of Nursing & Urinary Elimination / CAUTI Prevention",
+      "clinicalFinding": "Illustration of a double-lumen Foley catheter beside a coronal male bladder view showing inflated intravesical retention balloon and secured gravity urinary collection bag.",
+      "altText": "Illustration of a two-way Foley catheter with inflated retention balloon inside the bladder and drainage bag secured to the thigh",
+      "rationaleVisualCue": "Prevent CAUTI during bed-to-stretcher transfers by keeping the <mark>urinary drainage bag strictly below bladder level</mark>, clamping/securing tubing free of dependent loops, and <mark>never resting the bag on the floor or raising it over the abdomen</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 12346,
+      "sizeKB": 12.1,
+      "dimensions": {
+        "width": 460,
+        "height": 300
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:53:06.277Z"
+    },
+    {
+      "id": "fundamentals-wounds-knee-bolster-wedge-supine-immobilization",
+      "key": "local:fundamentals-wounds/knee-bolster-wedge-supine-immobilization.webp",
+      "sourceType": "local-image",
+      "folder": "fundamentals-wounds",
+      "file": "fundamentals-wounds/knee-bolster-wedge-supine-immobilization.webp",
+      "url": "/clinical-lab/fundamentals-wounds/knee-bolster-wedge-supine-immobilization.webp",
+      "title": "Supine Positioning with Under-Knee Bolster Wedge Immobilizer",
+      "subject": "Fundamentals of Nursing & Safe Positioning / Immobilization",
+      "clinicalFinding": "Patient lying supine with a firm triangular red bolster wedge under the knees to flex hips/knees slightly, flatten lumbar lordosis, and support steady immobilization.",
+      "altText": "Supine patient positioned on an exam table with a triangular wedge cushion supporting flexed knees while staff confirm setup",
+      "rationaleVisualCue": "Note a <mark>triangular knee bolster reduces lower back strain in supine positioning</mark>, whereas after vascular groin access or hip arthroplasty, verify <mark>specific limb-extension or abduction precautions</mark> rather than flexing knees indiscriminately.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 16962,
+      "sizeKB": 16.6,
+      "dimensions": {
+        "width": 350,
+        "height": 233
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:53:06.417Z"
+    },
+    {
+      "id": "fundamentals-wounds-nasal-cannula-portable-oxygen-ambulation",
+      "key": "local:fundamentals-wounds/nasal-cannula-portable-oxygen-ambulation.webp",
+      "sourceType": "local-image",
+      "folder": "fundamentals-wounds",
+      "file": "fundamentals-wounds/nasal-cannula-portable-oxygen-ambulation.webp",
+      "url": "/clinical-lab/fundamentals-wounds/nasal-cannula-portable-oxygen-ambulation.webp",
+      "title": "Portable Shoulder Oxygen Unit with Low-Flow Nasal Cannula",
+      "subject": "Fundamentals of Nursing & Oxygen Delivery Systems",
+      "clinicalFinding": "Illustration of an ambulatory adult wearing curved nasal cannula prongs looped behind the ears connected to a lightweight portable shoulder oxygen container.",
+      "altText": "Illustration of an older adult wearing a nasal cannula connected to a portable oxygen container slung across the shoulder",
+      "rationaleVisualCue": "Teach clients receiving <mark>1–6 L/min via nasal cannula</mark> to pad tubing behind ears to prevent skin breakdown, avoid petroleum jelly near oxygen, and use <mark>water-soluble moisturizer for nares</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 21254,
+      "sizeKB": 20.8,
+      "dimensions": {
+        "width": 315,
+        "height": 444
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:53:06.374Z"
     },
     {
       "id": "fundamentals-wounds-osl-whole-body-dosimeter-badge",
@@ -3885,6 +4100,49 @@
       "updatedAt": "2026-12-18T22:34:34.294Z"
     },
     {
+      "id": "fundamentals-wounds-portable-oxygen-cylinders-regulator",
+      "key": "local:fundamentals-wounds/portable-oxygen-cylinders-regulator.webp",
+      "sourceType": "local-image",
+      "folder": "fundamentals-wounds",
+      "file": "fundamentals-wounds/portable-oxygen-cylinders-regulator.webp",
+      "url": "/clinical-lab/fundamentals-wounds/portable-oxygen-cylinders-regulator.webp",
+      "title": "Portable Medical Oxygen Cylinders (Green-Shoulder Tanks) & Conserver",
+      "subject": "Fundamentals of Nursing & Oxygenation / Transport Safety",
+      "clinicalFinding": "Portable aluminum-body, green-shoulder medical oxygen E-cylinders with carrying sleeves, tubing, and electronic pulse-conserver regulator.",
+      "altText": "Three green-and-silver portable medical oxygen cylinders alongside padded carrying packs and an oxygen regulator device",
+      "rationaleVisualCue": "Before ambulating or transporting an O2-dependent client, <mark>check cylinder PSI gauge (&gt;500 PSI reserve), verify ordered L/min flow rate, NEVER disconnect prescribed oxygen unnecessarily</mark>, and secure cylinders upright in holders.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 16320,
+      "sizeKB": 15.9,
+      "dimensions": {
+        "width": 400,
+        "height": 400
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:53:06.327Z"
+    },
+    {
       "id": "fundamentals-wounds-radiation-safety-time-distance-shielding",
       "key": "local:fundamentals-wounds/radiation-safety-time-distance-shielding.webp",
       "sourceType": "local-image",
@@ -3926,6 +4184,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:34:32.248Z"
+    },
+    {
+      "id": "fundamentals-wounds-skin-tear-partial-vs-full-thickness",
+      "key": "local:fundamentals-wounds/skin-tear-partial-vs-full-thickness.webp",
+      "sourceType": "local-image",
+      "folder": "fundamentals-wounds",
+      "file": "fundamentals-wounds/skin-tear-partial-vs-full-thickness.webp",
+      "url": "/clinical-lab/fundamentals-wounds/skin-tear-partial-vs-full-thickness.webp",
+      "title": "Skin Tears: Partial-Thickness vs. Full-Thickness Epidermal-Dermal Separation",
+      "subject": "Fundamentals of Nursing & Skin Integrity / Transfers",
+      "clinicalFinding": "Clinical wound triad demonstrating shear, friction, and blunt-force skin tears on fragile elderly skin—progressing from bruised dermal tear to epidermal flap loss.",
+      "altText": "Three clinical wound photographs showing partial-thickness and full-thickness skin tears on fragile elderly extremities",
+      "rationaleVisualCue": "Prevent transfer skin tears in clients on <mark>anticoagulants (warfarin) or corticosteroids</mark> by using <mark>draw sheets/slider boards (no dragging)</mark>, padding bed/stretcher rails, and securing dressings with silicone/tubular gauze instead of harsh tape.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 24758,
+      "sizeKB": 24.2,
+      "dimensions": {
+        "width": 431,
+        "height": 223
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:53:06.100Z"
     },
     {
       "id": "fundamentals-wounds-supine-vs-prone-positioning",
@@ -5390,6 +5691,49 @@
       "updatedAt": "2026-12-18T22:19:31.201Z"
     },
     {
+      "id": "med-surg-linac-beam-on-laser-gantry-clearance",
+      "key": "local:med-surg/linac-beam-on-laser-gantry-clearance.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/linac-beam-on-laser-gantry-clearance.webp",
+      "url": "/clinical-lab/med-surg/linac-beam-on-laser-gantry-clearance.webp",
+      "title": "Supine Treatment Couch Alignment, Alignment Lasers & Gantry Clearance",
+      "subject": "Medical-Surgical Nursing & Procedural Safety",
+      "clinicalFinding": "Hospital radiotherapy treatment bay displaying external BEAM ON safety indicator, green laser alignment crosshairs on supine draped client, and gantry head clearance.",
+      "altText": "Supine patient aligned under green positioning lasers below a linear accelerator gantry with a red BEAM ON sign on the wall",
+      "rationaleVisualCue": "Confirm <mark>all bedside IV poles, tubing, and leads clear the rotating gantry arc</mark> before exiting the room; verify the <mark>BEAM ON indicator is extinguished before re-entering</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 28322,
+      "sizeKB": 27.7,
+      "dimensions": {
+        "width": 600,
+        "height": 365
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:53:06.225Z"
+    },
+    {
       "id": "med-surg-linac-shielded-bunker-floorplan",
       "key": "local:med-surg/linac-shielded-bunker-floorplan.webp",
       "sourceType": "local-image",
@@ -6549,6 +6893,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:35.427Z"
+    },
+    {
+      "id": "pharmacology-iv-infusion-pump-pole-setup-display",
+      "key": "local:pharmacology/iv-infusion-pump-pole-setup-display.webp",
+      "sourceType": "local-image",
+      "folder": "pharmacology",
+      "file": "pharmacology/iv-infusion-pump-pole-setup-display.webp",
+      "url": "/clinical-lab/pharmacology/iv-infusion-pump-pole-setup-display.webp",
+      "title": "IV Infusion Pump, Primary Tubing & Mobile Rolling IV Pole",
+      "subject": "Pharmacology, IV Therapy & Safe Patient Transfer",
+      "clinicalFinding": "Rolling six-caster IV pole with suspended IV solution bag feeding into a volumetric smart infusion pump (inset displaying 24.0 mL/hr programmed rate).",
+      "altText": "Mobile rolling IV pole holding an IV fluid bag and volumetric infusion pump with close-up inset showing programmed mL/hr display",
+      "rationaleVisualCue": "Before transferring a client with an <mark>active IV infusion pump</mark>, keep the <mark>IV bag above venipuncture height, maintain slack in tubing, plug in battery-backed pump on arrival</mark>, and verify no gantry/bedrail line kinking.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 22632,
+      "sizeKB": 22.1,
+      "dimensions": {
+        "width": 470,
+        "height": 497
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:53:06.157Z"
     }
   ]
 }
