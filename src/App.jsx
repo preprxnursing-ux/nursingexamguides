@@ -255,24 +255,43 @@ export default function App() {
           <main className="main-content">
             {/* Eagle Obsidian-Cobalt Blueprint Hero */}
             <section className="hero-blueprint">
-              <div className="hero-header">
-                <span className="hero-eyebrow">
-                  <ShieldCheck size={14} /> Built for U.S. Nursing Proctored Sitting Exams
-                </span>
-                <h1 className="hero-title">
-                  Master Every Proctored Nursing Exam
-                  <span className="hero-title-sky">Inside Your University&apos;s Exact Blueprint.</span>
-                </h1>
-                <p className="hero-lead">
-                  Select your nursing school, course code, and unit module to unlock Blended Master Study Guides and 25-question Post-Examination Analysis Sets (Sets A–G).
-                </p>
-                <div className="hero-trust-inline">
-                  <span><strong>{healthStats?.universities || 13}</strong> Institutions</span>
-                  <span className="trust-sep">&bull;</span>
-                  <span><strong>{healthStats?.courses || 63}+</strong> Courses</span>
-                  <span className="trust-sep">&bull;</span>
-                  <span><strong>{healthStats?.units || 510}+</strong> Unit Modules</span>
+              <div className="hero-top-row">
+                <div className="hero-header">
+                  <span className="hero-eyebrow">
+                    <ShieldCheck size={14} /> Built for U.S. Nursing Proctored Sitting Exams
+                  </span>
+                  <h1 className="hero-title">
+                    Master Every Proctored Nursing Exam
+                    <span className="hero-title-sky">Inside Your University&apos;s Exact Blueprint.</span>
+                  </h1>
+                  <p className="hero-lead">
+                    Select your nursing school, course code, and unit module to unlock Blended Master Study Guides and 25-question Post-Examination Analysis Sets (Sets A–G).
+                  </p>
+                  <div className="hero-trust-inline">
+                    <span><strong>{healthStats?.universities || 13}</strong> Institutions</span>
+                    <span className="trust-sep">&bull;</span>
+                    <span><strong>{healthStats?.courses || 63}+</strong> Courses</span>
+                    <span className="trust-sep">&bull;</span>
+                    <span><strong>{healthStats?.units || 510}+</strong> Unit Modules</span>
+                  </div>
                 </div>
+
+                <a
+                  href="/"
+                  className="hero-logo-link"
+                  aria-label="NursingExamGuides.com Home"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActiveTab('home');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >
+                  <img
+                    src="/favicon.png"
+                    alt="NursingExamGuides.com Official Eagle Logo"
+                    className="hero-right-eagle"
+                  />
+                </a>
               </div>
 
               <div id="exam-finder-section">
@@ -473,14 +492,33 @@ export default function App() {
           </div>
 
           <div className="mint-footer-bottom">
-            <span>&copy; {new Date().getFullYear()} NursingExamGuides.com. All rights reserved.</span>
-            <button
-              type="button"
-              className="footer-admin-link"
-              onClick={() => { setActiveTab('admin'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            <div className="footer-bottom-meta">
+              <span>&copy; {new Date().getFullYear()} NursingExamGuides.com. All rights reserved.</span>
+              <button
+                type="button"
+                className="footer-admin-link"
+                onClick={() => { setActiveTab('admin'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              >
+                Curriculum Admin
+              </button>
+            </div>
+
+            <a
+              href="/"
+              className="footer-corner-logo-link"
+              aria-label="NursingExamGuides.com Home"
+              onClick={(e) => {
+                e.preventDefault();
+                setActiveTab('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             >
-              Curriculum Admin
-            </button>
+              <img
+                src="/favicon.png"
+                alt="NursingExamGuides.com Official Eagle Logo"
+                className="footer-corner-eagle"
+              />
+            </a>
           </div>
         </div>
       </footer>

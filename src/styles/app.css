@@ -531,9 +531,43 @@ button {
   margin-bottom: 38px;
 }
 
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
 .hero-header {
-  max-width: 800px;
-  margin-bottom: 30px;
+  max-width: 640px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.hero-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 6px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.hero-logo-link:hover {
+  transform: scale(1.05) translateY(-2px);
+}
+
+.hero-right-eagle {
+  height: 158px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(56, 152, 255, 0.45)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.42));
 }
 
 .hero-eyebrow {
@@ -1650,14 +1684,42 @@ button {
 }
 
 .mint-footer-bottom {
-  padding-top: 16px;
+  padding-top: 18px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
   font-size: 12.5px;
   color: #B7D2FA;
+}
+
+.footer-bottom-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-corner-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  text-decoration: none;
+  transition: transform 0.22s ease;
+}
+
+.footer-corner-logo-link:hover {
+  transform: scale(1.05) translateY(-2px);
+}
+
+.footer-corner-eagle {
+  height: 112px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 16px rgba(56, 152, 255, 0.42)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.4));
 }
 
 .footer-admin-link {
@@ -2313,6 +2375,22 @@ button {
     padding: 24px 16px 26px;
     border-radius: 14px;
     margin-bottom: 28px;
+  }
+  .hero-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .hero-logo-link {
+    margin-left: 0;
+    align-self: flex-end;
+  }
+  .hero-right-eagle {
+    height: 108px;
+  }
+  .footer-corner-eagle {
+    height: 88px;
   }
   .selector-panel,
   .how-it-works-panel,
