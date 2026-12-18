@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Printer, Download, BookOpen, CheckSquare, Clock, Award, RotateCcw, FileCheck2, Flag } from 'lucide-react';
 import { api } from '../api.js';
+import StackedEagleLogo from './StackedEagleLogo.jsx';
 
 function loadSavedScores() {
   try {
@@ -362,12 +363,8 @@ export default function ReplicaExamViewer({
               <h1 className="replica-school-title">{u.name}</h1>
               <p className="replica-school-sub">{u.header_subtitle} &bull; {u.exam_platform}</p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <img
-                src="/favicon.png"
-                alt="NursingExamGuides.com"
-                className="replica-header-eagle"
-              />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <StackedEagleLogo surface="dark" size="compact" />
               <span className="replica-doc-pill" style={{ background: u.accent_color }}>
                 {docMode === 'guide' ? 'Blended Master Study Guide' : `Post-Exam Set ${payload.setLetter} (${payload.totalQuestions} Qs • ${payload.sataCount} SATA)`}
               </span>

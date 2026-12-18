@@ -101,68 +101,202 @@ button {
   position: sticky;
   top: 0;
   z-index: 50;
+  overflow-x: clip;
 }
 
 .desktop-two-row-nav {
   display: block;
+  position: relative;
+  background: #FFFFFF;
+  border-bottom: 4px solid var(--logo-cobalt-deep);
 }
 
-.nav-row-1 {
-  background: linear-gradient(90deg, #FFFFFF 0%, #F5F9FF 55%, #EEF5FF 100%);
-  border-bottom: 1px solid var(--logo-border-ice);
+.desktop-nav-shell {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
 }
 
-.nav-row-1-inner {
+.nav-brand-bay {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 22px 6px 0;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+  border-right: 1.5px solid var(--logo-border-cobalt);
+  flex-shrink: 0;
+}
+
+.nav-brand-bay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 50vw;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+}
+
+.nav-rows-stack {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-row-1-strip {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 62px;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  min-height: 54px;
+  padding: 6px 0 6px 24px;
+  background: linear-gradient(90deg, #FFFFFF 0%, #F5F9FF 55%, #EEF5FF 100%);
+}
+
+.nav-row-1-strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 50vw;
+  background: #EEF5FF;
+}
+
+.nav-row-2-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 48px;
+  padding: 4px 0 4px 24px;
+  background: linear-gradient(90deg, #EEF5FF 0%, #E1EEFF 50%, #EEF5FF 100%);
+  border-top: 2px solid var(--logo-cobalt);
+}
+
+.nav-row-2-strip::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  bottom: 0;
+  left: 100%;
+  width: 50vw;
+  background: #EEF5FF;
+  border-top: 2px solid var(--logo-cobalt);
 }
 
 .brand-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
   background: none;
   border: none;
   padding: 0;
-  text-align: left;
+  text-align: center;
   flex-shrink: 0;
 }
 
-.brand-eagle-img {
-  height: 46px;
+/* Unified Stacked Eagle + Domain Logo System (Bird Above, Domain Below) */
+.stacked-logo-raster {
   width: auto;
   display: block;
   object-fit: contain;
-  flex-shrink: 0;
 }
 
-.mobile-eagle-img {
+.stacked-logo-raster-nav {
+  height: 86px;
+}
+
+.stacked-logo-raster-drawer {
+  height: 56px;
+}
+
+.stacked-eagle-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.05;
+}
+
+.stacked-eagle-bird {
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.stacked-eagle-domain {
+  display: block;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(9, 13, 22, 0.72);
+}
+
+.stacked-eagle-exam {
+  color: var(--logo-azure-light);
+}
+
+.stacked-eagle-hero .stacked-eagle-bird {
+  height: 140px;
+  filter: drop-shadow(0 0 18px rgba(56, 152, 255, 0.45)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.42));
+}
+
+.stacked-eagle-hero .stacked-eagle-domain {
+  font-size: 19px;
+  margin-top: -6px;
+}
+
+.stacked-eagle-footer .stacked-eagle-bird {
+  height: 98px;
+  filter: drop-shadow(0 0 16px rgba(56, 152, 255, 0.42)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.4));
+}
+
+.stacked-eagle-footer .stacked-eagle-domain {
+  font-size: 15px;
+  margin-top: -4px;
+}
+
+.stacked-eagle-sm .stacked-eagle-bird {
+  height: 56px;
+  filter: drop-shadow(0 0 10px rgba(56, 152, 255, 0.42));
+}
+
+.stacked-eagle-sm .stacked-eagle-domain {
+  font-size: 14.5px;
+  margin-top: -2px;
+}
+
+.stacked-eagle-compact .stacked-eagle-bird {
   height: 34px;
-  width: auto;
-  display: block;
-  object-fit: contain;
-  flex-shrink: 0;
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
 }
 
-.footer-eagle-logo {
-  height: 58px;
-  width: auto;
-  display: block;
-  object-fit: contain;
+.stacked-eagle-compact .stacked-eagle-domain {
+  font-size: 10px;
+  margin-top: -1px;
 }
 
-.replica-header-eagle {
-  height: 38px;
-  width: auto;
-  display: block;
-  object-fit: contain;
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
+.stacked-eagle-mobile .stacked-eagle-bird {
+  height: 34px;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
+}
+
+.stacked-eagle-mobile .stacked-eagle-domain {
+  font-size: 10.5px;
+  margin-top: -1px;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  text-decoration: none;
 }
 
 .brand-mark {
@@ -179,24 +313,8 @@ button {
   flex-shrink: 0;
 }
 
-.brand-name {
-  font-weight: 800;
-  font-size: 16px;
-  color: var(--logo-obsidian);
-  letter-spacing: -0.02em;
-  display: block;
-  line-height: 1.2;
-}
-
 .brand-exam-span {
   color: var(--logo-cobalt);
-}
-
-.brand-tag {
-  font-size: 11px;
-  color: var(--ink-muted);
-  display: block;
-  line-height: 1.2;
 }
 
 .utility-icon-links {
@@ -393,7 +511,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  height: 60px;
+  height: 66px;
 }
 
 .mobile-hamburger-btn {
@@ -2307,6 +2425,16 @@ button {
 
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
 @media (max-width: 1099px) {
+  .stacked-logo-raster-nav {
+    height: 76px;
+  }
+  .nav-brand-bay {
+    padding-right: 16px;
+  }
+  .nav-row-1-strip,
+  .nav-row-2-strip {
+    padding-left: 16px;
+  }
   .utility-icon-links {
     gap: 10px;
   }
@@ -2317,7 +2445,7 @@ button {
     width: 210px;
   }
   .mint-nav-links {
-    gap: 12px;
+    gap: 11px;
   }
   .drawer-columns {
     grid-template-columns: minmax(0, 1fr);
@@ -2341,23 +2469,37 @@ button {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .utility-icon-links {
     display: none;
   }
+  .nav-row-1-strip {
+    justify-content: flex-end;
+    min-height: 46px;
+  }
+  .stacked-logo-raster-nav {
+    height: 68px;
+  }
+  .nav-brand-bay {
+    padding-right: 12px;
+  }
+  .nav-row-1-strip,
+  .nav-row-2-strip {
+    padding-left: 12px;
+  }
   .mint-nav-links {
-    gap: 10px;
+    gap: 8px;
   }
   .mint-nav-link {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
   .exam-engine-pill {
-    padding: 6px 12px;
-    font-size: 11px;
+    padding: 6px 10px;
+    font-size: 10.5px;
   }
   .mint-cart-btn {
-    padding: 5px 10px;
-    font-size: 12px;
+    padding: 5px 9px;
+    font-size: 11.5px;
   }
 }
 
@@ -2386,11 +2528,17 @@ button {
     margin-left: 0;
     align-self: flex-end;
   }
-  .hero-right-eagle {
-    height: 108px;
+  .stacked-eagle-hero .stacked-eagle-bird {
+    height: 98px;
   }
-  .footer-corner-eagle {
-    height: 88px;
+  .stacked-eagle-hero .stacked-eagle-domain {
+    font-size: 14.5px;
+  }
+  .stacked-eagle-footer .stacked-eagle-bird {
+    height: 82px;
+  }
+  .stacked-eagle-footer .stacked-eagle-domain {
+    font-size: 13.5px;
   }
   .selector-panel,
   .how-it-works-panel,

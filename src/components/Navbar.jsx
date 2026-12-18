@@ -12,6 +12,7 @@ import {
   Compass,
   Library
 } from 'lucide-react';
+import StackedEagleLogo from './StackedEagleLogo.jsx';
 
 export default function Navbar({
   activeTab,
@@ -50,115 +51,109 @@ export default function Navbar({
     <header className="site-header-wrap no-print">
       {/* ==================== DESKTOP & TABLET 2-ROW STICKY NAVBAR (>= 768px) ==================== */}
       <div className="desktop-two-row-nav">
-        {/* Row 1: Top Utility Bar (~60px) */}
-        <div className="nav-row-1">
-          <div className="container nav-row-1-inner">
-            <button type="button" className="brand-logo" onClick={() => goTab('home')}>
-              <img
-                src="/favicon.png"
-                alt="NursingExamGuides.com Eagle Logo"
-                className="brand-eagle-img"
-              />
-              <span>
-                <span className="brand-name">Nursing<span className="brand-exam-span">Exam</span>Guides.com</span>
-                <span className="brand-tag">U.S. Proctored Sitting Exam Prep</span>
-              </span>
+        <div className="container desktop-nav-shell">
+          {/* Broken Top-Left Logo Bay spanning both navbar rows cleanly */}
+          <div className="nav-brand-bay">
+            <button type="button" className="brand-logo" onClick={() => goTab('home')} aria-label="NursingExamGuides.com Home">
+              <StackedEagleLogo surface="light" size="nav" />
             </button>
+          </div>
 
-            <div className="utility-icon-links" aria-label="Featured tools">
-              <button type="button" className="utility-icon-btn" onClick={() => goHomeSection('all-schools-section')}>
-                <FileText size={17} className="utility-blue-icon" />
-                <span>Exam Blueprints</span>
-              </button>
+          {/* Right Stack: Row 1 Utility Icons + Search above Row 2 Primary Navigation Strip */}
+          <div className="nav-rows-stack">
+            <div className="nav-row-1-strip">
+              <div className="utility-icon-links" aria-label="Featured tools">
+                <button type="button" className="utility-icon-btn" onClick={() => goHomeSection('all-schools-section')}>
+                  <FileText size={17} className="utility-blue-icon" />
+                  <span>Exam Blueprints</span>
+                </button>
 
-              <button type="button" className="utility-icon-btn" onClick={() => goHomeSection('exam-finder-section')}>
-                <span className="new-pill">NEW</span>
-                <BookOpen size={17} className="utility-blue-icon" />
-                <span>Study Guides</span>
-              </button>
+                <button type="button" className="utility-icon-btn" onClick={() => goHomeSection('exam-finder-section')}>
+                  <span className="new-pill">NEW</span>
+                  <BookOpen size={17} className="utility-blue-icon" />
+                  <span>Study Guides</span>
+                </button>
 
-              <button type="button" className="utility-icon-btn" onClick={() => goTab('replica')}>
-                <span className="new-pill">NEW</span>
-                <CheckSquare size={17} className="utility-blue-icon" />
-                <span>SATA Drills</span>
-              </button>
+                <button type="button" className="utility-icon-btn" onClick={() => goTab('replica')}>
+                  <span className="new-pill">NEW</span>
+                  <CheckSquare size={17} className="utility-blue-icon" />
+                  <span>SATA Drills</span>
+                </button>
 
-              <button type="button" className="utility-icon-btn" onClick={() => goTab('library')}>
-                <FileDown size={17} className="utility-blue-icon" />
-                <span>Online Library</span>
-              </button>
+                <button type="button" className="utility-icon-btn" onClick={() => goTab('library')}>
+                  <FileDown size={17} className="utility-blue-icon" />
+                  <span>Online Library</span>
+                </button>
+              </div>
+
+              <form className="nav-search-form" onSubmit={handleSearchForm}>
+                <input
+                  type="search"
+                  className="nav-search-input"
+                  placeholder="Search university, course code, or unit..."
+                  aria-label="Search university, course code, or unit"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <button type="submit" className="nav-search-btn" aria-label="Submit search">
+                  <Search size={15} />
+                </button>
+              </form>
             </div>
 
-            <form className="nav-search-form" onSubmit={handleSearchForm}>
-              <input
-                type="search"
-                className="nav-search-input"
-                placeholder="Search university, course code, or unit..."
-                aria-label="Search university, course code, or unit"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-              <button type="submit" className="nav-search-btn" aria-label="Submit search">
-                <Search size={15} />
-              </button>
-            </form>
-          </div>
-        </div>
+            <div className="nav-row-2-strip">
+              <nav className="mint-nav-links" aria-label="Primary navigation">
+                <button
+                  type="button"
+                  className={`mint-nav-link ${activeTab === 'home' ? 'active' : ''}`}
+                  onClick={() => goHomeSection('all-schools-section')}
+                >
+                  Universities
+                </button>
+                <button
+                  type="button"
+                  className="mint-nav-link"
+                  onClick={() => goHomeSection('exam-finder-section')}
+                >
+                  Study Guides
+                </button>
+                <button
+                  type="button"
+                  className="mint-nav-link"
+                  onClick={() => goHomeSection('included-section')}
+                >
+                  Practice Sets A–G
+                </button>
+                <button
+                  type="button"
+                  className={`mint-nav-link ${activeTab === 'library' ? 'active' : ''}`}
+                  onClick={() => goTab('library')}
+                >
+                  My Exam Library{libraryCount > 0 ? ` (${libraryCount})` : ''}
+                </button>
+                <button
+                  type="button"
+                  className="mint-nav-link"
+                  onClick={() => goHomeSection('how-it-works-section')}
+                >
+                  How It Works
+                </button>
+              </nav>
 
-        {/* Row 2: Mint-Aqua (#DDF5F0) Primary Navigation Strip */}
-        <div className="nav-row-2">
-          <div className="container nav-row-2-inner">
-            <nav className="mint-nav-links" aria-label="Primary navigation">
-              <button
-                type="button"
-                className={`mint-nav-link ${activeTab === 'home' ? 'active' : ''}`}
-                onClick={() => goHomeSection('all-schools-section')}
-              >
-                Universities
-              </button>
-              <button
-                type="button"
-                className="mint-nav-link"
-                onClick={() => goHomeSection('exam-finder-section')}
-              >
-                Study Guides
-              </button>
-              <button
-                type="button"
-                className="mint-nav-link"
-                onClick={() => goHomeSection('included-section')}
-              >
-                Practice Sets A–G
-              </button>
-              <button
-                type="button"
-                className={`mint-nav-link ${activeTab === 'library' ? 'active' : ''}`}
-                onClick={() => goTab('library')}
-              >
-                My Exam Library{libraryCount > 0 ? ` (${libraryCount})` : ''}
-              </button>
-              <button
-                type="button"
-                className="mint-nav-link"
-                onClick={() => goHomeSection('how-it-works-section')}
-              >
-                How It Works
-              </button>
-            </nav>
-
-            <div className="mint-nav-actions">
-              <button
-                type="button"
-                className={`exam-engine-pill ${activeTab === 'replica' ? 'active' : ''}`}
-                onClick={() => goTab('replica')}
-              >
-                EXAM ENGINE
-              </button>
-              <button type="button" className="mint-cart-btn" onClick={onOpenCart} aria-label="Open study cart">
-                <ShoppingCart size={16} />
-                <span>Cart</span>
-                <span className="mint-cart-badge">{cartCount}</span>
-              </button>
+              <div className="mint-nav-actions">
+                <button
+                  type="button"
+                  className={`exam-engine-pill ${activeTab === 'replica' ? 'active' : ''}`}
+                  onClick={() => goTab('replica')}
+                >
+                  EXAM ENGINE
+                </button>
+                <button type="button" className="mint-cart-btn" onClick={onOpenCart} aria-label="Open study cart">
+                  <ShoppingCart size={16} />
+                  <span>Cart</span>
+                  <span className="mint-cart-badge">{cartCount}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -176,13 +171,8 @@ export default function Navbar({
             <Menu size={20} />
           </button>
 
-          <button type="button" className="mobile-brand-btn" onClick={() => goTab('home')}>
-            <img
-              src="/favicon.png"
-              alt="NursingExamGuides.com Eagle Logo"
-              className="mobile-eagle-img"
-            />
-            <span className="mobile-brand-text">NursingExamGuides.com</span>
+          <button type="button" className="mobile-brand-btn" onClick={() => goTab('home')} aria-label="NursingExamGuides.com Home">
+            <StackedEagleLogo surface="dark" size="mobile" />
           </button>
 
           <button
@@ -202,10 +192,7 @@ export default function Navbar({
         <div className="mobile-drawer-backdrop" onClick={() => setMobileDrawerOpen(false)}>
           <div className="mobile-slide-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-drawer-head">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 800, color: '#090D16', fontSize: 15 }}>
-                <img src="/favicon.png" alt="NursingExamGuides.com" style={{ height: 28, width: 'auto' }} />
-                <span>Nursing<span className="brand-exam-span">Exam</span>Guides.com</span>
-              </span>
+              <StackedEagleLogo surface="light" size="drawer" />
               <button
                 type="button"
                 className="mobile-drawer-close"

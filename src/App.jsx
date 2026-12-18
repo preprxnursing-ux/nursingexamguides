@@ -11,6 +11,7 @@ import CartDrawer from './components/CartDrawer.jsx';
 import CheckoutModal from './components/CheckoutModal.jsx';
 import MyLibraryPage from './components/MyLibraryPage.jsx';
 import AdminCurriculumPage from './components/AdminCurriculumPage.jsx';
+import StackedEagleLogo from './components/StackedEagleLogo.jsx';
 
 export default function App() {
   const initialParams = new URLSearchParams(window.location.search);
@@ -286,11 +287,7 @@ export default function App() {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                 >
-                  <img
-                    src="/favicon.png"
-                    alt="NursingExamGuides.com Official Eagle Logo"
-                    className="hero-right-eagle"
-                  />
+                  <StackedEagleLogo surface="dark" size="hero" />
                 </a>
               </div>
 
@@ -448,14 +445,18 @@ export default function App() {
           <div className="mint-footer-grid">
             <div>
               <div className="footer-brand-row">
-                <img
-                  src="/favicon.png"
-                  alt="NursingExamGuides.com Official Eagle Logo"
-                  className="footer-brand-eagle"
-                />
-                <span className="footer-brand-wordmark">
-                  Nursing<span className="footer-brand-exam">Exam</span>Guides.com
-                </span>
+                <a
+                  href="/"
+                  className="footer-brand-link"
+                  aria-label="NursingExamGuides.com Home"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActiveTab('home');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >
+                  <StackedEagleLogo surface="dark" size="sm" />
+                </a>
               </div>
               <p className="footer-summary">
                 Blended Nursing Study Guides and Post-Examination Analysis Review Sets built for PN, ADN/ASN, BSN, MSN/NP, ATI, HESI, and NCLEX sitting exams.
@@ -513,11 +514,7 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
-              <img
-                src="/favicon.png"
-                alt="NursingExamGuides.com Official Eagle Logo"
-                className="footer-corner-eagle"
-              />
+              <StackedEagleLogo surface="dark" size="footer" />
             </a>
           </div>
         </div>
