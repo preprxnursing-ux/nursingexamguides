@@ -25,6 +25,8 @@ async function request(path, options = {}) {
 export const api = {
   getHealth: () => request('/health'),
   getUniversities: () => request('/universities'),
+  searchCatalog: (query, limit = 16) =>
+    request(`/search?q=${encodeURIComponent(query)}&limit=${encodeURIComponent(limit)}`),
   getCourses: (universityId) => request(`/universities/${encodeURIComponent(universityId)}/courses`),
   getUnits: (courseId) => request(`/courses/${encodeURIComponent(courseId)}/units`),
   getUnitProducts: (unitId) => request(`/units/${encodeURIComponent(unitId)}/products`),

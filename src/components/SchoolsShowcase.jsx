@@ -25,6 +25,9 @@ export default function SchoolsShowcase({
   activeTrack,
   onSelectTrack,
   searchQuery,
+  matchedUniversityIds = [],
+  requestedCourseId = '',
+  requestedUnitId = '',
   activeUniId,
   onSelectUniversity,
   onAddToCart,
@@ -51,7 +54,8 @@ export default function SchoolsShowcase({
       u.name.toLowerCase().includes(q) ||
       u.short_name.toLowerCase().includes(q) ||
       u.exam_platform.toLowerCase().includes(q) ||
-      u.tracks.some((t) => t.toLowerCase().includes(q));
+      u.tracks.some((t) => t.toLowerCase().includes(q)) ||
+      matchedUniversityIds.includes(u.id);
     return matchesTrack && matchesSearch;
   });
 
@@ -77,7 +81,10 @@ export default function SchoolsShowcase({
         if (!cancelled) {
           setCourses(data);
           if (data.length > 0) {
-            setActiveCourseId(data[0].id);
+            const preferred = requestedCourseId && data.some((c) => c.id === requestedCourseId)
+              ? requestedCourseId
+              : data[0].id;
+            setActiveCourseId(preferred);
           }
         }
       })
@@ -87,6 +94,12 @@ export default function SchoolsShowcase({
       cancelled = true;
     };
   }, [activeUniId]);
+
+  useEffect(() => {
+    if (requestedCourseId && courses.some((c) => c.id === requestedCourseId)) {
+      setActiveCourseId(requestedCourseId);
+    }
+  }, [requestedCourseId, courses]);
 
   // Load units when a course is selected inside the drawer
   useEffect(() => {
@@ -106,7 +119,10 @@ export default function SchoolsShowcase({
         if (!cancelled) {
           setUnits(data);
           if (data.length > 0) {
-            setActiveUnitId(data[0].id);
+            const preferred = requestedUnitId && data.some((u) => u.id === requestedUnitId)
+              ? requestedUnitId
+              : data[0].id;
+            setActiveUnitId(preferred);
           }
         }
       })
@@ -116,6 +132,12 @@ export default function SchoolsShowcase({
       cancelled = true;
     };
   }, [activeCourseId]);
+
+  useEffect(() => {
+    if (requestedUnitId && units.some((u) => u.id === requestedUnitId)) {
+      setActiveUnitId(requestedUnitId);
+    }
+  }, [requestedUnitId, units]);
 
   // Load product shelf when a unit is selected
   useEffect(() => {

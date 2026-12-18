@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FileText, Layers, Award } from 'lucide-react';
+import { FileText, Layers, Award, BookOpen, ShoppingCart, ArrowRight, X, Search } from 'lucide-react';
 import { api } from './api.js';
 import Navbar from './components/Navbar.jsx';
 import LeftSidebarRail from './components/LeftSidebarRail.jsx';
@@ -26,10 +26,14 @@ export default function App() {
   const [selectedCourseId, setSelectedCourseId] = useState(initialParams.get('course') || '');
   const [selectedUnitId, setSelectedUnitId] = useState(initialParams.get('unit') || '');
 
-  // Unified Schools Showcase + Left Sidebar state
+  // Unified Schools Showcase + Left Sidebar + Global Search state
   const [activeTrack, setActiveTrack] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState(null);
+  const [searchLoading, setSearchLoading] = useState(false);
   const [showcaseUniId, setShowcaseUniId] = useState(initialParams.get('uni') || '');
+  const [showcaseCourseId, setShowcaseCourseId] = useState(initialParams.get('course') || '');
+  const [showcaseUnitId, setShowcaseUnitId] = useState(initialParams.get('unit') || '');
 
   // Replica Engine active target
   const [replicaTarget, setReplicaTarget] = useState({
@@ -153,6 +157,30 @@ export default function App() {
     refreshOrders();
   }, []);
 
+  // Debounced live catalog search across Universities, Courses, and Unit Exam Modules
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (!q) {
+      setSearchResults(null);
+      setSearchLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setSearchLoading(true);
+    const timer = setTimeout(() => {
+      api.searchCatalog(q, 18)
+        .then((data) => {
+          if (!cancelled) setSearchResults(data);
+        })
+        .catch(console.error)
+        .finally(() => !cancelled && setSearchLoading(false));
+    }, 140);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [searchQuery]);
+
   const showToast = (msg) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(''), 3000);
@@ -197,6 +225,8 @@ export default function App() {
     setActiveTrack('ALL');
     setActiveTab('home');
     setShowcaseUniId(uniId);
+    setShowcaseCourseId('');
+    setShowcaseUnitId('');
     setSelectedUniId(uniId);
     setTimeout(() => {
       const target = document.getElementById(`school-drawer-${uniId}`) || document.getElementById('all-schools-section');
@@ -204,12 +234,80 @@ export default function App() {
     }, 90);
   };
 
+  const handleSelectSearchUniversity = (uniId) => {
+    setActiveTrack('ALL');
+    setSelectedUniId(uniId);
+    setSelectedCourseId('');
+    setSelectedUnitId('');
+    setShowcaseUniId(uniId);
+    setShowcaseCourseId('');
+    setShowcaseUnitId('');
+    if (activeTab === 'catalog') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setActiveTab('home');
+    setTimeout(() => scrollToSection('exam-finder-section'), 80);
+  };
+
+  const handleSelectSearchCourse = (course) => {
+    setActiveTrack('ALL');
+    setSelectedUniId(course.university_id);
+    setSelectedCourseId(course.id);
+    setSelectedUnitId('');
+    setShowcaseUniId(course.university_id);
+    setShowcaseCourseId(course.id);
+    setShowcaseUnitId('');
+    if (activeTab === 'catalog') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setActiveTab('home');
+    setTimeout(() => scrollToSection('exam-finder-section'), 80);
+  };
+
+  const handleSelectSearchUnit = (unit) => {
+    setActiveTrack('ALL');
+    setSelectedUniId(unit.university_id);
+    setSelectedCourseId(unit.course_id);
+    setSelectedUnitId(unit.id);
+    setShowcaseUniId(unit.university_id);
+    setShowcaseCourseId(unit.course_id);
+    setShowcaseUnitId(unit.id);
+    if (activeTab === 'catalog') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setActiveTab('home');
+    setTimeout(() => {
+      const shelfEl = document.querySelector('#exam-finder-section .shelf-wrapper') || document.getElementById('exam-finder-section');
+      if (shelfEl) shelfEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 220);
+  };
+
+  const handleClearSearch = () => {
+    setSearchQuery('');
+    setSearchResults(null);
+  };
+
   const handleSearchSubmit = (q) => {
     setSearchQuery(q);
     setActiveTrack('ALL');
+    if (activeTab === 'catalog') return;
     setActiveTab('home');
-    setTimeout(() => scrollToSection('all-schools-section'), 60);
+    setTimeout(() => {
+      const target = document.getElementById('search-results-section') || document.getElementById('all-schools-section');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
   };
+
+  const matchedUniversityIds = searchResults
+    ? Array.from(new Set([
+        ...(searchResults.universities || []).map((u) => u.id),
+        ...(searchResults.courses || []).map((c) => c.university_id),
+        ...(searchResults.units || []).map((u) => u.university_id)
+      ]))
+    : [];
 
   const libraryItemCount = orders.reduce((sum, o) => sum + (o.items?.length || 0), 0);
 
@@ -228,7 +326,14 @@ export default function App() {
         libraryCount={libraryItemCount}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
+        searchResults={searchResults}
+        searchLoading={searchLoading}
         onSearchSubmit={handleSearchSubmit}
+        onClearSearch={handleClearSearch}
+        onSelectSearchUniversity={handleSelectSearchUniversity}
+        onSelectSearchCourse={handleSelectSearchCourse}
+        onSelectSearchUnit={handleSelectSearchUnit}
+        onLaunchReplica={handleLaunchReplica}
         onScrollToSection={scrollToSection}
         universities={universities}
         onQuickSelectUniversity={handleQuickSelectUniversity}
@@ -300,12 +405,115 @@ export default function App() {
             />
 
             <main className="main-content">
+              {/* Live Search Results Panel wired to Navbar Searchbar */}
+              {searchQuery.trim() && (
+                <section id="search-results-section" className="global-search-panel">
+                  <div className="global-search-head">
+                    <div className="global-search-title-wrap">
+                      <Search size={17} />
+                      <div>
+                        <h3>
+                          Search Results for &ldquo;{searchQuery.trim()}&rdquo;
+                        </h3>
+                        <p>
+                          {searchLoading
+                            ? 'Searching 13 universities, 63+ courses, and 510+ exam modules...'
+                            : `${searchResults?.counts?.total || 0} matches across ${searchResults?.counts?.universities || 0} institutions, ${searchResults?.counts?.courses || 0} courses, and ${searchResults?.counts?.units || 0} unit modules`}
+                        </p>
+                      </div>
+                    </div>
+                    <button type="button" className="btn-outline btn-xs" onClick={handleClearSearch}>
+                      <X size={13} /> Clear Search
+                    </button>
+                  </div>
+
+                  {!searchLoading && searchResults?.counts?.total === 0 && (
+                    <div className="global-search-empty">
+                      No exact matches found for &ldquo;{searchQuery.trim()}&rdquo;. Try searching a school name (<strong>Galen</strong>, <strong>Chamberlain</strong>), course code (<strong>NUR 155</strong>, <strong>NR 324</strong>), or clinical topic (<strong>Preeclampsia</strong>, <strong>DKA</strong>, <strong>Pharmacology</strong>).
+                    </div>
+                  )}
+
+                  {searchResults?.courses?.length > 0 && (
+                    <div className="global-search-block">
+                      <div className="global-search-sublabel">Matching Courses ({searchResults.counts.courses})</div>
+                      <div className="global-search-course-chips">
+                        {searchResults.courses.slice(0, 8).map((c) => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            className="global-search-course-chip"
+                            onClick={() => handleSelectSearchCourse(c)}
+                          >
+                            <span className="chip-code" style={{ background: c.primary_color }}>{c.code}</span>
+                            <span className="chip-text">{c.title}</span>
+                            <span className="chip-uni">{c.university_short_name} &bull; {c.program_track}</span>
+                            <ArrowRight size={13} />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {searchResults?.units?.length > 0 && (
+                    <div className="global-search-block">
+                      <div className="global-search-sublabel">Matching Unit Exam Modules, Study Guides &amp; Sets A–G ({searchResults.counts.units})</div>
+                      <div className="global-search-grid">
+                        {searchResults.units.slice(0, 6).map((unit) => (
+                          <div key={unit.id} className="global-search-unit-card">
+                            <div className="global-search-unit-badge" style={{ color: unit.primary_color }}>
+                              {unit.university_short_name} &bull; {unit.course_code} ({unit.program_track})
+                            </div>
+                            <h4>{unit.title}</h4>
+                            <p className="global-search-domain">
+                              {(unit.focus_tags || []).slice(0, 3).join(' • ') || unit.exam_type}
+                            </p>
+                            <div className="global-search-unit-actions">
+                              <button
+                                type="button"
+                                className="btn-primary btn-xs"
+                                onClick={() => handleSelectSearchUnit(unit)}
+                              >
+                                Unlock in Finder
+                              </button>
+                              <button
+                                type="button"
+                                className="btn-outline btn-xs"
+                                onClick={() => handleLaunchReplica({ unitId: unit.id, mode: 'guide', setLetter: 'A', purchased: false })}
+                              >
+                                <BookOpen size={12} /> Study Guide
+                              </button>
+                              <button
+                                type="button"
+                                className="btn-outline btn-xs"
+                                onClick={() => handleLaunchReplica({ unitId: unit.id, mode: 'set', setLetter: 'A', purchased: false })}
+                              >
+                                <Layers size={12} /> Sets A–G
+                              </button>
+                              <button
+                                type="button"
+                                className="btn-outline btn-xs"
+                                onClick={() => handleAddBundleByUnitId(unit.id)}
+                              >
+                                <ShoppingCart size={12} /> Bundle
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </section>
+              )}
+
               {/* Unified "All Nursing Schools Together" Section */}
               <SchoolsShowcase
                 universities={universities}
                 activeTrack={activeTrack}
                 onSelectTrack={setActiveTrack}
                 searchQuery={searchQuery}
+                matchedUniversityIds={matchedUniversityIds}
+                requestedCourseId={showcaseCourseId}
+                requestedUnitId={showcaseUnitId}
                 activeUniId={showcaseUniId}
                 onSelectUniversity={setShowcaseUniId}
                 onAddToCart={handleAddToCart}
@@ -392,6 +600,9 @@ export default function App() {
           setSelectedCourseId={setSelectedCourseId}
           selectedUnitId={selectedUnitId}
           setSelectedUnitId={setSelectedUnitId}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          searchResults={searchResults}
           onAddToCart={handleAddToCart}
           onLaunchReplica={handleLaunchReplica}
         />

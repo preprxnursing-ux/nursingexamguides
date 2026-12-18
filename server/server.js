@@ -172,6 +172,175 @@ app.get('/api/universities', (req, res) => {
   })));
 });
 
+app.get('/api/search', (req, res) => {
+  const rawQuery = String(req.query.q || '').trim();
+  const maxPerGroup = Math.min(Math.max(parseInt(req.query.limit, 10) || 12, 1), 30);
+
+  if (!rawQuery) {
+    return res.json({
+      query: '',
+      counts: { universities: 0, courses: 0, units: 0, total: 0 },
+      universities: [],
+      courses: [],
+      units: []
+    });
+  }
+
+  const qLower = rawQuery.toLowerCase();
+  const qCompact = qLower.replace(/[^a-z0-9]/g, '');
+  const tokens = qLower.split(/\s+/).filter(Boolean);
+
+  const matchesTokens = (haystack) => {
+    const hLower = haystack.toLowerCase();
+    const hCompact = hLower.replace(/[^a-z0-9]/g, '');
+    if (qCompact.length >= 3 && hCompact.includes(qCompact)) return true;
+    return tokens.every((tok) => {
+      const tokCompact = tok.replace(/[^a-z0-9]/g, '');
+      return hLower.includes(tok) || (tokCompact.length >= 2 && hCompact.includes(tokCompact));
+    });
+  };
+
+  const allUniversities = db.prepare(`
+    SELECT u.*,
+      (SELECT COUNT(*) FROM courses c WHERE c.university_id = u.id) as course_count,
+      (SELECT COUNT(*) FROM course_units cu JOIN courses c2 ON cu.course_id = c2.id WHERE c2.university_id = u.id) as unit_count
+    FROM universities u
+    ORDER BY u.sort_order ASC, u.name ASC
+  `).all();
+
+  const matchedUniversities = allUniversities
+    .map((u) => {
+      const tracks = parseJsonSafe(u.tracks_json);
+      const text = `${u.name} ${u.short_name} ${u.category} ${u.exam_platform} ${u.header_subtitle} ${tracks.join(' ')}`;
+      if (!matchesTokens(text)) return null;
+      let score = 1;
+      if (u.short_name.toLowerCase() === qLower || u.name.toLowerCase().startsWith(qLower)) score += 10;
+      else if (u.name.toLowerCase().includes(qLower)) score += 5;
+      return {
+        id: u.id,
+        name: u.name,
+        short_name: u.short_name,
+        category: u.category,
+        tracks,
+        primary_color: u.primary_color,
+        accent_color: u.accent_color,
+        exam_platform: u.exam_platform,
+        course_count: u.course_count,
+        unit_count: u.unit_count,
+        score
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+
+  const allCourses = db.prepare(`
+    SELECT c.*,
+      u.name as university_name,
+      u.short_name as university_short_name,
+      u.primary_color,
+      u.accent_color,
+      (SELECT COUNT(*) FROM course_units cu WHERE cu.course_id = c.id) as unit_count
+    FROM courses c
+    JOIN universities u ON c.university_id = u.id
+    ORDER BY u.sort_order ASC, c.sort_order ASC, c.code ASC
+  `).all();
+
+  const matchedCourses = allCourses
+    .map((c) => {
+      const text = `${c.code} ${c.title} ${c.program_track} ${c.exam_format} ${c.university_name} ${c.university_short_name}`;
+      if (!matchesTokens(text)) return null;
+      let score = 1;
+      const codeLower = c.code.toLowerCase();
+      const codeCompact = codeLower.replace(/[^a-z0-9]/g, '');
+      if (codeLower === qLower || codeCompact === qCompact) score += 20;
+      else if (codeLower.startsWith(qLower) || (qCompact && codeCompact.includes(qCompact))) score += 12;
+      else if (c.title.toLowerCase().includes(qLower)) score += 6;
+      return {
+        id: c.id,
+        code: c.code,
+        title: c.title,
+        program_track: c.program_track,
+        exam_format: c.exam_format,
+        unit_count: c.unit_count,
+        university_id: c.university_id,
+        university_name: c.university_name,
+        university_short_name: c.university_short_name,
+        primary_color: c.primary_color,
+        accent_color: c.accent_color,
+        score
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.code.localeCompare(b.code));
+
+  const allUnits = db.prepare(`
+    SELECT cu.*,
+      c.id as course_id,
+      c.code as course_code,
+      c.title as course_title,
+      c.program_track,
+      u.id as university_id,
+      u.name as university_name,
+      u.short_name as university_short_name,
+      u.primary_color,
+      u.accent_color
+    FROM course_units cu
+    JOIN courses c ON cu.course_id = c.id
+    JOIN universities u ON c.university_id = u.id
+    ORDER BY u.sort_order ASC, c.sort_order ASC, cu.unit_number ASC
+  `).all();
+
+  const matchedUnits = allUnits
+    .map((unit) => {
+      const focusTags = parseJsonSafe(unit.focus_tags_json);
+      const text = `Unit ${unit.unit_number} ${unit.title} ${unit.exam_type} ${unit.topic_domain} ${focusTags.join(' ')} ${unit.course_code} ${unit.course_title} ${unit.program_track} ${unit.university_name} ${unit.university_short_name}`;
+      if (!matchesTokens(text)) return null;
+      let score = 1;
+      const titleLower = unit.title.toLowerCase();
+      const domainLower = unit.topic_domain.toLowerCase();
+      if (titleLower.includes(qLower)) score += 12;
+      if (focusTags.some((tag) => tag.toLowerCase().includes(qLower))) score += 9;
+      if (domainLower.includes(qLower)) score += 7;
+      if (unit.course_code.toLowerCase().replace(/[^a-z0-9]/g, '').includes(qCompact) && qCompact.length >= 3) score += 5;
+      return {
+        id: unit.id,
+        unit_number: unit.unit_number,
+        title: unit.title,
+        exam_type: unit.exam_type,
+        topic_domain: unit.topic_domain,
+        focus_tags: focusTags,
+        guide_price: unit.guide_price,
+        set_price: unit.set_price,
+        bundle_price: unit.bundle_price,
+        course_id: unit.course_id,
+        course_code: unit.course_code,
+        course_title: unit.course_title,
+        program_track: unit.program_track,
+        university_id: unit.university_id,
+        university_name: unit.university_name,
+        university_short_name: unit.university_short_name,
+        primary_color: unit.primary_color,
+        accent_color: unit.accent_color,
+        score
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.unit_number - b.unit_number);
+
+  res.json({
+    query: rawQuery,
+    counts: {
+      universities: matchedUniversities.length,
+      courses: matchedCourses.length,
+      units: matchedUnits.length,
+      total: matchedUniversities.length + matchedCourses.length + matchedUnits.length
+    },
+    universities: matchedUniversities.slice(0, maxPerGroup),
+    courses: matchedCourses.slice(0, maxPerGroup),
+    units: matchedUnits.slice(0, maxPerGroup)
+  });
+});
+
 app.get('/api/universities/:universityId/courses', (req, res) => {
   const { universityId } = req.params;
   const rows = db.prepare(`
