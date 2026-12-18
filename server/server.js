@@ -7,6 +7,12 @@ import { fileURLToPath } from 'node:url';
 import { db, initSchema } from './db.js';
 import { seedDatabase } from './seedData.js';
 import { generateStudyGuide, generateExamSet, renderStandaloneReplicaHtml } from './examEngine.js';
+import {
+  getExpectedPasscode,
+  signAdminToken,
+  verifyAdminToken,
+  extractBearerOrQueryToken
+} from '../shared/adminAuth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -227,10 +233,10 @@ app.get('/api/units/:unitId/products', (req, res) => {
       studyGuide: {
         sku: `${skuBase}-SG`,
         productType: 'STUDY_GUIDE',
-        title: `${course.code} ${unit.title} — Blended Unit Master Study Guide (PDF)`,
-        subtitle: `Authentic ${university.short_name} ${course.program_track} replica template with pathophysiology, hold limits, comparison matrices & bedside priority algorithms.`,
+        title: `${course.code} ${unit.title} — Blended Unit Master Study Guide`,
+        subtitle: `Authentic ${university.short_name} ${course.program_track} blueprint with pathophysiology, hold limits, comparison matrices & bedside priority algorithms.`,
         price: unit.guide_price,
-        format: 'Replica Exam PDF + Interactive Guide'
+        format: 'Interactive Online Study Guide'
       },
       reviewSets: setLetters.map((letter) => ({
         sku: `${skuBase}-SET-${letter}`,
@@ -241,7 +247,7 @@ app.get('/api/units/:unitId/products', (req, res) => {
         questionCount: 25,
         sataCount: ['A', 'C', 'E', 'G'].includes(letter) ? 6 : 5,
         price: unit.set_price,
-        format: 'Replica Proctored Simulator + PDF Audit'
+        format: 'Interactive Proctored Simulator + Distractor Audit'
       })),
       masteryBundle: {
         sku: `${skuBase}-BUNDLE`,
@@ -251,7 +257,7 @@ app.get('/api/units/:unitId/products', (req, res) => {
         price: unit.bundle_price,
         compareAtPrice: individualTotal,
         savings,
-        format: 'Full PDF Suite + All 7 Interactive Sets'
+        format: 'Full Online Suite + All 7 Interactive Sets'
       }
     }
   });
@@ -283,7 +289,31 @@ app.get('/api/generate/exam-set/:unitId/:setLetter', (req, res) => {
   res.json(examSet);
 });
 
-app.get('/api/export/html/:type/:unitId', (req, res) => {
+async function requireAdmin(req, res, next) {
+  const token = extractBearerOrQueryToken(req.headers.authorization, req.query.adminToken);
+  const ok = await verifyAdminToken(token, process.env);
+  if (!ok) {
+    return res.status(403).json({ error: 'Admin authentication required for this action.' });
+  }
+  next();
+}
+
+app.post('/api/admin/login', async (req, res) => {
+  const passcode = (req.body?.passcode || '').toString();
+  if (!passcode || passcode !== getExpectedPasscode(process.env)) {
+    return res.status(401).json({ error: 'Invalid Admin passcode.' });
+  }
+  const token = await signAdminToken(process.env);
+  res.json({ authenticated: true, token });
+});
+
+app.get('/api/admin/session', async (req, res) => {
+  const token = extractBearerOrQueryToken(req.headers.authorization, req.query.adminToken);
+  const authenticated = await verifyAdminToken(token, process.env);
+  res.json({ authenticated });
+});
+
+app.get('/api/export/html/:type/:unitId', requireAdmin, (req, res) => {
   const ctx = getUnitBundleContext(req.params.unitId);
   if (!ctx) return res.status(404).send('Course unit not found');
 
@@ -439,7 +469,7 @@ app.get('/api/orders', (req, res) => {
 });
 
 // ==================== ADMIN CURRICULUM MANAGER CRUD ====================
-app.post('/api/admin/universities', (req, res) => {
+app.post('/api/admin/universities', requireAdmin, (req, res) => {
   const b = req.body || {};
   if (!b.name || !b.short_name) return res.status(400).json({ error: 'Name and short_name are required' });
 
@@ -476,12 +506,12 @@ app.post('/api/admin/universities', (req, res) => {
   res.status(201).json({ ...created, tracks, rubric_columns: rubricCols });
 });
 
-app.delete('/api/admin/universities/:id', (req, res) => {
+app.delete('/api/admin/universities/:id', requireAdmin, (req, res) => {
   db.prepare('DELETE FROM universities WHERE id = ?').run(req.params.id);
   res.json({ deleted: true });
 });
 
-app.post('/api/admin/courses', (req, res) => {
+app.post('/api/admin/courses', requireAdmin, (req, res) => {
   const b = req.body || {};
   if (!b.university_id || !b.code || !b.title) {
     return res.status(400).json({ error: 'university_id, code, and title are required' });
@@ -506,12 +536,12 @@ app.post('/api/admin/courses', (req, res) => {
   res.status(201).json(created);
 });
 
-app.delete('/api/admin/courses/:id', (req, res) => {
+app.delete('/api/admin/courses/:id', requireAdmin, (req, res) => {
   db.prepare('DELETE FROM courses WHERE id = ?').run(req.params.id);
   res.json({ deleted: true });
 });
 
-app.post('/api/admin/units', (req, res) => {
+app.post('/api/admin/units', requireAdmin, (req, res) => {
   const b = req.body || {};
   if (!b.course_id || !b.title) {
     return res.status(400).json({ error: 'course_id and title are required' });
@@ -545,7 +575,7 @@ app.post('/api/admin/units', (req, res) => {
   res.status(201).json({ ...created, focus_tags: focusTags });
 });
 
-app.delete('/api/admin/units/:id', (req, res) => {
+app.delete('/api/admin/units/:id', requireAdmin, (req, res) => {
   db.prepare('DELETE FROM course_units WHERE id = ?').run(req.params.id);
   res.json({ deleted: true });
 });

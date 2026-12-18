@@ -85,7 +85,7 @@ export default function Navbar({
 
               <button type="button" className="utility-icon-btn" onClick={() => goTab('library')}>
                 <FileDown size={17} className="utility-blue-icon" />
-                <span>PDF Vault</span>
+                <span>Online Library</span>
               </button>
             </div>
 

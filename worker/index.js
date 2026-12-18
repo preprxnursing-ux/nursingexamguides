@@ -1,5 +1,11 @@
 import { generateStudyGuide, generateExamSet, renderStandaloneReplicaHtml } from '../server/examEngine.js';
 import {
+  getExpectedPasscode,
+  signAdminToken,
+  verifyAdminToken,
+  extractBearerOrQueryToken
+} from '../shared/adminAuth.js';
+import {
   getStats,
   listUniversities,
   listCourses,
@@ -189,10 +195,10 @@ export default {
               studyGuide: {
                 sku: `${skuBase}-SG`,
                 productType: 'STUDY_GUIDE',
-                title: `${course.code} ${unit.title} — Blended Unit Master Study Guide (PDF)`,
-                subtitle: `Authentic ${university.short_name} ${course.program_track} replica template with pathophysiology, hold limits, comparison matrices & bedside priority algorithms.`,
+                title: `${course.code} ${unit.title} — Blended Unit Master Study Guide`,
+                subtitle: `Authentic ${university.short_name} ${course.program_track} blueprint with pathophysiology, hold limits, comparison matrices & bedside priority algorithms.`,
                 price: unit.guide_price,
-                format: 'Replica Exam PDF + Interactive Guide'
+                format: 'Interactive Online Study Guide'
               },
               reviewSets: setLetters.map((letter) => ({
                 sku: `${skuBase}-SET-${letter}`,
@@ -203,7 +209,7 @@ export default {
                 questionCount: 25,
                 sataCount: ['A', 'C', 'E', 'G'].includes(letter) ? 6 : 5,
                 price: unit.set_price,
-                format: 'Replica Proctored Simulator + PDF Audit'
+                format: 'Interactive Proctored Simulator + Distractor Audit'
               })),
               masteryBundle: {
                 sku: `${skuBase}-BUNDLE`,
@@ -213,7 +219,7 @@ export default {
                 price: unit.bundle_price,
                 compareAtPrice: individualTotal,
                 savings,
-                format: 'Full PDF Suite + All 7 Interactive Sets'
+                format: 'Full Online Suite + All 7 Interactive Sets'
               }
             }
           },
@@ -245,7 +251,28 @@ export default {
         );
       }
 
+      // ==================== ADMIN AUTH & EXPORT GUARD ====================
+      if (request.method === 'POST' && pathname === '/api/admin/login') {
+        const body = await request.json().catch(() => ({}));
+        const passcode = (body?.passcode || '').toString();
+        if (!passcode || passcode !== getExpectedPasscode(env)) {
+          return jsonResponse({ error: 'Invalid Admin passcode.' }, 401, request, cfg);
+        }
+        const token = await signAdminToken(env);
+        return jsonResponse({ authenticated: true, token }, 200, request, cfg);
+      }
+
+      if (request.method === 'GET' && pathname === '/api/admin/session') {
+        const token = extractBearerOrQueryToken(request.headers.get('Authorization'), url.searchParams.get('adminToken'));
+        const authenticated = await verifyAdminToken(token, env);
+        return jsonResponse({ authenticated }, 200, request, cfg);
+      }
+
       if (request.method === 'GET' && (match = pathname.match(/^\/api\/export\/html\/([^/]+)\/([^/]+)$/))) {
+        const token = extractBearerOrQueryToken(request.headers.get('Authorization'), url.searchParams.get('adminToken'));
+        if (!(await verifyAdminToken(token, env))) {
+          return jsonResponse({ error: 'Admin authentication required for export and download.' }, 403, request, cfg);
+        }
         const type = match[1] === 'guide' ? 'guide' : 'set';
         const ctx = await getUnitBundleContext(env, decodeURIComponent(match[2]));
         if (!ctx) return new Response('Course unit not found', { status: 404 });
@@ -361,6 +388,14 @@ export default {
       }
 
       // ==================== ADMIN CURRICULUM MANAGER ====================
+      const adminOnlyPaths = pathname.startsWith('/api/admin/') && pathname !== '/api/admin/login' && pathname !== '/api/admin/session';
+      if (adminOnlyPaths) {
+        const token = extractBearerOrQueryToken(request.headers.get('Authorization'), url.searchParams.get('adminToken'));
+        if (!(await verifyAdminToken(token, env))) {
+          return jsonResponse({ error: 'Admin authentication required.' }, 403, request, cfg);
+        }
+      }
+
       if (request.method === 'POST' && pathname === '/api/admin/universities') {
         const body = await request.json().catch(() => ({}));
         if (!body.name || !body.short_name) return jsonResponse({ error: 'Name and short_name are required' }, 400, request, cfg);

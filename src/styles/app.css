@@ -2181,6 +2181,10 @@ button {
   }
 }
 
+.print-blocked-banner {
+  display: none;
+}
+
 /* ==================== PRINT / PDF EXPORT ==================== */
 @media print {
   @page {
@@ -2193,6 +2197,22 @@ button {
   }
   body {
     background: #fff !important;
+  }
+  body.no-student-print .app-root > :not(.print-blocked-banner) {
+    display: none !important;
+  }
+  body.no-student-print .print-blocked-banner {
+    display: block !important;
+    padding: 56px 24px;
+    text-align: center;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0b2545;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    margin: 32px auto;
+    max-width: 620px;
   }
   .no-print {
     display: none !important;

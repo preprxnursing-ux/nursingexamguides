@@ -38,6 +38,16 @@ export default function App() {
     purchased: false
   });
 
+  // Admin session state (gates Print / PDF / HTML Export + Admin Curriculum)
+  const [adminToken, setAdminToken] = useState(() => {
+    try {
+      return sessionStorage.getItem('neg_admin_token') || '';
+    } catch {
+      return '';
+    }
+  });
+  const [isAdmin, setIsAdmin] = useState(false);
+
   // Cart & Orders (persisted locally + synced with backend API)
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -50,6 +60,64 @@ export default function App() {
     }
   });
   const [toastMsg, setToastMsg] = useState('');
+
+  useEffect(() => {
+    if (!adminToken) {
+      setIsAdmin(false);
+      return;
+    }
+    api.checkAdminSession(adminToken)
+      .then((res) => {
+        if (res.authenticated) {
+          setIsAdmin(true);
+        } else {
+          setIsAdmin(false);
+          setAdminToken('');
+          try { sessionStorage.removeItem('neg_admin_token'); } catch { /* ignore */ }
+        }
+      })
+      .catch(() => setIsAdmin(false));
+  }, [adminToken]);
+
+  // Enforce non-admin print block body class and Ctrl+P / Cmd+P interception
+  useEffect(() => {
+    document.body.classList.toggle('no-student-print', !isAdmin);
+    if (isAdmin) return undefined;
+
+    const blockPrintShortcut = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        e.stopPropagation();
+        setToastMsg('Printing and downloading are disabled for NursingExamGuides.com study materials.');
+        setTimeout(() => setToastMsg(''), 3500);
+      }
+    };
+    window.addEventListener('keydown', blockPrintShortcut, true);
+    return () => window.removeEventListener('keydown', blockPrintShortcut, true);
+  }, [isAdmin]);
+
+  const handleAdminLogin = async (passcode) => {
+    const res = await api.adminLogin(passcode);
+    try {
+      sessionStorage.setItem('neg_admin_token', res.token);
+    } catch {
+      // ignore
+    }
+    setAdminToken(res.token);
+    setIsAdmin(true);
+    showToast('Admin session active.');
+  };
+
+  const handleAdminLogout = () => {
+    try {
+      sessionStorage.removeItem('neg_admin_token');
+    } catch {
+      // ignore
+    }
+    setAdminToken('');
+    setIsAdmin(false);
+    showToast('Signed out of Admin session.');
+  };
 
   const loadCurriculum = async () => {
     const [unis, health] = await Promise.all([api.getUniversities(), api.getHealth()]);
@@ -146,6 +214,11 @@ export default function App() {
 
   return (
     <div className="app-root">
+      {!isAdmin && (
+        <div className="print-blocked-banner" aria-live="polite">
+          Printing and downloading are disabled for NursingExamGuides.com study materials.
+        </div>
+      )}
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -260,10 +333,10 @@ export default function App() {
                   </div>
 
                   <div className="included-card">
-                    <span className="product-pill"><Award size={12} /> Print-Ready PDFs</span>
-                    <h3>Clean, Print-Ready PDFs</h3>
+                    <span className="product-pill"><Award size={12} /> 24/7 Online Access</span>
+                    <h3>24/7 Interactive Online Library</h3>
                     <p>
-                      Formatted so questions and rationales never split awkwardly across pages—ready to print or download for final exam review.
+                      Access your blended study guides, timed practice sets A–G, and distractor audits anytime on desktop, tablet, or mobile.
                     </p>
                   </div>
                 </div>
@@ -292,8 +365,8 @@ export default function App() {
                     </div>
                     <div className="how-step">
                       <span className="how-num">3</span>
-                      <h3>Audit Distractors &amp; Export PDFs</h3>
-                      <p>Master every distractor trap using the 4-part rationale box and export clean, print-ready PDFs for test week.</p>
+                      <h3>Audit Distractors &amp; Track Mastery</h3>
+                      <p>Master every distractor trap using the 4-part rationale box and save your exam scores online across any device.</p>
                     </div>
                   </div>
                 </div>
@@ -325,6 +398,8 @@ export default function App() {
           initialMode={replicaTarget.mode}
           initialSetLetter={replicaTarget.setLetter}
           isPurchased={replicaTarget.purchased}
+          isAdmin={isAdmin}
+          adminToken={adminToken}
           onAddBundleToCart={handleAddBundleByUnitId}
         />
       )}
@@ -343,6 +418,13 @@ export default function App() {
         <AdminCurriculumPage
           universities={universities}
           onCurriculumChanged={loadCurriculum}
+          isAdmin={isAdmin}
+          onAdminLogin={handleAdminLogin}
+          onAdminLogout={handleAdminLogout}
+          onOpenAdminExportStudio={() => {
+            setActiveTab('replica');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         />
       )}
 

@@ -239,7 +239,7 @@ export default function CascadingSelector({
             {/* 1. Blended Unit Master Study Guide */}
             <div className="product-card">
               <div>
-                <span className="product-pill"><BookOpen size={12} /> 1. Master Study Guide (PDF)</span>
+                <span className="product-pill"><BookOpen size={12} /> 1. Master Study Guide</span>
                 <h3 className="product-title">{shelf.products.studyGuide.title}</h3>
                 <p className="product-desc">{shelf.products.studyGuide.subtitle}</p>
                 <ul className="product-bullets">
@@ -251,7 +251,7 @@ export default function CascadingSelector({
               <div>
                 <div className="price-row">
                   <span className="price-main">${shelf.products.studyGuide.price.toFixed(2)}</span>
-                  <span style={{ fontSize: 12, color: '#64748b' }}>Instant PDF + Replica View</span>
+                  <span style={{ fontSize: 12, color: '#64748b' }}>Instant Online Access</span>
                 </div>
                 <div className="btn-row">
                   <button
@@ -333,7 +333,7 @@ export default function CascadingSelector({
                 <h3 className="product-title">{shelf.products.masteryBundle.title}</h3>
                 <p className="product-desc">{shelf.products.masteryBundle.subtitle}</p>
                 <ul className="product-bullets">
-                  <li><strong>Blended Unit Master Study Guide</strong> (Replica PDF)</li>
+                  <li><strong>Blended Unit Master Study Guide</strong> (Online Access)</li>
                   <li><strong>All 7 Post-Exam Sets (Sets A–G)</strong> — 175 clinical items</li>
                   <li><strong>39 SATA NGN Items</strong> + Proctored Sitting Simulator</li>
                 </ul>

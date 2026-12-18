@@ -170,7 +170,7 @@ export default function LeftSidebarRail({
           className="explore-pill pill-purple"
           onClick={() => onNavigateTab('replica')}
         >
-          Print-Ready PDFs
+          Distractor Audits
         </button>
         <button
           type="button"

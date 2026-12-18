@@ -1,8 +1,18 @@
 const API_BASE = '/api';
 
+export function getStoredAdminToken() {
+  try {
+    return sessionStorage.getItem('neg_admin_token') || '';
+  } catch {
+    return '';
+  }
+}
+
 async function request(path, options = {}) {
+  const token = getStoredAdminToken();
+  const authHeader = token ? { Authorization: `Bearer ${token}` } : {};
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    headers: { 'Content-Type': 'application/json', ...authHeader, ...(options.headers || {}) },
     ...options
   });
   const data = await res.json().catch(() => ({}));
@@ -25,7 +35,10 @@ export const api = {
   validatePromo: (code) => request('/promo/validate', { method: 'POST', body: JSON.stringify({ code }) }),
   createOrder: (payload) => request('/orders', { method: 'POST', body: JSON.stringify(payload) }),
   getOrders: (email = '') => request(`/orders${email ? `?email=${encodeURIComponent(email)}` : ''}`),
-  // Admin CRUD
+  // Admin Auth & CRUD
+  adminLogin: (passcode) => request('/admin/login', { method: 'POST', body: JSON.stringify({ passcode }) }),
+  checkAdminSession: (token) =>
+    request(`/admin/session${token ? `?adminToken=${encodeURIComponent(token)}` : ''}`),
   createUniversity: (payload) => request('/admin/universities', { method: 'POST', body: JSON.stringify(payload) }),
   deleteUniversity: (id) => request(`/admin/universities/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   createCourse: (payload) => request('/admin/courses', { method: 'POST', body: JSON.stringify(payload) }),

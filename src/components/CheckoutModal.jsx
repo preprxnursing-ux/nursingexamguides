@@ -70,7 +70,7 @@ export default function CheckoutModal({ open, onClose, cart, onOrderComplete }) 
                 <CheckCircle2 size={20} /> Order {receipt.orderNumber} Confirmed!
               </div>
               <p style={{ margin: '6px 0 0', fontSize: 13, color: '#334155' }}>
-                Personalized replica PDFs &amp; Post-Exam Sets have been unlocked in <strong>My Exam Library</strong> for <strong>{receipt.customerName}</strong> ({receipt.cohortLabel}). Receipt sent from <strong>support@nursingexamguides.com</strong> to {receipt.customerEmail}.
+                Your Blended Study Guides &amp; Post-Exam Sets have been unlocked in <strong>My Exam Library</strong> for <strong>{receipt.customerName}</strong> ({receipt.cohortLabel}). Receipt sent from <strong>support@nursingexamguides.com</strong> to {receipt.customerEmail}.
               </p>
             </div>
             <div style={{ fontSize: 13, marginBottom: 16 }}>
@@ -87,7 +87,7 @@ export default function CheckoutModal({ open, onClose, cart, onOrderComplete }) 
         ) : (
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label>Candidate Name (printed on your Replica Exam Strip)</label>
+              <label>Candidate Name (displayed on your Exam Header Strip)</label>
               <input className="input-field" required value={customerName} onChange={(e) => setCustomerName(e.target.value)} />
             </div>
             <div className="form-group">

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { PlusCircle, Trash2, Building2, BookMarked, Layers } from 'lucide-react';
+import { PlusCircle, Trash2, Building2, BookMarked, Layers, Lock, LogOut, Printer, ShieldCheck } from 'lucide-react';
 import { api } from '../api.js';
 
 const DOMAIN_OPTIONS = [
@@ -18,7 +18,18 @@ const DOMAIN_OPTIONS = [
   'crit-sepsis-burns', 'leadership-predictor'
 ];
 
-export default function AdminCurriculumPage({ universities, onCurriculumChanged }) {
+export default function AdminCurriculumPage({
+  universities,
+  onCurriculumChanged,
+  isAdmin = false,
+  onAdminLogin,
+  onAdminLogout,
+  onOpenAdminExportStudio
+}) {
+  const [passcode, setPasscode] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authSubmitting, setAuthSubmitting] = useState(false);
+
   const [selectedUniId, setSelectedUniId] = useState(universities[0]?.id || 'galen');
   const [courses, setCourses] = useState([]);
   const [selectedCourseId, setSelectedCourseId] = useState('');
@@ -138,8 +149,75 @@ export default function AdminCurriculumPage({ universities, onCurriculumChanged 
     await onCurriculumChanged();
   };
 
+  const handleLoginSubmit = async (e) => {
+    e.preventDefault();
+    setAuthError('');
+    setAuthSubmitting(true);
+    try {
+      await onAdminLogin(passcode);
+      setPasscode('');
+    } catch (err) {
+      setAuthError(err.message || 'Authentication failed');
+    } finally {
+      setAuthSubmitting(false);
+    }
+  };
+
+  if (!isAdmin) {
+    return (
+      <div className="container page-section">
+        <div className="selector-panel" style={{ maxWidth: 460, margin: '24px auto', padding: 32 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10, color: '#0B2545' }}>
+            <Lock size={22} />
+            <h2 style={{ margin: 0, fontSize: 20 }}>Admin Authentication</h2>
+          </div>
+          <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#64748b' }}>
+            Sign in with your Administrator passcode to manage nursing schools, courses, units, and PDF/Print export tools.
+          </p>
+          <form onSubmit={handleLoginSubmit}>
+            <div className="form-group">
+              <label htmlFor="admin-passcode-input">Administrator Passcode</label>
+              <input
+                id="admin-passcode-input"
+                type="password"
+                className="input-field"
+                required
+                placeholder="Enter Admin passcode"
+                value={passcode}
+                onChange={(e) => setPasscode(e.target.value)}
+              />
+            </div>
+            {authError && (
+              <div style={{ color: '#b91c1c', fontSize: 13, fontWeight: 600, marginBottom: 12 }}>
+                {authError}
+              </div>
+            )}
+            <button className="btn-primary" style={{ width: '100%' }} disabled={authSubmitting}>
+              {authSubmitting ? 'Verifying...' : 'Sign In as Admin'}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="container page-section">
+      <div className="replica-controls" style={{ background: '#ecfdf5', borderColor: '#10b981', marginBottom: 24 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#065f46', fontWeight: 700, fontSize: 14 }}>
+          <ShieldCheck size={18} />
+          Authenticated as Admin &mdash; Curriculum Manager &amp; PDF/Print Export Unlocked
+        </div>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <button type="button" className="btn-primary" onClick={onOpenAdminExportStudio}>
+            <Printer size={15} /> Open Admin Export / Print Studio
+          </button>
+          <button type="button" className="btn-secondary" onClick={onAdminLogout}>
+            <LogOut size={15} /> Sign Out
+          </button>
+        </div>
+      </div>
+
       <div className="section-heading">
         <div>
           <h2>Admin Curriculum &amp; Replica Theme Manager</h2>

@@ -15,6 +15,8 @@ export default function ReplicaExamViewer({
   initialMode = 'set',
   initialSetLetter = 'A',
   isPurchased = false,
+  isAdmin = false,
+  adminToken = '',
   onAddBundleToCart
 }) {
   const [docMode, setDocMode] = useState(initialMode); // 'guide' | 'set'
@@ -157,7 +159,15 @@ export default function ReplicaExamViewer({
   const isSerif = u?.font_style?.includes('serif');
   const scoreSummary = submitted ? computeScore() : null;
   const showAuditBoxes = examMode === 'audit' || submitted;
-  const exportUrl = `/api/export/html/${docMode === 'guide' ? 'guide' : 'set'}/${encodeURIComponent(unitId)}?setLetter=${encodeURIComponent(setLetter)}&candidateName=${encodeURIComponent(candidateName)}&cohortLabel=${encodeURIComponent(cohortLabel)}`;
+
+  const handleAdminPrint = () => {
+    if (!isAdmin) return;
+    window.print();
+  };
+
+  const exportUrl = isAdmin && adminToken
+    ? `/api/export/html/${docMode === 'guide' ? 'guide' : 'set'}/${encodeURIComponent(unitId)}?setLetter=${encodeURIComponent(setLetter)}&candidateName=${encodeURIComponent(candidateName)}&cohortLabel=${encodeURIComponent(cohortLabel)}&adminToken=${encodeURIComponent(adminToken)}`
+    : '';
 
   return (
     <div className="container page-section">
@@ -213,12 +223,16 @@ export default function ReplicaExamViewer({
             </>
           )}
 
-          <button className="btn-secondary" onClick={() => window.print()}>
-            <Printer size={15} /> Print / PDF
-          </button>
-          <a className="btn-secondary" href={exportUrl}>
-            <Download size={15} /> HTML Export
-          </a>
+          {isAdmin && (
+            <>
+              <button className="btn-secondary" onClick={handleAdminPrint}>
+                <Printer size={15} /> Export PDF / Print
+              </button>
+              <a className="btn-secondary" href={exportUrl}>
+                <Download size={15} /> Download HTML
+              </a>
+            </>
+          )}
         </div>
       </div>
 
