@@ -284,6 +284,32 @@ function scoreQuestionRelevance(question, topicDomain, relatedDomains, sameSubje
 }
 
 function permuteQuestionOptions(question, rng) {
+  const exhibitsList = Array.isArray(question.exhibits) && question.exhibits.length > 0
+    ? question.exhibits
+    : question.exhibit
+      ? [question.exhibit]
+      : null;
+
+  if (question.type === 'hotspot') {
+    return {
+      id: question.id,
+      type: 'hotspot',
+      ncjmm: question.ncjmm,
+      stem: question.stem,
+      cues: question.cues,
+      exhibit: question.exhibit || exhibitsList?.[0] || null,
+      exhibits: exhibitsList,
+      hotspotTarget: question.hotspotTarget || null,
+      rationaleVisualCue: question.rationaleVisualCue || '',
+      options: [],
+      correctKeys: ['HOTSPOT'],
+      correctAnswerSummary: question.hotspotTarget?.label || 'Click inside the highlighted clinical zone',
+      pathoRationale: question.pathoRationale,
+      distractorAudit: question.distractorAudit || {},
+      masteryRule: question.masteryRule
+    };
+  }
+
   const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
   const indexed = question.options.map((opt) => ({
     oldKey: opt.key,
@@ -321,7 +347,9 @@ function permuteQuestionOptions(question, rng) {
     ncjmm: question.ncjmm,
     stem: question.stem,
     cues: question.cues,
-    exhibit: question.exhibit || null,
+    exhibit: question.exhibit || exhibitsList?.[0] || null,
+    exhibits: exhibitsList,
+    hotspotTarget: null,
     rationaleVisualCue: question.rationaleVisualCue || '',
     options: newOptions,
     correctKeys: newCorrectKeys,
@@ -332,7 +360,7 @@ function permuteQuestionOptions(question, rng) {
   };
 }
 
-export function generateExamSet({ university, course, unit, setLetter = 'A', candidateName = 'Registered Candidate', cohortLabel = 'Cohort 2026' }) {
+export function generateExamSet({ university, course, unit, setLetter = 'A', candidateName = 'Registered Candidate', cohortLabel = 'Cohort 2026', assignedExhibits = [] }) {
   const normalizedSet = ['A', 'B', 'C', 'D', 'E', 'F', 'G'].includes(setLetter.toUpperCase())
     ? setLetter.toUpperCase()
     : 'A';
@@ -377,10 +405,12 @@ export function generateExamSet({ university, course, unit, setLetter = 'A', can
   // When a course shares a topic_domain across 2-4 sibling units, partition Sets A-B cleanly across siblingIndex
   // by interleaving tier4 + same-subject tier3 so siblings never serve identical Set A exams!
   const buildOrderedTypePool = (itemType, targetPerSetFn) => {
-    const typeItems = scored.filter((x) => x.q.type === itemType);
+    const typeItems = scored.filter((x) =>
+      itemType === 'single' ? (x.q.type === 'single' || x.q.type === 'hotspot') : x.q.type === itemType
+    );
     const rawTier4 = typeItems.filter((x) => x.rel === 4).sort((a, b) => a.tie - b.tie);
-    const visual4 = rawTier4.filter((x) => Boolean(x.q.exhibit));
-    const plain4 = rawTier4.filter((x) => !x.q.exhibit);
+    const visual4 = rawTier4.filter((x) => Boolean(x.q.exhibit || (Array.isArray(x.q.exhibits) && x.q.exhibits.length > 0)));
+    const plain4 = rawTier4.filter((x) => !x.q.exhibit && !(Array.isArray(x.q.exhibits) && x.q.exhibits.length > 0));
     // Spread visual exhibit items across the top of Sets A -> G so every clinical set stays visually grounded
     const tier4 = [];
     let vi = 0;
@@ -473,6 +503,42 @@ export function generateExamSet({ university, course, unit, setLetter = 'A', can
       setLetter: normalizedSet,
       ...formatted
     });
+  }
+
+  // Surface any Admin Quick-Assigned 5/5-verified Clinical Lab exhibits that aren't already in this set
+  if (Array.isArray(assignedExhibits) && assignedExhibits.length > 0) {
+    for (const ex of assignedExhibits) {
+      if (ex.auditStatus !== 'verified' || ex.legalFlagged) continue;
+      const alreadyPresent = items.some((it) =>
+        (it.exhibits || (it.exhibit ? [it.exhibit] : [])).some((e) => e.preset === ex.preset || (ex.url && e.imageUrl === ex.url))
+      );
+      if (alreadyPresent) continue;
+      const slot = items.find((it) => it.type === 'single' && !it.exhibit && (!it.exhibits || it.exhibits.length === 0));
+      if (slot) {
+        const mapped = ex.sourceType === 'local-image'
+          ? {
+              tabLabel: ex.title || 'Clinical Photo',
+              id: ex.id || ex.key,
+              type: 'local-image',
+              imageUrl: ex.url,
+              title: ex.title,
+              caption: ex.attribution ? `Verified Clinical Exhibit • Attribution: ${ex.attribution}` : 'Verified Clinical Image Lab Exhibit (5/5 Criteria Passed)'
+            }
+          : {
+              tabLabel: ex.type?.toUpperCase() || 'Exhibit',
+              id: ex.key,
+              type: ex.type,
+              preset: ex.preset,
+              title: ex.title,
+              caption: ex.attribution ? `Verified Clinical Exhibit • ${ex.attribution}` : 'Calibrated Clinical Exhibit'
+            };
+        slot.exhibit = mapped;
+        slot.exhibits = [mapped];
+        if (!slot.rationaleVisualCue) {
+          slot.rationaleVisualCue = `Inspect key clinical landmarks in <mark>${ex.title}</mark> alongside patient cues before prioritizing interventions.`;
+        }
+      }
+    }
   }
 
   const rubric = buildRubricRows(university, course, unit);
@@ -617,16 +683,37 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
         </div>`;
       }).join('');
 
-      const auditRows = item.options.map((opt) => `
-        <li><strong>Option ${opt.key}:</strong> ${item.distractorAudit[opt.key] || ''}</li>
-      `).join('');
+      const linkedExhibits = Array.isArray(item.exhibits) && item.exhibits.length > 0
+        ? item.exhibits
+        : item.exhibit
+          ? [item.exhibit]
+          : [];
 
-      const exhibitHtml = item.exhibit
-        ? `<div class="exhibit-frame">
-            ${renderClinicalExhibitSvg(item.exhibit)}
-            ${item.exhibit.caption ? `<div class="exhibit-caption">${item.exhibit.caption}</div>` : ''}
-          </div>`
-        : '';
+      const exhibitHtml = linkedExhibits.map((ex, eIdx) => {
+        const svgOrImg = ex.type === 'local-image' && ex.imageUrl
+          ? `<img src="${ex.imageUrl}" alt="${ex.title || 'Clinical Exhibit'}" style="max-width:100%;height:auto;display:block;border-radius:6px;" />`
+          : renderClinicalExhibitSvg(ex);
+        const tabTag = linkedExhibits.length > 1 && ex.tabLabel
+          ? `<div style="font-size:11px;font-weight:800;color:#0b2545;margin-bottom:5px;text-transform:uppercase;">Exhibit Tab ${eIdx + 1}: ${ex.tabLabel}</div>`
+          : '';
+        return `<div class="exhibit-frame">
+          ${tabTag}
+          ${svgOrImg}
+          ${ex.caption ? `<div class="exhibit-caption">${ex.caption}</div>` : ''}
+        </div>`;
+      }).join('');
+
+      const auditRows = item.type === 'hotspot'
+        ? `<li><strong>Hot-Spot Clinical Landmark:</strong> ${item.distractorAudit?.HOTSPOT || item.correctAnswerSummary}</li>`
+        : item.options.map((opt) => `
+            <li><strong>Option ${opt.key}:</strong> ${item.distractorAudit[opt.key] || ''}</li>
+          `).join('');
+
+      const badgeLabel = item.type === 'sata'
+        ? 'SATA — Select All That Apply'
+        : item.type === 'hotspot'
+          ? 'HOT-SPOT — Click Clinical Zone'
+          : 'Single Best Answer';
 
       const visualCueHtml = item.rationaleVisualCue
         ? `<p><strong>Visual Exhibit Landmark Cue:</strong> ${item.rationaleVisualCue}</p>`
@@ -637,7 +724,7 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
           <div class="q-header">
             <span class="q-num">Question ${item.questionNumber} of ${payload.totalQuestions}</span>
             <span class="q-badges">
-              <span class="badge ${item.type === 'sata' ? 'badge-sata' : 'badge-sba'}">${item.type === 'sata' ? 'SATA — Select All That Apply' : 'Single Best Answer'}</span>
+              <span class="badge ${item.type === 'sata' ? 'badge-sata' : 'badge-sba'}">${badgeLabel}</span>
               <span class="badge badge-ncjmm">${item.ncjmm}</span>
             </span>
           </div>

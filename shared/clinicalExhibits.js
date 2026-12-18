@@ -176,6 +176,16 @@ function buildEcgSvg(preset, title) {
     }
     trace += ` L 790,${baseY}`;
     footer = 'Leads II, III, aVF + V4R • 25 mm/s • 3 mm Inferior & Right Ventricular ST Elevation • HR: 96 bpm';
+  } else if (preset === 'hyperkalemia-peaked-t') {
+    // Tall narrow-base tented peaked T waves (8.5 mm = 42px), wide QRS (0.16s = 20px), flattened P waves at ~54 bpm (R-R ~139px)
+    for (let sx = 76; sx < 700; sx += 139) {
+      trace += ` L ${sx},${baseY} Q ${sx + 8},${baseY - 2} ${sx + 16},${baseY}`;
+      const qx = sx + 22;
+      trace += ` L ${qx},${baseY + 8} L ${qx + 8},${baseY - 46} L ${qx + 18},${baseY + 18} L ${qx + 22},${baseY}`;
+      trace += ` L ${qx + 30},${baseY - 4} L ${qx + 38},${baseY - 44} L ${qx + 46},${baseY - 4} L ${qx + 54},${baseY}`;
+    }
+    trace += ` L 790,${baseY}`;
+    footer = 'Lead II • 25 mm/s • Tall Narrow-Base Tented Peaked T Waves + Wide QRS (0.16s) + Flat P • HR: 54 bpm';
   } else {
     // Torsades de Pointes twisting spindle envelope
     for (let x = 66; x <= 786; x += 2) {
@@ -675,6 +685,112 @@ function buildBurnChartSvg(preset, title) {
   </svg>`;
 }
 
+function buildAnatomySvg(preset, title) {
+  const W = 760;
+  const H = 280;
+
+  if (preset === 'ventrogluteal-im') {
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;height:auto;border-radius:8px;background:#f8fafc;border:1px solid #cbd5e1;" role="img" aria-label="${esc(title)}">
+      <title>${esc(title)}</title>
+      <rect x="0" y="0" width="${W}" height="30" fill="#0b2545" />
+      <text x="16" y="19" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">${esc(title)}</text>
+      <text x="${W - 16}" y="19" text-anchor="end" fill="#93c5fd" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">LATERAL HIP ANATOMY • HOT-SPOT LANDMARK</text>
+
+      <!-- Lateral Hip Contour (Patient lying on side, head left, thigh right-down) -->
+      <path d="M 110,170 C 125,85 215,48 355,46 C 485,44 590,74 652,135 L 668,248 L 118,248 Z" fill="#fff7ed" stroke="#94a3b8" stroke-width="2" />
+
+      <!-- Iliac Crest Superior Curve -->
+      <path d="M 278,94 Q 390,56 502,90" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" />
+      <text x="390" y="64" text-anchor="middle" fill="#92400e" font-family="Inter, sans-serif" font-size="11" font-weight="800">Iliac Crest</text>
+
+      <!-- Anterior Superior Iliac Spine (ASIS - anterior/right) -->
+      <circle cx="496" cy="116" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+      <text x="514" y="114" fill="#92400e" font-family="Inter, sans-serif" font-size="11" font-weight="800">ASIS (Anterior Iliac Spine)</text>
+
+      <!-- Greater Trochanter of Femur -->
+      <ellipse cx="385" cy="202" rx="34" ry="22" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+      <line x1="385" y1="224" x2="405" y2="262" stroke="#64748b" stroke-width="10" stroke-linecap="round" opacity="0.45" />
+      <text x="385" y="206" text-anchor="middle" fill="#0f172a" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">Greater Trochanter</text>
+
+      <!-- Posterior Gluteus Maximus & Sciatic Nerve Danger Zone (Left/Posterior) -->
+      <path d="M 235,108 Q 212,175 232,248" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="6 4" />
+      <text x="206" y="182" text-anchor="end" fill="#b91c1c" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">Sciatic Nerve</text>
+      <text x="206" y="196" text-anchor="end" fill="#b91c1c" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">(Posterior / Unsafe)</text>
+
+      <!-- Subtle dashed triangle cue connecting Trochanter -> ASIS -> Iliac Crest (no answer text!) -->
+      <polygon points="385,180 482,118 362,88" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />
+
+      <!-- Anterolateral Vastus Lateralis Reference far right -->
+      <text x="582" y="208" fill="#475569" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Anterior Thigh</text>
+      <text x="582" y="222" fill="#475569" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">(Distal Lateral)</text>
+
+      <rect x="0" y="256" width="${W}" height="24" fill="#f1f5f9" />
+      <text x="16" y="272" fill="#0b2545" font-family="Inter, sans-serif" font-size="11" font-weight="700">Click directly on the anatomical muscle pocket formed within the trochanter-ASIS-iliac crest V-triangle.</text>
+    </svg>`;
+  }
+
+  // Default: 'auscultation-chest' Anterior Thoracic Rib Cage & ICS Map
+  const ribYs = [74, 102, 130, 158, 186, 214];
+  let ribsSvg = '';
+  ribYs.forEach((ry, idx) => {
+    const icsNum = idx + 1;
+    // Right ribs (viewer left) & Left ribs (viewer right)
+    ribsSvg += `
+      <path d="M 358,${ry} Q 255,${ry + 10} 200,${ry - 6}" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round" />
+      <path d="M 402,${ry} Q 505,${ry + 10} 560,${ry - 6}" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round" />
+    `;
+    if (icsNum <= 5) {
+      const icsY = ry + 14;
+      const ord = icsNum === 1 ? '1st' : icsNum === 2 ? '2nd' : icsNum === 3 ? '3rd' : `${icsNum}th`;
+      ribsSvg += `<text x="172" y="${icsY + 4}" text-anchor="end" fill="#475569" font-family="Inter, sans-serif" font-size="10" font-weight="800">${ord} ICS</text>`;
+      ribsSvg += `<text x="588" y="${icsY + 4}" fill="#475569" font-family="Inter, sans-serif" font-size="10" font-weight="800">${ord} ICS</text>`;
+    }
+  });
+
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;height:auto;border-radius:8px;background:#ffffff;border:1px solid #cbd5e1;" role="img" aria-label="${esc(title)}">
+    <title>${esc(title)}</title>
+    <rect x="0" y="0" width="${W}" height="30" fill="#0b2545" />
+    <text x="16" y="19" fill="#ffffff" font-family="Inter, sans-serif" font-size="12" font-weight="700">${esc(title)}</text>
+    <text x="${W - 16}" y="19" text-anchor="end" fill="#93c5fd" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">ANTERIOR THORAX • HOT-SPOT LANDMARK</text>
+
+    <!-- Torso Silhouette -->
+    <path d="M 185,46 L 575,46 Q 605,82 588,246 L 172,246 Q 155,82 185,46 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6" />
+
+    <!-- Right & Left Patient Labels -->
+    <text x="206" y="60" fill="#64748b" font-family="Inter, sans-serif" font-size="10" font-weight="800">PATIENT RIGHT</text>
+    <text x="554" y="60" text-anchor="end" fill="#64748b" font-family="Inter, sans-serif" font-size="10" font-weight="800">PATIENT LEFT</text>
+
+    <!-- Clavicles -->
+    <path d="M 358,54 Q 275,44 198,64" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+    <path d="M 402,54 Q 485,44 562,64" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+
+    <!-- Ribs & ICS Guides -->
+    ${ribsSvg}
+
+    <!-- Sternum -->
+    <rect x="360" y="54" width="40" height="148" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6" />
+    <polygon points="380,202 371,222 389,222" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" />
+    <text x="380" y="132" text-anchor="middle" fill="#334155" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" transform="rotate(-90 380 132)">STERNUM</text>
+
+    <!-- Midsternal & Left Midclavicular Line Guides -->
+    <line x1="460" y1="52" x2="460" y2="242" stroke="#0b6bdb" stroke-width="1.4" stroke-dasharray="5 4" />
+    <text x="464" y="238" fill="#0b6bdb" font-family="Inter, sans-serif" font-size="10" font-weight="800">Left Midclavicular Line (MCL)</text>
+
+    <!-- Subtle faint heart silhouette behind left ribs 3-5 -->
+    <path d="M 378,108 C 412,96 456,126 458,180 C 425,198 378,186 364,158 Z" fill="#fee2e2" stroke="#f87171" stroke-width="1.2" opacity="0.55" />
+
+    <!-- Sternal border neutral marker dots (unlabeled so student genuinely selects the right ICS!) -->
+    <circle cx="348" cy="116" r="5" fill="#94a3b8" opacity="0.55" />
+    <circle cx="412" cy="116" r="5" fill="#94a3b8" opacity="0.55" />
+    <circle cx="412" cy="144" r="5" fill="#94a3b8" opacity="0.55" />
+    <circle cx="412" cy="172" r="5" fill="#94a3b8" opacity="0.55" />
+    <circle cx="460" cy="200" r="5" fill="#94a3b8" opacity="0.55" />
+
+    <rect x="0" y="256" width="${W}" height="24" fill="#f1f5f9" />
+    <text x="16" y="272" fill="#0b2545" font-family="Inter, sans-serif" font-size="11" font-weight="700">Click the exact intercostal space &amp; line landmark specified in the clinical prompt.</text>
+  </svg>`;
+}
+
 export const CLINICAL_EXHIBIT_CATALOG = [
   { key: 'ecg:inferior-rv-stemi', type: 'ecg', preset: 'inferior-rv-stemi', title: '12-Lead Strip: Inferior / Right Ventricular STEMI (Leads II, III, aVF + V4R)', calibration: '25 mm/s • 10 mm/mV' },
   { key: 'ecg:anterior-stemi', type: 'ecg', preset: 'anterior-stemi', title: '12-Lead Strip: Anterior Wall STEMI (Leads V2–V4)', calibration: '25 mm/s • 10 mm/mV' },
@@ -684,6 +800,7 @@ export const CLINICAL_EXHIBIT_CATALOG = [
   { key: 'ecg:sinus-bradycardia', type: 'ecg', preset: 'sinus-bradycardia', title: 'Cardiac Telemetry: Symptomatic Sinus Bradycardia (42 bpm)', calibration: '25 mm/s • 10 mm/mV' },
   { key: 'ecg:third-degree-block', type: 'ecg', preset: 'third-degree-block', title: 'Cardiac Telemetry: Complete Third-Degree AV Heart Block', calibration: '25 mm/s • 10 mm/mV' },
   { key: 'ecg:torsades', type: 'ecg', preset: 'torsades', title: 'Cardiac Telemetry: Polymorphic VTach (Torsades de Pointes)', calibration: '25 mm/s • 10 mm/mV' },
+  { key: 'ecg:hyperkalemia-peaked-t', type: 'ecg', preset: 'hyperkalemia-peaked-t', title: 'Cardiac Telemetry: Hyperkalemia Peaked T Waves & Widened QRS', calibration: '25 mm/s • 10 mm/mV' },
   { key: 'med-syringe:insulin-regular-14u', type: 'med-syringe', preset: 'insulin-regular-14u', title: 'U-100 Regular Insulin Vial & Drawn Syringe Exhibit', calibration: 'U-100 • 100 units/mL' },
   { key: 'med-syringe:insulin-mix-28u', type: 'med-syringe', preset: 'insulin-mix-28u', title: 'Mixed Regular + NPH Insulin U-100 Syringe Preparation', calibration: 'Clear Before Cloudy' },
   { key: 'med-syringe:heparin-08ml', type: 'med-syringe', preset: 'heparin-08ml', title: 'Heparin Sodium Vial & Calibrated 3 mL Syringe', calibration: '5,000 units/mL' },
@@ -702,11 +819,38 @@ export const CLINICAL_EXHIBIT_CATALOG = [
   { key: 'lab-panel:metabolic-alkalosis-ng', type: 'lab-panel', preset: 'metabolic-alkalosis-ng', title: 'EHR ABG & Electrolyte Flowsheet: Prolonged NG Suctioning', calibration: 'ABG + BMP' },
   { key: 'lab-panel:hyperkalemia-aki', type: 'lab-panel', preset: 'hyperkalemia-aki', title: 'EHR Renal & Electrolyte Flowsheet: Acute Kidney Injury Hyperkalemia', calibration: 'BMP Critical' },
   { key: 'burn-chart:parkland-36', type: 'burn-chart', preset: 'parkland-36', title: 'Rule of Nines Adult Burn Chart (36% TBSA • 80 kg)', calibration: 'Parkland Calculation' },
-  { key: 'burn-chart:parkland-45', type: 'burn-chart', preset: 'parkland-45', title: 'Rule of Nines Adult Burn Chart (45% TBSA + Facial/Arm)', calibration: 'Airway & TBSA' }
+  { key: 'burn-chart:parkland-45', type: 'burn-chart', preset: 'parkland-45', title: 'Rule of Nines Adult Burn Chart (45% TBSA + Facial/Arm)', calibration: 'Airway & TBSA' },
+  { key: 'anatomy:auscultation-chest', type: 'anatomy', preset: 'auscultation-chest', title: 'Anterior Thoracic Rib Cage & Auscultation Landmark Map', calibration: 'Hot-Spot Anatomy', defaultHotspot: { xPct: 60.5, yPct: 71.4, rPct: 7.5, label: '5th LICS Left Midclavicular Line (Mitral / Apical PMI)' } },
+  { key: 'anatomy:ventrogluteal-im', type: 'anatomy', preset: 'ventrogluteal-im', title: 'Adult Lateral Hip Ventrogluteal IM Injection Landmarks', calibration: 'Hot-Spot Anatomy', defaultHotspot: { xPct: 53.9, yPct: 46.0, rPct: 8.5, label: 'Ventrogluteal V-Triangle Safe IM Muscle Site' } }
 ];
 
+export function getExhibitCaliperConfig(exhibit) {
+  if (!exhibit) return null;
+  if (exhibit.type === 'ecg') {
+    return {
+      mode: 'ecg',
+      widthPx: 800,
+      secPerPx: 0.008, // 25 mm/s -> 5 px = 1 mm = 0.04 s -> 1 px = 0.008 s
+      mmPerPx: 0.2
+    };
+  }
+  if (exhibit.type === 'fhr-toco') {
+    return {
+      mode: 'fhr',
+      widthPx: 800,
+      secPerPx: 60 / 72, // 72 px major column = 1 min (60 sec) at 3 cm/min; 18 px minor = 15 sec
+      mmPerPx: null
+    };
+  }
+  return null;
+}
+
 export function renderClinicalExhibitSvg(exhibit) {
-  if (!exhibit || !exhibit.type || !exhibit.preset) return '';
+  if (!exhibit || !exhibit.type) return '';
+  if (exhibit.type === 'local-image' && exhibit.imageUrl) {
+    return '';
+  }
+  if (!exhibit.preset) return '';
   const title = exhibit.title || 'Clinical Exhibit';
   switch (exhibit.type) {
     case 'ecg':
@@ -721,6 +865,8 @@ export function renderClinicalExhibitSvg(exhibit) {
       return buildLabPanelSvg(exhibit.preset, title);
     case 'burn-chart':
       return buildBurnChartSvg(exhibit.preset, title);
+    case 'anatomy':
+      return buildAnatomySvg(exhibit.preset, title);
     default:
       return '';
   }

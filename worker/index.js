@@ -9,6 +9,11 @@ import {
 } from '../shared/adminAuth.js';
 import { CLINICAL_EXHIBIT_CATALOG } from '../shared/clinicalExhibits.js';
 import {
+  buildClinicalLabPayload,
+  checkAllFiveCriteria,
+  isCcByFlagged
+} from '../shared/clinicalLabHelpers.js';
+import {
   getStats,
   listUniversities,
   listCourses,
@@ -74,6 +79,8 @@ function getWorkerAdminToken(request, url) {
     queryToken: url.searchParams.get('adminToken')
   });
 }
+
+const workerLabOverrides = {};
 
 function parseJsonSafe(str, fallback = []) {
   try {
@@ -436,7 +443,67 @@ export default {
             // fallback empty manifest
           }
         }
-        return jsonResponse({ manifest, svgCatalog: CLINICAL_EXHIBIT_CATALOG }, 200, request, cfg);
+        return jsonResponse(
+          buildClinicalLabPayload({ manifest, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG }),
+          200,
+          request,
+          cfg
+        );
+      }
+
+      if (request.method === 'POST' && pathname === '/api/admin/clinical-lab/audit') {
+        const b = await request.json().catch(() => ({}));
+        const key = String(b?.exhibitKey || '').trim();
+        if (!key) return jsonResponse({ error: 'exhibitKey is required.' }, 400, request, cfg);
+        const licenseType = String(b?.licenseType || 'original-svg').trim();
+        const attribution = String(b?.attribution || '').trim();
+        const criteriaPassed = b?.criteriaPassed || {};
+        const desiredStatus = b?.auditStatus === 'verified' ? 'verified' : 'pending';
+        if (desiredStatus === 'verified' && isCcByFlagged(licenseType, attribution)) {
+          return jsonResponse({ error: 'Legal Check Blocked: CC-BY exhibits require attribution before verification.' }, 400, request, cfg);
+        }
+        if (desiredStatus === 'verified' && !checkAllFiveCriteria(criteriaPassed)) {
+          return jsonResponse({ error: '5-Point Criteria Blocked: All 5 Exam Setting Criteria must pass.' }, 400, request, cfg);
+        }
+        workerLabOverrides[key] = {
+          ...(workerLabOverrides[key] || {}),
+          licenseType,
+          attribution,
+          criteriaPassed,
+          auditStatus: isCcByFlagged(licenseType, attribution) ? 'pending' : desiredStatus,
+          ...(b?.hotspot !== undefined ? { hotspot: b.hotspot } : {})
+        };
+        return jsonResponse(
+          buildClinicalLabPayload({ manifest: { items: [] }, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG }),
+          200,
+          request,
+          cfg
+        );
+      }
+
+      if (request.method === 'POST' && pathname === '/api/admin/clinical-lab/assign') {
+        const b = await request.json().catch(() => ({}));
+        const key = String(b?.exhibitKey || '').trim();
+        const unitIds = Array.isArray(b?.unitIds) ? b.unitIds.map(String).filter(Boolean) : [];
+        const setLetters = Array.isArray(b?.setLetters) && b.setLetters.length ? b.setLetters.map((s) => String(s).toUpperCase()) : ['A'];
+        if (!key) return jsonResponse({ error: 'exhibitKey is required.' }, 400, request, cfg);
+        const lab = buildClinicalLabPayload({ manifest: { items: [] }, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG });
+        const targetItem = [...lab.manifest.items, ...lab.svgCatalog].find((i) => i.key === key);
+        if (!targetItem) return jsonResponse({ error: 'Clinical Lab exhibit not found.' }, 404, request, cfg);
+        if (targetItem.legalFlagged || targetItem.auditStatus !== 'verified') {
+          return jsonResponse({ error: 'Publication Blocked: Exhibit must be Verified (5/5 Criteria) and legally attributed.' }, 400, request, cfg);
+        }
+        workerLabOverrides[key] = {
+          ...(workerLabOverrides[key] || {}),
+          assignedUnitIds: Array.from(new Set(unitIds)),
+          assignedSets: setLetters
+        };
+        return jsonResponse(
+          buildClinicalLabPayload({ manifest: { items: [] }, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG }),
+          200,
+          request,
+          cfg
+        );
       }
 
       if (request.method === 'POST' && pathname === '/api/admin/universities') {

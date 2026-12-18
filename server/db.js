@@ -103,5 +103,11 @@ export function initSchema() {
       description TEXT NOT NULL,
       active INTEGER NOT NULL DEFAULT 1
     );
+
+    CREATE TABLE IF NOT EXISTS clinical_lab_overrides (
+      exhibit_key TEXT PRIMARY KEY,
+      metadata_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
   `);
 }

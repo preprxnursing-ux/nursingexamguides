@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Printer, Download, BookOpen, CheckSquare, Clock, Award, RotateCcw, FileCheck2, Flag, ShieldCheck, ClipboardList, ChevronDown, ChevronUp } from 'lucide-react';
 import { api } from '../api.js';
 import StackedEagleLogo from './StackedEagleLogo.jsx';
-import ClinicalExhibit from './ClinicalExhibit.jsx';
+import ClinicalExhibit, { isPointInsideHotspot } from './ClinicalExhibit.jsx';
 
 function loadSavedScores() {
   try {
@@ -35,6 +35,7 @@ export default function ReplicaExamViewer({
 
   // Interactive Proctored Sitting Simulator state
   const [answers, setAnswers] = useState({}); // { [questionNumber]: ['A', ...] }
+  const [hotspotAnswers, setHotspotAnswers] = useState({}); // { [questionNumber]: { xPct, yPct } }
   const [flagged, setFlagged] = useState({}); // { [questionNumber]: true }
   const [itemFilter, setItemFilter] = useState('all'); // 'all' | 'sata' | 'missed'
   const [savedScores, setSavedScores] = useState(loadSavedScores);
@@ -55,6 +56,7 @@ export default function ReplicaExamViewer({
     setLoading(true);
     setError('');
     setAnswers({});
+    setHotspotAnswers({});
     setFlagged({});
     setItemFilter('all');
     setSubmitted(false);
@@ -101,13 +103,30 @@ export default function ReplicaExamViewer({
     });
   };
 
+  const handleHotspotSelect = (qNum, point) => {
+    if (examMode === 'proctored' && submitted) return;
+    setHotspotAnswers((prev) => ({ ...prev, [qNum]: point }));
+  };
+
+  const isItemAnswered = (item) => {
+    if (item.type === 'hotspot') return Boolean(hotspotAnswers[item.questionNumber]);
+    return (answers[item.questionNumber] || []).length > 0;
+  };
+
+  const isItemCorrect = (item) => {
+    if (item.type === 'hotspot') {
+      return isPointInsideHotspot(hotspotAnswers[item.questionNumber], item.hotspotTarget);
+    }
+    const userAns = [...(answers[item.questionNumber] || [])].sort().join(',');
+    const truth = [...item.correctKeys].sort().join(',');
+    return userAns === truth;
+  };
+
   const computeScore = () => {
     if (!payload || !payload.items) return { correct: 0, total: 25, pct: 0 };
     let correct = 0;
     for (const item of payload.items) {
-      const userAns = [...(answers[item.questionNumber] || [])].sort().join(',');
-      const truth = [...item.correctKeys].sort().join(',');
-      if (userAns === truth) correct++;
+      if (isItemCorrect(item)) correct++;
     }
     return {
       correct,
@@ -681,14 +700,13 @@ export default function ReplicaExamViewer({
                 {examMode === 'proctored' && (
                   <div className="q-nav-panel no-print">
                     <div style={{ fontSize: 12, fontWeight: 700, color: '#334155', marginBottom: 8 }}>
-                      Sitting Exam Navigator &bull; Answered {Object.keys(answers).filter((k) => (answers[k] || []).length > 0).length} / {payload.items.length}
+                      Sitting Exam Navigator &bull; Answered {payload.items.filter((it) => isItemAnswered(it)).length} / {payload.items.length}
                     </div>
                     <div className="q-nav-grid">
                       {payload.items.map((it) => {
-                        const ans = answers[it.questionNumber] || [];
-                        const isAnswered = ans.length > 0;
+                        const isAnswered = isItemAnswered(it);
                         const isFlagged = Boolean(flagged[it.questionNumber]);
-                        const isCorrect = [...ans].sort().join(',') === [...it.correctKeys].sort().join(',');
+                        const isCorrect = isItemCorrect(it);
                         let dotCls = 'q-nav-dot';
                         if (submitted) {
                           dotCls += isCorrect ? ' dot-correct' : ' dot-missed';
@@ -717,9 +735,7 @@ export default function ReplicaExamViewer({
                   .filter((item) => {
                     if (itemFilter === 'sata') return item.type === 'sata';
                     if (itemFilter === 'missed' && submitted) {
-                      const ans = [...(answers[item.questionNumber] || [])].sort().join(',');
-                      const truth = [...item.correctKeys].sort().join(',');
-                      return ans !== truth;
+                      return !isItemCorrect(item);
                     }
                     return true;
                   })
@@ -744,7 +760,11 @@ export default function ReplicaExamViewer({
                             </button>
                           )}
                           <span className={`q-type-badge ${item.type === 'sata' ? 'q-type-sata' : 'q-type-sba'}`}>
-                            {item.type === 'sata' ? 'SATA — Select All That Apply' : 'Single Best Answer'}
+                            {item.type === 'sata'
+                              ? 'SATA — Select All That Apply'
+                              : item.type === 'hotspot'
+                                ? 'HOT-SPOT — Click Clinical Zone'
+                                : 'Single Best Answer'}
                           </span>
                           <span className="q-type-badge q-type-sba">{item.ncjmm}</span>
                         </div>
@@ -758,40 +778,65 @@ export default function ReplicaExamViewer({
                         <span dangerouslySetInnerHTML={{ __html: item.cues }} />
                       </div>
 
-                      {item.exhibit && (
-                        <ClinicalExhibit exhibit={item.exhibit} primaryColor={u.primary_color} />
+                      {(item.exhibit || (Array.isArray(item.exhibits) && item.exhibits.length > 0)) && (
+                        <ClinicalExhibit
+                          exhibit={item.exhibit}
+                          exhibits={item.exhibits}
+                          primaryColor={u.primary_color}
+                          isAdmin={isAdmin}
+                          hotspotMode={item.type === 'hotspot'}
+                          selectedPoint={hotspotAnswers[item.questionNumber] || null}
+                          hotspotTarget={item.hotspotTarget}
+                          showTargetZone={item.type === 'hotspot' && showAuditBoxes}
+                          onHotspotSelect={(pt) => handleHotspotSelect(item.questionNumber, pt)}
+                        />
                       )}
 
                       <div className="q-stem-text" dangerouslySetInnerHTML={{ __html: item.stem }} />
 
-                      <div className="q-options-stack">
-                        {item.options.map((opt) => {
-                          const isSelected = selectedKeys.includes(opt.key);
-                          const isCorrect = item.correctKeys.includes(opt.key);
+                      {item.type === 'hotspot' ? (
+                        <div className="hotspot-prompt-bar">
+                          <span>
+                            {hotspotAnswers[item.questionNumber]
+                              ? `Selected Coordinates: (${hotspotAnswers[item.questionNumber].xPct}%, ${hotspotAnswers[item.questionNumber].yPct}%)`
+                              : 'Click directly on the anatomical diagram above to mark your target landmark.'}
+                          </span>
+                          {showAuditBoxes && hotspotAnswers[item.questionNumber] && (
+                            <strong style={{ color: isItemCorrect(item) ? '#15803d' : '#b91c1c' }}>
+                              {isItemCorrect(item) ? '✓ Accurate Landmark Identified' : '✕ Outside Target Zone — Compare Against Green Dashed Zone'}
+                            </strong>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="q-options-stack">
+                          {item.options.map((opt) => {
+                            const isSelected = selectedKeys.includes(opt.key);
+                            const isCorrect = item.correctKeys.includes(opt.key);
 
-                          let cls = 'q-option-item';
-                          if (showAuditBoxes) {
-                            if (isCorrect) cls += ' correct-revealed';
-                            else if (isSelected && !isCorrect) cls += ' wrong-revealed';
-                          } else if (isSelected) {
-                            cls += ' selected';
-                          }
+                            let cls = 'q-option-item';
+                            if (showAuditBoxes) {
+                              if (isCorrect) cls += ' correct-revealed';
+                              else if (isSelected && !isCorrect) cls += ' wrong-revealed';
+                            } else if (isSelected) {
+                              cls += ' selected';
+                            }
 
-                          return (
-                            <button
-                              type="button"
-                              key={opt.key}
-                              className={cls}
-                              onClick={() => toggleAnswer(item.questionNumber, opt.key, item.type)}
-                            >
-                              <span style={{ fontWeight: 800, color: u.primary_color, minWidth: 22 }}>
-                                {item.type === 'sata' ? (isSelected || (showAuditBoxes && isCorrect) ? '☑' : '☐') : ''} {opt.key}.
-                              </span>
-                              <span dangerouslySetInnerHTML={{ __html: opt.text }} />
-                            </button>
-                          );
-                        })}
-                      </div>
+                            return (
+                              <button
+                                type="button"
+                                key={opt.key}
+                                className={cls}
+                                onClick={() => toggleAnswer(item.questionNumber, opt.key, item.type)}
+                              >
+                                <span style={{ fontWeight: 800, color: u.primary_color, minWidth: 22 }}>
+                                  {item.type === 'sata' ? (isSelected || (showAuditBoxes && isCorrect) ? '☑' : '☐') : ''} {opt.key}.
+                                </span>
+                                <span dangerouslySetInnerHTML={{ __html: opt.text }} />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
 
                       {/* Shaded 4-Part Post-Examination Analysis & Distractor Audit Box */}
                       {showAuditBoxes && (
@@ -826,12 +871,19 @@ export default function ReplicaExamViewer({
                           <div>
                             <strong>3. Option-by-Option Distractor Trap Analysis (Why Every Wrong Option Is Unsafe/Premature):</strong>
                             <ul className="audit-sublist">
-                              {item.options.map((opt) => (
-                                <li key={opt.key}>
-                                  <strong>Option {opt.key}:</strong>{' '}
-                                  <span dangerouslySetInnerHTML={{ __html: item.distractorAudit[opt.key] || '' }} />
+                              {item.type === 'hotspot' ? (
+                                <li>
+                                  <strong>Landmark Boundary Audit:</strong>{' '}
+                                  <span dangerouslySetInnerHTML={{ __html: item.distractorAudit?.HOTSPOT || item.correctAnswerSummary }} />
                                 </li>
-                              ))}
+                              ) : (
+                                item.options.map((opt) => (
+                                  <li key={opt.key}>
+                                    <strong>Option {opt.key}:</strong>{' '}
+                                    <span dangerouslySetInnerHTML={{ __html: item.distractorAudit[opt.key] || '' }} />
+                                  </li>
+                                ))
+                              )}
                             </ul>
                           </div>
 

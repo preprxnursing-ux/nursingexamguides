@@ -16,6 +16,11 @@ import {
   buildAdminCookieHeader
 } from '../shared/adminAuth.js';
 import { CLINICAL_EXHIBIT_CATALOG } from '../shared/clinicalExhibits.js';
+import {
+  buildClinicalLabPayload,
+  checkAllFiveCriteria,
+  isCcByFlagged
+} from '../shared/clinicalLabHelpers.js';
 import { syncClinicalLab } from '../scripts/sync-lab.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -468,17 +473,69 @@ app.get('/api/generate/study-guide/:unitId', (req, res) => {
   res.json(guide);
 });
 
+function readLabManifest() {
+  const manifestPath = path.join(__dirname, '..', 'public', 'clinical-lab', 'manifest.json');
+  let manifest = { version: 1, syncedAt: null, totalAssets: 0, items: [] };
+  if (fs.existsSync(manifestPath)) {
+    try {
+      manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    } catch {
+      manifest = { version: 1, syncedAt: null, totalAssets: 0, items: [] };
+    }
+  }
+  return manifest;
+}
+
+function readLabOverrides() {
+  const rows = db.prepare('SELECT exhibit_key, metadata_json FROM clinical_lab_overrides').all();
+  const map = {};
+  for (const r of rows) {
+    map[r.exhibit_key] = parseJsonSafe(r.metadata_json, {});
+  }
+  return map;
+}
+
+function saveLabOverride(exhibitKey, patch) {
+  const current = readLabOverrides()[exhibitKey] || {};
+  const merged = { ...current, ...patch };
+  db.prepare(`
+    INSERT INTO clinical_lab_overrides (exhibit_key, metadata_json, updated_at)
+    VALUES (?, ?, ?)
+    ON CONFLICT(exhibit_key) DO UPDATE SET metadata_json = excluded.metadata_json, updated_at = excluded.updated_at
+  `).run(exhibitKey, JSON.stringify(merged), new Date().toISOString());
+  return merged;
+}
+
+function getAssignedExhibitsForUnit(unitId, setLetter) {
+  const lab = buildClinicalLabPayload({
+    manifest: readLabManifest(),
+    overrides: readLabOverrides(),
+    svgCatalog: CLINICAL_EXHIBIT_CATALOG
+  });
+  const normSet = String(setLetter || 'A').toUpperCase();
+  return [...lab.manifest.items, ...lab.svgCatalog].filter(
+    (item) =>
+      item.auditStatus === 'verified' &&
+      !item.legalFlagged &&
+      Array.isArray(item.assignedUnitIds) &&
+      item.assignedUnitIds.includes(unitId) &&
+      (!item.assignedSets || item.assignedSets.includes(normSet))
+  );
+}
+
 app.get('/api/generate/exam-set/:unitId/:setLetter', (req, res) => {
   const ctx = getUnitBundleContext(req.params.unitId);
   if (!ctx) return res.status(404).json({ error: 'Course unit not found' });
 
   const candidateName = (req.query.candidateName || 'Registered Nursing Candidate').toString();
   const cohortLabel = (req.query.cohortLabel || `${ctx.course.program_track} Cohort 2026`).toString();
+  const assignedExhibits = getAssignedExhibitsForUnit(ctx.unit.id, req.params.setLetter);
   const examSet = generateExamSet({
     ...ctx,
     setLetter: req.params.setLetter,
     candidateName,
-    cohortLabel
+    cohortLabel,
+    assignedExhibits
   });
   res.json(examSet);
 });
@@ -531,27 +588,104 @@ app.get('/api/admin/session', async (req, res) => {
 });
 
 app.get('/api/admin/clinical-lab', requireAdmin, (req, res) => {
-  const manifestPath = path.join(__dirname, '..', 'public', 'clinical-lab', 'manifest.json');
-  let manifest = { version: 1, syncedAt: null, totalAssets: 0, items: [] };
-  if (fs.existsSync(manifestPath)) {
-    try {
-      manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    } catch {
-      manifest = { version: 1, syncedAt: null, totalAssets: 0, items: [] };
-    }
-  }
-  res.json({
-    manifest,
-    svgCatalog: CLINICAL_EXHIBIT_CATALOG
-  });
+  res.json(
+    buildClinicalLabPayload({
+      manifest: readLabManifest(),
+      overrides: readLabOverrides(),
+      svgCatalog: CLINICAL_EXHIBIT_CATALOG
+    })
+  );
 });
 
 app.post('/api/admin/clinical-lab/sync', requireAdmin, (req, res) => {
   const manifest = syncClinicalLab();
-  res.json({
-    manifest,
+  res.json(
+    buildClinicalLabPayload({
+      manifest,
+      overrides: readLabOverrides(),
+      svgCatalog: CLINICAL_EXHIBIT_CATALOG
+    })
+  );
+});
+
+app.post('/api/admin/clinical-lab/audit', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const key = String(b.exhibitKey || '').trim();
+  if (!key) return res.status(400).json({ error: 'exhibitKey is required.' });
+
+  const licenseType = String(b.licenseType || 'original-svg').trim();
+  const attribution = String(b.attribution || '').trim();
+  const criteriaPassed = b.criteriaPassed || {};
+  const desiredStatus = b.auditStatus === 'verified' ? 'verified' : 'pending';
+
+  if (desiredStatus === 'verified' && isCcByFlagged(licenseType, attribution)) {
+    return res.status(400).json({
+      error: 'Legal Check Blocked: CC-BY exhibits require a non-empty attribution string before verification or publication.'
+    });
+  }
+  if (desiredStatus === 'verified' && !checkAllFiveCriteria(criteriaPassed)) {
+    return res.status(400).json({
+      error: '5-Point Criteria Blocked: All 5 Exam Setting Criteria (Relevance, Significance, Accuracy, Specificity, Exam Inclusion) must pass.'
+    });
+  }
+
+  saveLabOverride(key, {
+    licenseType,
+    attribution,
+    criteriaPassed,
+    auditStatus: isCcByFlagged(licenseType, attribution) ? 'pending' : desiredStatus,
+    ...(b.hotspot !== undefined ? { hotspot: b.hotspot } : {})
+  });
+
+  res.json(
+    buildClinicalLabPayload({
+      manifest: readLabManifest(),
+      overrides: readLabOverrides(),
+      svgCatalog: CLINICAL_EXHIBIT_CATALOG
+    })
+  );
+});
+
+app.post('/api/admin/clinical-lab/assign', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  const key = String(b.exhibitKey || '').trim();
+  const unitIds = Array.isArray(b.unitIds) ? b.unitIds.map(String).filter(Boolean) : [];
+  const setLetters = Array.isArray(b.setLetters) && b.setLetters.length
+    ? b.setLetters.map((s) => String(s).toUpperCase())
+    : ['A'];
+  if (!key) return res.status(400).json({ error: 'exhibitKey is required.' });
+
+  const lab = buildClinicalLabPayload({
+    manifest: readLabManifest(),
+    overrides: readLabOverrides(),
     svgCatalog: CLINICAL_EXHIBIT_CATALOG
   });
+  const targetItem = [...lab.manifest.items, ...lab.svgCatalog].find((i) => i.key === key);
+  if (!targetItem) return res.status(404).json({ error: 'Clinical Lab exhibit not found.' });
+
+  if (targetItem.legalFlagged) {
+    return res.status(400).json({
+      error: 'Publication Blocked: Add required CC-BY attribution before assigning this exhibit to units.'
+    });
+  }
+  if (targetItem.auditStatus !== 'verified') {
+    return res.status(400).json({
+      error: 'Publication Blocked: Exhibit must pass all 5 Exam Setting Criteria (Verified) before assigning to units.'
+    });
+  }
+
+  saveLabOverride(key, {
+    assignedUnitIds: Array.from(new Set(unitIds)),
+    assignedSets: setLetters
+  });
+
+  res.json(
+    buildClinicalLabPayload({
+      manifest: readLabManifest(),
+      overrides: readLabOverrides(),
+      svgCatalog: CLINICAL_EXHIBIT_CATALOG
+    })
+  );
 });
 
 app.get('/api/export/html/:type/:unitId', requireAdmin, (req, res) => {

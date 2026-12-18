@@ -90,9 +90,23 @@ export function syncClinicalLab() {
     const sizeKB = Number((stat.size / 1024).toFixed(1));
     const isVector = ext === '.svg';
     const optimizeStatus = isVector || stat.size <= RASTER_MAX_BYTES ? 'optimal' : 'compress-recommended';
+    const licenseType = prev.licenseType || (isVector ? 'original-svg' : 'public-domain');
+    const attribution = prev.attribution || '';
+    const legalFlagged = licenseType === 'cc-by' && !attribution.trim();
+    const criteriaPassed = prev.criteriaPassed || {
+      relevance: !isVector ? false : true,
+      significance: !isVector ? false : true,
+      accuracy: !isVector ? false : true,
+      specificity: !isVector ? false : true,
+      examInclusion: !isVector ? false : true
+    };
+    const allCriteria = Object.values(criteriaPassed).every(Boolean);
+    const auditStatus = !legalFlagged && allCriteria && prev.auditStatus === 'verified' ? 'verified' : 'pending';
 
     return {
       id: prev.id || rel.replace(/\.[^.]+$/, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
+      key: `local:${rel}`,
+      sourceType: 'local-image',
       file: rel,
       url: `/clinical-lab/${rel}`,
       title: prev.title || path.basename(rel, ext).replace(/[-_]+/g, ' '),
@@ -102,6 +116,14 @@ export function syncClinicalLab() {
       sizeKB,
       dimensions: dims,
       optimizeStatus,
+      licenseType,
+      attribution,
+      legalFlagged,
+      criteriaPassed,
+      auditStatus,
+      assignedUnitIds: Array.isArray(prev.assignedUnitIds) ? prev.assignedUnitIds : [],
+      assignedSets: Array.isArray(prev.assignedSets) && prev.assignedSets.length ? prev.assignedSets : ['A'],
+      hotspot: prev.hotspot || null,
       recommendation:
         optimizeStatus === 'optimal'
           ? isVector

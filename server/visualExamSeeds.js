@@ -869,5 +869,115 @@ export const VISUAL_EXAM_QUESTIONS = [
       D: 'Miscalculation & Infection Trap: Posterior trunk is unshaded (not 54%), and never rupture/scrub blisters aggressively.'
     },
     masteryRule: 'Head/Neck Burn + Hoarse Voice/Soot = Airway (Early Endotracheal Intubation STAT!) Before Wound Care or Calculations!'
+  },
+
+  // ==================== PHASE 3 SHOWCASE: NGN MULTI-TAB & INTERACTIVE HOT-SPOT QUESTIONS ====================
+  {
+    id: 'vis-ngn-multi-01',
+    domains: ['crit-renal', 'renal', 'crit-cardiac', 'cardiovascular', 'fluid-electrolytes', 'medsurg-final'],
+    type: 'single',
+    ncjmm: 'Take Action',
+    stem: 'Review all three EHR tabs above (<mark>ECG Telemetry Strip</mark>, <mark>Renal Lab Flowsheet</mark>, and <mark>U-100 Regular Insulin Order</mark>) for an oliguric AKI client showing acute membrane instability. Which sequence of interventions MUST the nurse execute <mark>FIRST</mark>?',
+    cues: 'NGN 3-Tab Crisis | <mark>ECG: Tall Peaked T Waves + Wide QRS (0.16s) + Lab: K+ 6.8 mEq/L CRITICAL → Protect Heart FIRST!</mark>',
+    exhibits: [
+      {
+        tabLabel: 'ECG Strip',
+        id: 'ex-multi-ecg-k',
+        type: 'ecg',
+        preset: 'hyperkalemia-peaked-t',
+        title: 'Lead II Telemetry Strip (25 mm/s): Acute Conduction Audit',
+        caption: 'Measure T-wave height/symmetry and QRS duration (> 0.12s) using the caliper tool.'
+      },
+      {
+        tabLabel: 'Lab / ABG Panel',
+        id: 'ex-multi-lab-k',
+        type: 'lab-panel',
+        preset: 'hyperkalemia-aki',
+        title: 'EHR Critical Chemistry Flowsheet: Renal & Potassium Panel',
+        caption: 'Cross-reference critical potassium and creatinine levels with telemetry findings.'
+      },
+      {
+        tabLabel: 'Medication MAR / Vial',
+        id: 'ex-multi-mar-ins',
+        type: 'med-syringe',
+        preset: 'insulin-regular-14u',
+        title: 'MAR Potassium-Shifting Prep: Regular Insulin (U-100)',
+        caption: 'Regular insulin shifts K+ intracellularly (given IV with D50W AFTER myocardial stabilization).'
+      }
+    ],
+    rationaleVisualCue: 'Tab 1 (ECG) shows <mark>8.5 mm tall narrow-base peaked T waves & widened QRS (0.16s)</mark>; Tab 2 (Labs) confirms <mark>K+ 6.8 mEq/L CRITICAL HIGH & Cr 4.9</mark>; Tab 3 (MAR) clarifies Regular Insulin shifts K+ secondarily AFTER <mark>IV Calcium Gluconate</mark> stabilizes the cardiac membrane.',
+    options: [
+      { key: 'A', text: '<mark>Administer IV Calcium Gluconate 10% (1 g slowly over 2–5 min) STAT to stabilize the cardiac membrane FIRST, followed by IV Regular Insulin + D50W (to shift K+) and emergent dialysis</mark>.' },
+      { key: 'B', text: 'Inject Regular Insulin 14 units SubQ alone without IV dextrose or calcium gluconate first.' },
+      { key: 'C', text: 'Give oral potassium-binding resin alone and re-evaluate serum K+ in 12 hours.' },
+      { key: 'D', text: 'Infuse Lactated Ringer’s 1,000 mL bolus to flush out serum creatinine.' }
+    ],
+    correctKeys: ['A'],
+    pathoRationale: 'Cross-referencing all 3 hospital tabs prevents fatal error: <mark>K+ 6.8 mEq/L</mark> has already poisoned myocardial conduction (<mark>widened QRS 0.16s + peaked T waves</mark>). <mark>IV Calcium Gluconate</mark> restores the cardiac action potential threshold within 1–3 minutes (insulin + D50W shifts K+ over 15–30 minutes without protecting the heart immediately!).',
+    distractorAudit: {
+      A: 'Correct Multi-Tab Priority: Stabilizes dying cardiac membrane STAT before shifting/eliminating K+.',
+      B: 'Hypoglycemia & Cardiac Arrest Trap: SubQ insulin without dextrose causes hypoglycemia and acts too slowly for wide-QRS arrest.',
+      C: 'Fatal Delay: GI binders take hours while wide-QRS hyperkalemia progresses rapidly to sine-wave VFib.',
+      D: 'Potassium Overload Trap: LR adds extra potassium into oliguric AKI.'
+    },
+    masteryRule: 'NGN Multi-Tab Hyperkalemia (K+ ≥ 6.5 + Peaked T / Wide QRS) = IV Calcium Gluconate FIRST → IV Regular Insulin + D50W → Dialysis!'
+  },
+  {
+    id: 'vis-hotspot-01',
+    domains: ['vital-signs-assessment', 'cardiovascular', 'nursing-process', 'medsurg-final', 'pharm-cv'],
+    type: 'hotspot',
+    ncjmm: 'Recognize Cues',
+    stem: 'Before administering scheduled <mark>Digoxin 0.125 mg IV</mark> to an adult client, the nurse must count the apical heart rate for 1 full minute. <mark>Click directly on the anatomical auscultation site on the chest diagram</mark> corresponding to the <mark>Mitral Valve / Point of Maximal Impulse (PMI)</mark>.',
+    cues: 'Apical Pulse Landmark | <mark>5th Left Intercostal Space (5th LICS) at Left Midclavicular Line (MCL)</mark>',
+    exhibit: {
+      id: 'ex-anat-chest',
+      type: 'anatomy',
+      preset: 'auscultation-chest',
+      title: 'Anterior Thoracic Rib Cage & Auscultation Landmark Map',
+      caption: 'Click directly on the anatomical point where the stethoscope diaphragm should be placed for the apical pulse.'
+    },
+    hotspotTarget: {
+      xPct: 60.5,
+      yPct: 71.4,
+      rPct: 7.5,
+      label: '5th Left Intercostal Space (LICS), Left Midclavicular Line — Mitral / Apical PMI'
+    },
+    rationaleVisualCue: 'Count downward along the patient’s left rib cage (<mark>1st → 2nd → 3rd → 4th → 5th intercostal space between Ribs 5 and 6</mark>) laterally out to the dashed <mark>Left Midclavicular Line (MCL)</mark> — the apical cardiac apex landmark.',
+    options: [],
+    correctKeys: [],
+    pathoRationale: 'Counting apical rate before digoxin/beta-blockers requires placing the stethoscope diaphragm cleanly at the <mark>5th Left Intercostal Space at the Left Midclavicular Line</mark> (cardiac apex / Mitral area), listening a full 60 seconds and holding if adult HR < 60 bpm.',
+    distractorAudit: {
+      HOTSPOT: '2nd RICS = Aortic; 2nd LICS = Pulmonic; 3rd LICS = Erb’s Point; 4th LICS = Tricuspid; ONLY 5th LICS Left MCL = Mitral / Apical PMI.'
+    },
+    masteryRule: '"APE To Man": Aortic (2nd RICS), Pulmonic (2nd LICS), Erb’s (3rd LICS), Tricuspid (4th LICS), Mitral/Apical PMI (5th LICS Left MCL)!'
+  },
+  {
+    id: 'vis-hotspot-02',
+    domains: ['med-admin-calc', 'safety-restraints', 'pharm-basics', 'foundations-final'],
+    type: 'hotspot',
+    ncjmm: 'Take Action',
+    stem: 'A nurse prepares to administer a <mark>2.5 mL deep intramuscular (IM) viscous medication</mark> to an adult client. To avoid injury to the <mark>sciatic nerve and major blood vessels</mark>, <mark>click directly on the safest deep IM target pocket</mark> on the lateral hip diagram.',
+    cues: 'Safe Adult IM Landmark | <mark>Ventrogluteal Site = Palm on Greater Trochanter, Index on ASIS, Middle Finger Spread Toward Iliac Crest</mark>',
+    exhibit: {
+      id: 'ex-anat-vg',
+      type: 'anatomy',
+      preset: 'ventrogluteal-im',
+      title: 'Lateral Hip Ventrogluteal IM Injection Landmarks',
+      caption: 'Click inside the safe gluteus medius/minimus triangle clear of the sciatic nerve.'
+    },
+    hotspotTarget: {
+      xPct: 53.9,
+      yPct: 46.0,
+      rPct: 8.5,
+      label: 'Ventrogluteal V-Triangle Safe Deep IM Site'
+    },
+    rationaleVisualCue: 'The safe <mark>Ventrogluteal V-triangle</mark> lies cleanly above the <mark>Greater Trochanter</mark>, posterior to the <mark>ASIS</mark>, and inferior to the <mark>Iliac Crest</mark> — completely clear of the posterior dashed <mark>Sciatic Nerve</mark>!',
+    options: [],
+    correctKeys: [],
+    pathoRationale: 'The <mark>Ventrogluteal site</mark> targets thick gluteus medius/minimus muscle free of large nerves and blood vessels (holding up to 3 mL safely in adults). Posterior dorsogluteal injections risk devastating <mark>sciatic nerve palsy</mark>.',
+    distractorAudit: {
+      HOTSPOT: 'Posterior hip risks sciatic nerve injury; clicking Greater Trochanter or ASIS bone is unsafe; target the soft muscle center of the ASIS–Iliac Crest–Trochanter V-triangle.'
+    },
+    masteryRule: 'Deep Adult IM Injection (> 1–2 mL) = Ventrogluteal Site (Triangle Between Greater Trochanter, ASIS & Iliac Crest — Safe From Sciatic Nerve)!'
   }
 ];
