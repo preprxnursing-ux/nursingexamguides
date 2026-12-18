@@ -1,15 +1,125 @@
 import { getGuideProfile } from './clinicalBank.js';
+import { COURSE_CATALOG } from '../shared/curriculumData.js';
+import { buildExamCriteriaSpecification } from '../shared/examBlueprints.js';
 import { QUESTION_BANK } from './questionSeeds.js';
 import { QUESTION_BANK_EXTRA } from './questionSeedsExtra.js';
 import { QUESTION_BANK_CLINICAL } from './questionSeedsClinical.js';
 import { QUESTION_BANK_BOOST } from './questionSeedsDomainBoost.js';
+import { BANK_FOUNDATIONS_1 } from './banks/bankFoundations1.js';
+import { BANK_FOUNDATIONS_2 } from './banks/bankFoundations2.js';
+import { BANK_MEDSURG_1 } from './banks/bankMedSurg1.js';
+import { BANK_MEDSURG_2 } from './banks/bankMedSurg2.js';
+import { BANK_PHARM_1 } from './banks/bankPharm1.js';
+import { BANK_PHARM_2 } from './banks/bankPharm2.js';
+import { BANK_OB_1 } from './banks/bankOb1.js';
+import { BANK_OB_2 } from './banks/bankOb2.js';
+import { BANK_PEDS_1 } from './banks/bankPeds1.js';
+import { BANK_PEDS_2 } from './banks/bankPeds2.js';
+import { BANK_MENTAL_GERO_1 } from './banks/bankMentalGero1.js';
+import { BANK_MENTAL_GERO_2 } from './banks/bankMentalGero2.js';
+import { BANK_CRITICAL_1 } from './banks/bankCritical1.js';
+import { BANK_CRITICAL_2 } from './banks/bankCritical2.js';
+
+function ensureCueHighlight(question) {
+  const hasStemMark = question.stem && question.stem.includes('<mark>');
+  const hasCueMark = question.cues && question.cues.includes('<mark>');
+  if (hasStemMark && hasCueMark) return question;
+
+  const fixedCues = hasCueMark
+    ? question.cues
+    : `<mark>${question.cues || question.ncjmm || 'Priority Clinical Cue'}</mark>`;
+
+  let fixedStem = question.stem || '';
+  if (!hasStemMark && fixedStem) {
+    // Highlight key vital/lab phrase or lead assessment phrase automatically if legacy item lacked <mark>
+    const replaced = fixedStem.replace(
+      /(\b\d+(?:\.\d+)?(?:\s?(?:mg\/dL|mEq\/L|mmHg|\/min|bpm|%|hr|hours|weeks|months|kg|lb|mL\/hr|mcg\/kg\/min|U\/L|°F|°C))[^,.?;]*)/i,
+      '<mark>$1</mark>'
+    );
+    if (replaced !== fixedStem) {
+      fixedStem = replaced;
+    } else {
+      const words = fixedStem.split(' ');
+      if (words.length > 6) {
+        const start = Math.min(4, Math.floor(words.length / 4));
+        const end = Math.min(words.length, start + 5);
+        fixedStem = [
+          ...words.slice(0, start),
+          `<mark>${words.slice(start, end).join(' ')}</mark>`,
+          ...words.slice(end)
+        ].join(' ');
+      } else {
+        fixedStem = `<mark>${fixedStem}</mark>`;
+      }
+    }
+  }
+
+  return {
+    ...question,
+    stem: fixedStem,
+    cues: fixedCues
+  };
+}
 
 const ALL_QUESTIONS = [
   ...QUESTION_BANK,
   ...QUESTION_BANK_EXTRA,
   ...QUESTION_BANK_CLINICAL,
-  ...QUESTION_BANK_BOOST
-];
+  ...QUESTION_BANK_BOOST,
+  ...BANK_FOUNDATIONS_1,
+  ...BANK_FOUNDATIONS_2,
+  ...BANK_MEDSURG_1,
+  ...BANK_MEDSURG_2,
+  ...BANK_PHARM_1,
+  ...BANK_PHARM_2,
+  ...BANK_OB_1,
+  ...BANK_OB_2,
+  ...BANK_PEDS_1,
+  ...BANK_PEDS_2,
+  ...BANK_MENTAL_GERO_1,
+  ...BANK_MENTAL_GERO_2,
+  ...BANK_CRITICAL_1,
+  ...BANK_CRITICAL_2
+].map(ensureCueHighlight);
+
+const SUBJECT_POOLS = {
+  foundations: [
+    'nursing-process', 'asepsis-infection', 'vital-signs-assessment', 'mobility-skin',
+    'safety-restraints', 'med-admin-calc', 'oxygenation-airway', 'elimination',
+    'fluid-electrolytes', 'foundations-final'
+  ],
+  medsurg: [
+    'perioperative', 'fluid-electrolytes', 'respiratory', 'cardiovascular',
+    'hematology-immune', 'endocrine', 'gi-hepatic', 'renal', 'neuro-msk', 'medsurg-final'
+  ],
+  pharm: [
+    'pharm-basics', 'pharm-ans', 'pharm-cv', 'pharm-resp-gi',
+    'pharm-endocrine', 'pharm-antiinfective', 'pharm-cns', 'pharm-high-alert', 'med-admin-calc'
+  ],
+  obpeds: [
+    'ob-antepartum', 'ob-bleeding-pih', 'ob-intrapartum', 'ob-emergencies',
+    'ob-postpartum', 'newborn', 'peds-growth', 'peds-resp-cardiac',
+    'peds-gi-renal-neuro', 'ob-peds-final'
+  ],
+  mentalgero: [
+    'mh-communication', 'mh-mood', 'mh-psychosis', 'mh-anxiety-personality',
+    'mh-substance', 'mh-psychopharm', 'geriatrics-cognition', 'geriatrics-polypharm', 'pharm-cns'
+  ],
+  critical: [
+    'crit-cardiac', 'crit-hf-shock', 'crit-resp-vent', 'crit-endocrine',
+    'crit-renal', 'crit-neuro', 'crit-sepsis-burns', 'leadership-predictor'
+  ]
+};
+
+function getSameSubjectDomains(topicDomain) {
+  const matched = new Set();
+  for (const domains of Object.values(SUBJECT_POOLS)) {
+    if (domains.includes(topicDomain)) {
+      for (const d of domains) matched.add(d);
+    }
+  }
+  return Array.from(matched);
+}
 
 const RELATED_DOMAINS = {
   'nursing-process': ['asepsis-infection', 'vital-signs-assessment', 'safety-restraints', 'leadership-predictor'],
@@ -124,6 +234,7 @@ export function generateStudyGuide({ university, course, unit, candidateName = '
   const focusTags = safeParseArray(unit.focus_tags_json);
   const guide = getGuideProfile(unit.topic_domain, unit.title, focusTags);
   const rubric = buildRubricRows(university, course, unit);
+  const examSpecification = buildExamCriteriaSpecification({ university, course, unit });
 
   return {
     documentType: 'BLENDED_STUDY_GUIDE',
@@ -144,6 +255,7 @@ export function generateStudyGuide({ university, course, unit, candidateName = '
       examDate: new Date().toISOString().slice(0, 10),
       documentCode: `${university.short_name.toUpperCase().replace(/[^A-Z0-9]/g, '')}-${course.code.replace(/[^A-Z0-9]/g, '')}-U${unit.unit_number}-SG`
     },
+    examSpecification,
     rubric,
     sections: {
       unitFocusHeader: guide.unitFocusHeader,
@@ -160,10 +272,12 @@ export function generateStudyGuide({ university, course, unit, candidateName = '
   };
 }
 
-function scoreQuestionRelevance(question, topicDomain, relatedDomains) {
-  if (question.domains.includes(topicDomain)) return 3;
-  if (question.domains.some((d) => relatedDomains.includes(d))) return 2;
-  return 1;
+function scoreQuestionRelevance(question, topicDomain, relatedDomains, sameSubjectDomains) {
+  if (question.domains.includes(topicDomain)) return 4;
+  if (question.domains.some((d) => relatedDomains.includes(d) && sameSubjectDomains.includes(d))) return 3;
+  if (question.domains.some((d) => sameSubjectDomains.includes(d))) return 2;
+  if (question.domains.some((d) => relatedDomains.includes(d))) return 1;
+  return 0;
 }
 
 function permuteQuestionOptions(question, rng) {
@@ -221,42 +335,103 @@ export function generateExamSet({ university, course, unit, setLetter = 'A', can
   const setProfile = SET_PROFILES[normalizedSet];
   const focusTags = safeParseArray(unit.focus_tags_json);
   const related = RELATED_DOMAINS[unit.topic_domain] || [];
-  const rng = createRng(`${university.id}|${course.id}|${unit.id}|SET-${normalizedSet}`);
-
-  // Score and sort questions into SATA and Single pools so every set gets exact domain priority + deterministic rotation
-  const scored = ALL_QUESTIONS.map((q) => ({
-    q,
-    rel: scoreQuestionRelevance(q, unit.topic_domain, related),
-    tie: rng()
-  }));
-
-  const sataPool = scored
-    .filter((item) => item.q.type === 'sata')
-    .sort((a, b) => (b.rel - a.rel) || (a.tie - b.tie));
-
-  const singlePool = scored
-    .filter((item) => item.q.type === 'single')
-    .sort((a, b) => (b.rel - a.rel) || (a.tie - b.tie));
-
-  // Rotate within relevance tiers by Set offset so Sets A..G surface different leading items
-  const rotatePool = (pool, offset) => {
-    const tier3 = pool.filter((x) => x.rel === 3);
-    const tier2 = pool.filter((x) => x.rel === 2);
-    const tier1 = pool.filter((x) => x.rel === 1);
-    const rot = (arr) => {
-      if (arr.length <= 1) return arr;
-      const shift = offset % arr.length;
-      return [...arr.slice(shift), ...arr.slice(0, shift)];
-    };
-    return [...rot(tier3), ...rot(tier2), ...rot(tier1)];
+  const sameSubject = getSameSubjectDomains(unit.topic_domain);
+  const rawSpec = buildExamCriteriaSpecification({ university, course, unit, setLetter: normalizedSet });
+  const examSpecification = {
+    ...rawSpec,
+    formCode: `${rawSpec.template?.formCodePrefix || university.short_name.toUpperCase().replace(/[^A-Z0-9]/g, '')}-${course.code.replace(/[^A-Z0-9]/g, '')}-U${unit.unit_number}-F${normalizedSet}`
   };
 
-  const selectedSata = rotatePool(sataPool, setProfile.seedOffset).slice(0, setProfile.sataTarget);
-  const neededSingle = 25 - selectedSata.length;
-  const selectedSingle = rotatePool(singlePool, setProfile.seedOffset).slice(0, neededSingle);
+  // Check if multiple units inside the SAME course share this topic_domain
+  const catalogCourse = COURSE_CATALOG.find(
+    (cc) => cc.university_id === university.id && cc.code === course.code
+  );
+  const sameDomainSiblings = catalogCourse
+    ? catalogCourse.units.filter((cu) => cu.topic_domain === unit.topic_domain)
+    : [unit];
+  const siblingIndex = Math.max(0, sameDomainSiblings.findIndex((cu) => Number(cu.unit_number) === Number(unit.unit_number)));
+  const siblingCount = Math.max(1, sameDomainSiblings.length);
+
+  // Deterministic unit-level seed so Sets A..G partition cleanly without ANY repeated questions inside the same unit
+  const poolSeed = siblingCount > 1
+    ? `${university.id}|${course.id}|DOMAIN-${unit.topic_domain}|SIBLING-POOL`
+    : `${university.id}|${course.id}|${unit.id}|POOL-ORDER`;
+  const unitRng = createRng(poolSeed);
+  const scored = ALL_QUESTIONS.map((q) => ({
+    q,
+    rel: scoreQuestionRelevance(q, unit.topic_domain, related, sameSubject),
+    tie: unitRng()
+  })).filter((item) => item.rel >= 1);
+
+  const rotateByOffset = (arr, offset) => {
+    if (arr.length <= 1 || offset === 0) return arr;
+    const shift = offset % arr.length;
+    return [...arr.slice(shift), ...arr.slice(0, shift)];
+  };
+
+  // When a course shares a topic_domain across 2-4 sibling units, partition Sets A-B cleanly across siblingIndex
+  // by interleaving tier4 + same-subject tier3 so siblings never serve identical Set A exams!
+  const buildOrderedTypePool = (itemType, targetPerSetFn) => {
+    const typeItems = scored.filter((x) => x.q.type === itemType);
+    const tier4 = typeItems.filter((x) => x.rel === 4).sort((a, b) => a.tie - b.tie);
+    const tier3 = typeItems.filter((x) => x.rel === 3).sort((a, b) => a.tie - b.tie);
+    const tier2 = typeItems.filter((x) => x.rel === 2).sort((a, b) => a.tie - b.tie);
+    const tier1 = typeItems.filter((x) => x.rel === 1).sort((a, b) => a.tie - b.tie);
+
+    if (siblingCount <= 1) {
+      return [...tier4, ...tier3, ...tier2, ...tier1];
+    }
+
+    // Round-robin partition [tier4 + tier3 + tier2] across siblingCount, with current siblingIndex's slice FIRST!
+    const combinedCore = [...tier4, ...tier3, ...tier2];
+    const mySlice = [];
+    const otherSlices = [];
+    combinedCore.forEach((entry, idx) => {
+      if (idx % siblingCount === siblingIndex) mySlice.push(entry);
+      else otherSlices.push(entry);
+    });
+    return [...mySlice, ...rotateByOffset(otherSlices, siblingIndex * 5), ...tier1];
+  };
+
+  const orderedSata = buildOrderedTypePool('sata');
+  const orderedSingle = buildOrderedTypePool('single');
+
+  // Reserve non-overlapping slices sequentially across Sets A -> G (zero duplicate question IDs across the 7-set bundle)
+  const usedIds = new Set();
+  let chosenSata = [];
+  let chosenSingle = [];
+  const lettersOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+
+  for (const letter of lettersOrder) {
+    const targetSata = SET_PROFILES[letter].sataTarget;
+    const targetSingle = 25 - targetSata;
+
+    const pickFrom = (pool, count) => {
+      const picked = [];
+      for (const entry of pool) {
+        if (picked.length >= count) break;
+        if (!usedIds.has(entry.q.id)) {
+          usedIds.add(entry.q.id);
+          picked.push(entry);
+        }
+      }
+      return picked;
+    };
+
+    const sPick = pickFrom(orderedSata, targetSata);
+    const qPick = pickFrom(orderedSingle, targetSingle);
+
+    if (letter === normalizedSet) {
+      chosenSata = sPick;
+      chosenSingle = qPick;
+      break;
+    }
+  }
+
+  const rng = createRng(`${university.id}|${course.id}|${unit.id}|SET-${normalizedSet}`);
 
   // Interleave SATA items cleanly at standardized sitting-exam positions (e.g., #4, #8, #12, #17, #21, #25)
-  const sataPositions = selectedSata.length === 6
+  const sataPositions = chosenSata.length === 6
     ? new Set([4, 8, 12, 17, 21, 25])
     : new Set([4, 9, 14, 19, 24]);
 
@@ -266,14 +441,15 @@ export function generateExamSet({ university, course, unit, setLetter = 'A', can
 
   for (let pos = 1; pos <= 25; pos++) {
     let picked;
-    if (sataPositions.has(pos) && sIdx < selectedSata.length) {
-      picked = selectedSata[sIdx++].q;
-    } else if (qIdx < selectedSingle.length) {
-      picked = selectedSingle[qIdx++].q;
-    } else {
-      picked = selectedSata[sIdx++].q;
+    if (sataPositions.has(pos) && sIdx < chosenSata.length) {
+      picked = chosenSata[sIdx++].q;
+    } else if (qIdx < chosenSingle.length) {
+      picked = chosenSingle[qIdx++].q;
+    } else if (sIdx < chosenSata.length) {
+      picked = chosenSata[sIdx++].q;
     }
 
+    if (!picked) break;
     const formatted = permuteQuestionOptions(picked, rng);
     items.push({
       questionNumber: pos,
@@ -307,6 +483,7 @@ export function generateExamSet({ university, course, unit, setLetter = 'A', can
       examDate: new Date().toISOString().slice(0, 10),
       documentCode: `${university.short_name.toUpperCase().replace(/[^A-Z0-9]/g, '')}-${course.code.replace(/[^A-Z0-9]/g, '')}-U${unit.unit_number}-SET${normalizedSet}`
     },
+    examSpecification,
     rubric,
     items
   };
@@ -318,15 +495,57 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
   const c = payload.course;
   const unit = payload.unit;
   const meta = payload.candidateMeta;
+  const spec = payload.examSpecification || {};
+  const tpl = spec.template || {};
+  const areas = spec.areasOfTesting || [];
+  const placeholderFields = tpl.placeholderFields || [];
 
   const fontStack = u.font_style.includes('serif')
     ? "'Georgia', 'Times New Roman', serif"
     : "'Inter', 'Segoe UI', system-ui, sans-serif";
 
+  const logoSrc = tpl.logoPath ? `https://nursingexamguides.com${tpl.logoPath}` : 'https://nursingexamguides.com/favicon.png';
   const rubricHeaderHtml = payload.rubric.columns.map((col) => `<th>${col}</th>`).join('');
   const rubricBodyHtml = payload.rubric.rows
     .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`)
     .join('');
+
+  const placeholdersHtml = placeholderFields.length > 0
+    ? `<div class="cover-placeholders">
+        <div class="cover-title">Official Proctored Examination Cover Sheet &amp; Verification Record (${tpl.deliveryEnvironment || u.exam_platform})</div>
+        <div class="placeholder-grid">
+          ${placeholderFields.map((label) => {
+            let val = '[ ________________ ]';
+            if (/name/i.test(label)) val = meta.candidateName;
+            else if (/cohort|track/i.test(label)) val = `${meta.cohortLabel} (${c.program_track})`;
+            else if (/course|form/i.test(label)) val = `${c.code} | ${spec.formCode || meta.documentCode}`;
+            else if (/date|time/i.test(label)) val = `${meta.examDate} | ${tpl.timeAllocation || '45 Min'}`;
+            else if (/pin|proctor/i.test(label)) val = '[ Proctor PIN Verified ]';
+            return `<div><strong>${label}</strong><span>${val}</span></div>`;
+          }).join('')}
+        </div>
+      </div>`
+    : '';
+
+  const instructionsHtml = Array.isArray(tpl.proctoredInstructions) && tpl.proctoredInstructions.length > 0
+    ? `<div class="instructions-box">
+        <div class="rubric-title" style="background:${u.primary_color}">Candidate Proctored Sitting Exam Instructions &amp; Policies (${tpl.deliveryEnvironment || u.exam_platform})</div>
+        <ol class="inst-list">${tpl.proctoredInstructions.map((line) => `<li>${line}</li>`).join('')}</ol>
+      </div>`
+    : '';
+
+  const criteriaHtml = areas.length > 0
+    ? `<div class="rubric-box">
+        <div class="rubric-title" style="background:${u.primary_color}">Examination Composition Blueprint — Areas of Testing (${spec.domainLabel || unit.title})</div>
+        <p class="approach-note"><strong>Examination Making Approach:</strong> ${spec.approach || ''}</p>
+        <table>
+          <thead><tr><th>Testing Domain / Sub-Topic Area</th><th>Exam Weight</th><th>Item Count</th><th>Core Clinical Focus</th></tr></thead>
+          <tbody>
+            ${areas.map((a) => `<tr><td><strong>${a.area}</strong></td><td><strong>${a.weightPct}%</strong></td><td>${a.itemsPerSet} Items</td><td>${a.focus}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`
+    : '';
 
   let bodyHtml = '';
 
@@ -456,18 +675,34 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
   .mastery-rule { margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed #94a3b8; color: ${u.primary_color}; }
   .cue-callout { background: #fefce8; border-left: 4px solid #eab308; padding: 8px 12px; margin-top: 8px; border-radius: 4px; }
   .footer-watermark { text-align: center; font-size: 11px; color: #64748b; margin-top: 24px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+  .school-logo-lockup { background: ${tpl.darkLogoBackdrop ? '#0B2545' : '#ffffff'}; border-radius: 6px; padding: 6px 10px; display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,0.25); }
+  .school-logo-lockup img { height: 34px; width: auto; display: block; object-fit: contain; }
+  .cover-placeholders { margin: 14px 0; border: 1px solid #94a3b8; border-radius: 6px; overflow: hidden; break-inside: avoid; }
+  .cover-title { background: ${u.surface_color}; color: ${u.primary_color}; font-weight: 700; font-size: 11px; padding: 6px 14px; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #cbd5e1; }
+  .placeholder-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 14px; background: #fff; font-size: 11px; }
+  .placeholder-grid div { border-bottom: 1px dashed #cbd5e1; padding-bottom: 4px; }
+  .placeholder-grid strong { display: block; font-size: 9.5px; text-transform: uppercase; color: ${u.secondary_color}; }
+  .instructions-box { margin: 14px 0; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #f8fafc; break-inside: avoid; }
+  .inst-list { margin: 0; padding: 10px 18px 12px 30px; font-size: 11.5px; line-height: 1.45; }
+  .inst-list li { margin-bottom: 4px; }
+  .approach-note { margin: 0; padding: 8px 14px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 11.5px; color: #334155; }
 </style>
 </head>
 <body>
   <div class="exam-shell">
     <header class="school-banner">
       <div class="school-top">
-        <div>
-          <h1 class="school-name">${u.name}</h1>
-          <p class="school-sub">${u.header_subtitle} | ${u.exam_platform}</p>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="school-logo-lockup">
+            <img src="${logoSrc}" alt="${u.name}" />
+          </div>
+          <div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;opacity:0.85;margin-bottom:2px;">${tpl.officeTitle || u.header_subtitle}</div>
+            <h1 class="school-name">${u.name}</h1>
+            <p class="school-sub">${tpl.replicaTitle || u.exam_platform}</p>
+          </div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
-          <img src="https://nursingexamguides.com/favicon.png" alt="NursingExamGuides.com" style="height:36px;width:auto;filter:drop-shadow(0 0 2px rgba(255,255,255,0.5));" />
           <span class="doc-badge">${type === 'guide' ? 'Master Study Guide' : `Post-Exam Set ${payload.setLetter}`}</span>
         </div>
       </div>
@@ -476,8 +711,11 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
       <div><strong>Course &amp; Track</strong>${c.code} (${c.program_track})</div>
       <div><strong>Unit / Exam Module</strong>${unit.title}</div>
       <div><strong>Candidate / Cohort</strong>${meta.candidateName} (${meta.cohortLabel})</div>
-      <div><strong>Exam ID / Date</strong>${meta.documentCode} | ${meta.examDate}</div>
+      <div><strong>Exam Form / Date</strong>${spec.formCode || meta.documentCode} | ${meta.examDate}</div>
     </div>
+    ${placeholdersHtml}
+    ${instructionsHtml}
+    ${criteriaHtml}
     <div class="rubric-box">
       <div class="rubric-title">${u.rubric_title}</div>
       <table>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Printer, Download, BookOpen, CheckSquare, Clock, Award, RotateCcw, FileCheck2, Flag } from 'lucide-react';
+import { Printer, Download, BookOpen, CheckSquare, Clock, Award, RotateCcw, FileCheck2, Flag, ShieldCheck, ClipboardList, ChevronDown, ChevronUp } from 'lucide-react';
 import { api } from '../api.js';
 import StackedEagleLogo from './StackedEagleLogo.jsx';
 
@@ -25,6 +25,9 @@ export default function ReplicaExamViewer({
   const [examMode, setExamMode] = useState('audit'); // 'audit' | 'proctored'
   const [candidateName, setCandidateName] = useState('Jordan Taylor, SN');
   const [cohortLabel, setCohortLabel] = useState('Cohort 2026');
+  const [studentId, setStudentId] = useState('SID-2026-0842');
+  const [honorInitials, setHonorInitials] = useState('J.T.');
+  const [showInstructions, setShowInstructions] = useState(true);
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -258,6 +261,26 @@ export default function ReplicaExamViewer({
               onChange={(e) => setCohortLabel(e.target.value)}
             />
           </label>
+          <label>
+            Student ID:
+            <input
+              className="input-field"
+              style={{ width: 'auto', minWidth: 120, padding: '6px 10px' }}
+              placeholder="[Student ID]"
+              value={studentId}
+              onChange={(e) => setStudentId(e.target.value)}
+            />
+          </label>
+          <label>
+            Honor Sign-Off:
+            <input
+              className="input-field"
+              style={{ width: 'auto', minWidth: 74, padding: '6px 10px' }}
+              placeholder="[Initials]"
+              value={honorInitials}
+              onChange={(e) => setHonorInitials(e.target.value)}
+            />
+          </label>
           <span style={{ fontSize: 12.5, color: isPurchased ? '#15803d' : '#0b2545', fontWeight: 700 }}>
             {isPurchased ? 'Full Purchased Access Unlocked' : 'Interactive Storefront Preview (All 25 Items & Rationales Active)'}
           </span>
@@ -326,7 +349,7 @@ export default function ReplicaExamViewer({
       {/* ==================== AUTHENTIC SCHOOL REPLICA TEMPLATE ==================== */}
       {payload && !loading && (
         <div className={`replica-paper ${isSerif ? 'font-serif' : 'font-sans'}`}>
-          {/* School-Specific Banner */}
+          {/* School-Specific Banner with Authentic Institutional Logo */}
           <div
             className="replica-banner"
             style={{
@@ -334,11 +357,30 @@ export default function ReplicaExamViewer({
               borderBottom: `5px solid ${u.accent_color}`
             }}
           >
-            <div>
-              <h1 className="replica-school-title">{u.name}</h1>
-              <p className="replica-school-sub">{u.header_subtitle} &bull; {u.exam_platform}</p>
+            <div className="replica-banner-brand">
+              {(() => {
+                const tpl = payload.examSpecification?.template;
+                if (!tpl?.logoPath) return null;
+                return (
+                  <div
+                    className={`replica-school-logo-box ${tpl.darkLogoBackdrop ? 'is-dark-plate' : 'is-light-plate'}`}
+                    style={tpl.darkLogoBackdrop ? { background: '#071b34' } : { background: '#ffffff' }}
+                  >
+                    <img src={tpl.logoPath} alt={`${u.name} official crest`} />
+                  </div>
+                );
+              })()}
+              <div>
+                <div className="replica-office-eyebrow">
+                  {payload.examSpecification?.template?.officeTitle || u.header_subtitle}
+                </div>
+                <h1 className="replica-school-title">{u.name}</h1>
+                <p className="replica-school-sub">
+                  {payload.examSpecification?.template?.replicaTitle || u.exam_platform}
+                </p>
+              </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
               <StackedEagleLogo surface="dark" size="compact" />
               <span className="replica-doc-pill" style={{ background: u.accent_color }}>
                 {docMode === 'guide' ? 'Blended Master Study Guide' : `Post-Exam Set ${payload.setLetter} (${payload.totalQuestions} Qs • ${payload.sataCount} SATA)`}
@@ -361,12 +403,112 @@ export default function ReplicaExamViewer({
               <strong>{candidateName} ({cohortLabel})</strong>
             </div>
             <div>
-              <label style={{ color: u.primary_color }}>Blueprint Code / Date</label>
-              <strong>{payload.candidateMeta.documentCode} &bull; {payload.candidateMeta.examDate}</strong>
+              <label style={{ color: u.primary_color }}>Exam Form / Date</label>
+              <strong>{payload.examSpecification?.formCode || payload.candidateMeta.documentCode} &bull; {payload.candidateMeta.examDate}</strong>
             </div>
           </div>
 
+          {/* Original Proctored Cover Sheet Placeholders & Verification Grid */}
+          {payload.examSpecification && (
+            <div className="cover-placeholder-strip">
+              <div className="cover-placeholder-bar" style={{ color: u.primary_color }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <ShieldCheck size={14} /> Official Proctored Verification &amp; Sitting Cover Sheet Placeholders
+                </span>
+                <span>{payload.examSpecification.template?.deliveryEnvironment}</span>
+              </div>
+              <div className="cover-placeholder-grid">
+                <div>
+                  <label>Institutional Student ID</label>
+                  <span>{studentId || '[ Enter Student / Banner ID ]'}</span>
+                </div>
+                <div>
+                  <label>Proctor / Attempt Status</label>
+                  <span>PIN Verified &bull; Attempt 1 of 1</span>
+                </div>
+                <div>
+                  <label>Time &amp; Calculator Policy</label>
+                  <span>{payload.examSpecification.template?.timeAllocation} &bull; Pop-Up Basic Calc</span>
+                </div>
+                <div>
+                  <label>Passing Benchmark &amp; Honor Pledge</label>
+                  <span>{payload.examSpecification.template?.passingBenchmark} &bull; Initials: [{honorInitials || '___'}]</span>
+                </div>
+              </div>
+            </div>
+          )}
+
           <div className="replica-body">
+            {/* Proctored Sitting Examination Instructions Box */}
+            {payload.examSpecification?.template?.proctoredInstructions && (
+              <div className="proctored-instructions-panel">
+                <button
+                  type="button"
+                  className="proctored-instructions-toggle"
+                  style={{ background: u.surface_color, color: u.primary_color }}
+                  onClick={() => setShowInstructions((prev) => !prev)}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 800 }}>
+                    <ClipboardList size={15} />
+                    Official Sitting Examination Rules &amp; Instructions ({u.short_name})
+                  </span>
+                  {showInstructions ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
+                {showInstructions && (
+                  <div className="proctored-instructions-body">
+                    <div className="proctored-policy-pills">
+                      <span><strong>Navigation:</strong> {payload.examSpecification.template.navigationRule}</span>
+                      <span><strong>Scratch Sheet:</strong> {payload.examSpecification.template.scratchPolicy}</span>
+                    </div>
+                    <ol className="proctored-instructions-list">
+                      {payload.examSpecification.template.proctoredInstructions.map((rule, idx) => (
+                        <li key={idx}>{rule}</li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Examination Making Criteria & Areas of Testing Composition Blueprint */}
+            {payload.examSpecification?.areasOfTesting && (
+              <div className="rubric-panel">
+                <div className="rubric-bar" style={{ background: u.primary_color }}>
+                  Examination Making Criteria &amp; Composition — {payload.examSpecification.domainLabel}
+                </div>
+                <div className="criteria-approach-banner">
+                  <strong>Examination Making Approach:</strong> {payload.examSpecification.approach}
+                  {payload.examSpecification.cognitiveMix && (
+                    <span style={{ display: 'block', marginTop: 4, color: u.secondary_color, fontWeight: 700 }}>
+                      Cognitive Mix: {payload.examSpecification.cognitiveMix.singleBestAnswerCount} Single Best Answer + {payload.examSpecification.cognitiveMix.sataNgnCount} NGN SATA &bull; {payload.examSpecification.cognitiveMix.bloomTarget}
+                    </span>
+                  )}
+                </div>
+                <div className="table-scroll">
+                  <table className="clinical-table">
+                    <thead>
+                      <tr style={{ background: u.surface_color, color: u.primary_color }}>
+                        <th>Area of Testing / Clinical Sub-Topic</th>
+                        <th>Blueprint Weight</th>
+                        <th>Items (Per 25-Q Set)</th>
+                        <th>Cognitive &amp; Clinical Testing Focus</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {payload.examSpecification.areasOfTesting.map((areaItem, idx) => (
+                        <tr key={idx}>
+                          <td><strong>{areaItem.area}</strong></td>
+                          <td><strong>{areaItem.weightPct}%</strong></td>
+                          <td>{areaItem.itemsPerSet} Items</td>
+                          <td>{areaItem.focus}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
             {/* School-Specific Rubric / Competency Grid */}
             <div className="rubric-panel">
               <div className="rubric-bar" style={{ background: u.secondary_color }}>
@@ -638,7 +780,7 @@ export default function ReplicaExamViewer({
                               <span style={{ fontWeight: 800, color: u.primary_color, minWidth: 22 }}>
                                 {item.type === 'sata' ? (isSelected || (showAuditBoxes && isCorrect) ? '☑' : '☐') : ''} {opt.key}.
                               </span>
-                              <span>{opt.text}</span>
+                              <span dangerouslySetInnerHTML={{ __html: opt.text }} />
                             </button>
                           );
                         })}
@@ -658,7 +800,8 @@ export default function ReplicaExamViewer({
                           </div>
 
                           <p style={{ margin: '0 0 6px' }}>
-                            <strong>1. Correct Answer:</strong> {item.correctAnswerSummary}
+                            <strong>1. Correct Answer: </strong>
+                            <span dangerouslySetInnerHTML={{ __html: item.correctAnswerSummary }} />
                           </p>
 
                           <p style={{ margin: '0 0 6px' }}>
@@ -679,7 +822,8 @@ export default function ReplicaExamViewer({
                           </div>
 
                           <div className="mastery-rule-line" style={{ color: u.primary_color }}>
-                            <strong>4. Unit Mastery Rule:</strong> {item.masteryRule}
+                            <strong>4. Unit Mastery Rule: </strong>
+                            <span dangerouslySetInnerHTML={{ __html: item.masteryRule }} />
                           </div>
                         </div>
                       )}
