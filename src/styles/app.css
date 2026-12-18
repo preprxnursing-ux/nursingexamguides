@@ -78,7 +78,7 @@ button {
   display: block;
   position: relative;
   background: #f8fbff;
-  border-bottom: 3px solid #bfa66a;
+  border-bottom: 4px solid #047857;
 }
 
 .desktop-nav-shell {
@@ -146,8 +146,8 @@ button {
   gap: 12px;
   min-height: 50px;
   padding: 7px 0 7px 18px;
-  background: linear-gradient(180deg, #f7eed6 0%, #ece0bd 100%);
-  border-top: 2px solid #c9b47e;
+  background: var(--brand-emerald);
+  border-top: 2px solid #047857;
 }
 
 .nav-row-2-strip::after {
@@ -157,8 +157,8 @@ button {
   bottom: 0;
   left: 100%;
   width: 50vw;
-  background: linear-gradient(180deg, #f7eed6 0%, #ece0bd 100%);
-  border-top: 2px solid #c9b47e;
+  background: var(--brand-emerald);
+  border-top: 2px solid #047857;
 }
 
 .brand-logo {
@@ -796,11 +796,11 @@ button {
   to { transform: rotate(360deg); }
 }
 
-/* Row 2: Pale Champagne Gold Navigation Strip */
+/* Row 2: Mint-Aqua Navigation Strip */
 .nav-row-2 {
-  background: linear-gradient(180deg, #f7eed6 0%, #ece0bd 100%);
+  background: var(--brand-mint);
   border-top: 3px solid var(--brand-cobalt);
-  border-bottom: 4px solid #bfa66a;
+  border-bottom: 5px solid var(--brand-cobalt);
 }
 
 .nav-row-2-inner {
@@ -821,30 +821,30 @@ button {
 }
 
 .mint-nav-link {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
-  border: 1px solid #cfbe8e;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.1) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
   border-radius: 9px;
   padding: 6px 11px;
   font-size: 12.5px;
   font-weight: 700;
-  color: #0b2545;
+  color: #ffffff;
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 .mint-nav-link:hover {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: #b59b5c;
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.72);
   transform: translateY(-1px);
 }
 
 .mint-nav-link.active {
   background: #ffffff;
-  border-color: #b59b5c;
-  color: #785a12;
+  border-color: #ffffff;
+  color: #065f46;
   font-weight: 800;
-  box-shadow: 0 2px 5px rgba(120, 90, 18, 0.14);
+  box-shadow: 0 2px 6px rgba(4, 47, 36, 0.24);
 }
 
 .mint-nav-actions {
@@ -878,7 +878,7 @@ button {
 .mint-cart-btn {
   background: #ffffff;
   color: #0b2545;
-  border: 1.5px solid #bfa66a;
+  border: 1.5px solid #047857;
   border-radius: 9px;
   padding: 6px 12px;
   font-size: 12.5px;
@@ -888,7 +888,7 @@ button {
   gap: 6px;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 2px 5px rgba(120, 90, 18, 0.12);
+  box-shadow: 0 2px 5px rgba(4, 47, 36, 0.16);
 }
 
 .mint-cart-badge {
