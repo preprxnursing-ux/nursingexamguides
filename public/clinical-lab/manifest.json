@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T23:33:43.358Z",
+  "syncedAt": "2026-12-18T23:44:39.088Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 216,
+  "totalAssets": 228,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -5433,6 +5433,49 @@
       "updatedAt": "2026-12-18T22:44:09.482Z"
     },
     {
+      "id": "med-surg-abdominal-lumbar-pelvic-ap-radiograph",
+      "key": "local:med-surg/abdominal-lumbar-pelvic-ap-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/abdominal-lumbar-pelvic-ap-radiograph.webp",
+      "url": "/clinical-lab/med-surg/abdominal-lumbar-pelvic-ap-radiograph.webp",
+      "title": "Unlabeled AP Abdomen, Lumbar Spine & Pelvic Radiograph (KUB)",
+      "subject": "Abdominal, Renal & Skeletal Assessment",
+      "clinicalFinding": "High-kVp AP abdominopelvic radiograph visualizing the T12–L5 vertebral bodies, lower rib cage, sacroiliac joints, iliac wings, pelvic brim, femoral heads, and soft-tissue bowel gas distribution.",
+      "altText": "Unlabeled AP abdominopelvic KUB radiograph showing lower ribs, lumbar spine, sacrum, pelvis, femoral heads, and bowel gas shadows",
+      "rationaleVisualCue": "Evaluate the <mark>long-scale gray contrast</mark> across the <mark>lumbar spine, iliac crests, sacroiliac joints, and soft-tissue abdominal shadows</mark>; note absence of pathologic free air or dense radiopaque nephrolithiasis along the <mark>retroperitoneal renal-ureteral tract</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 47652,
+      "sizeKB": 46.5,
+      "dimensions": {
+        "width": 751,
+        "height": 914
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:21.376Z"
+    },
+    {
       "id": "med-surg-aortic-arch-mra-great-vessel-branches",
       "key": "local:med-surg/aortic-arch-mra-great-vessel-branches.webp",
       "sourceType": "local-image",
@@ -6379,6 +6422,49 @@
       "updatedAt": "2026-12-18T23:21:09.528Z"
     },
     {
+      "id": "med-surg-barium-enema-unlabeled-colon-radiograph",
+      "key": "local:med-surg/barium-enema-unlabeled-colon-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/barium-enema-unlabeled-colon-radiograph.webp",
+      "url": "/clinical-lab/med-surg/barium-enema-unlabeled-colon-radiograph.webp",
+      "title": "Unlabeled Double-Contrast Barium Enema Large Intestine Radiograph",
+      "subject": "Gastrointestinal Diagnostics & Abdominal Anatomy",
+      "clinicalFinding": "Anteroposterior double-contrast barium enema radiograph outlining the rectum, sigmoid colon, descending colon, splenic flexure, transverse colon, hepatic flexure, ascending colon, cecum, and haustral markings.",
+      "altText": "Unlabeled AP double-contrast barium enema radiograph clearly delineating the entire colon and haustral folds",
+      "rationaleVisualCue": "Trace the high-contrast <mark>barium-coated mucosal wall and air-distended lumen</mark> from the <mark>cecum and ascending colon</mark> across the <mark>hepatic and splenic flexures</mark> to the <mark>sigmoid colon and rectum</mark>; monitor post-procedure for <mark>chalky white stools and adequate hydration</mark> to prevent barium impaction.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 75070,
+      "sizeKB": 73.3,
+      "dimensions": {
+        "width": 884,
+        "height": 1020
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:21.107Z"
+    },
+    {
       "id": "med-surg-barium-esophagram-fluoroscopy-series",
       "key": "local:med-surg/barium-esophagram-fluoroscopy-series.webp",
       "sourceType": "local-image",
@@ -6678,6 +6764,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T23:21:11.232Z"
+    },
+    {
+      "id": "med-surg-chest-pa-unlabeled-diagnostic-radiograph",
+      "key": "local:med-surg/chest-pa-unlabeled-diagnostic-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/chest-pa-unlabeled-diagnostic-radiograph.webp",
+      "url": "/clinical-lab/med-surg/chest-pa-unlabeled-diagnostic-radiograph.webp",
+      "title": "Unlabeled PA Chest Radiograph — Normal Thoracic Reference",
+      "subject": "Cardiopulmonary Assessment & Thoracic Imaging",
+      "clinicalFinding": "High-resolution posteroanterior chest radiograph showing clear bilateral lung fields, sharp costophrenic angles, midline trachea, left-sided aortic knob, cardiothoracic ratio under 50%, and subdiaphragmatic gastric air bubble.",
+      "altText": "High-resolution unlabeled posteroanterior chest X-ray demonstrating normal lung fields, costophrenic angles, trachea, and cardiac silhouette",
+      "rationaleVisualCue": "Confirm <mark>midline tracheal air column</mark>, <mark>sharp costophrenic angles</mark> without blunting/effusion, <mark>cardiothoracic width < 50%</mark>, and <mark>well-aerated lung apices and bases</mark> on a PA projection.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 147602,
+      "sizeKB": 144.1,
+      "dimensions": {
+        "width": 1375,
+        "height": 1375
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:20.938Z"
+    },
+    {
+      "id": "med-surg-chest-radiograph-grid-scatter-reduction",
+      "key": "local:med-surg/chest-radiograph-grid-scatter-reduction.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/chest-radiograph-grid-scatter-reduction.webp",
+      "url": "/clinical-lab/med-surg/chest-radiograph-grid-scatter-reduction.webp",
+      "title": "Portable Chest Radiograph Grid Scatter Reduction Comparison",
+      "subject": "Thoracic Imaging & Radiographic Contrast",
+      "clinicalFinding": "Paired portable AP chest radiographs demonstrating severe scatter fogging without a grid on the left versus improved mediastinal, cardiac, and pulmonary vascular contrast with an anti-scatter grid on the right.",
+      "altText": "Side-by-side chest radiographs comparing low-contrast fogged lung fields without a grid against sharper mediastinal and lung detail with a grid",
+      "rationaleVisualCue": "Observe the <mark>dense fogging across the lower lung fields and mediastinum</mark> without a grid (left) versus the <mark>distinct diaphragmatic, cardiac, and rib borders</mark> achieved by <mark>absorbing scatter radiation with an anti-scatter grid</mark> (right).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 18242,
+      "sizeKB": 17.8,
+      "dimensions": {
+        "width": 562,
+        "height": 298
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:20.498Z"
     },
     {
       "id": "med-surg-compton-scattering-outer-shell-electron",
@@ -6981,6 +7153,92 @@
       "updatedAt": "2026-12-18T23:33:41.367Z"
     },
     {
+      "id": "med-surg-focused-antiscatter-grid-beam-diagram",
+      "key": "local:med-surg/focused-antiscatter-grid-beam-diagram.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/focused-antiscatter-grid-beam-diagram.webp",
+      "url": "/clinical-lab/med-surg/focused-antiscatter-grid-beam-diagram.webp",
+      "title": "Focused Anti-Scatter Grid Beam Absorption Diagram",
+      "subject": "Radiographic Contrast & Scatter Control",
+      "clinicalFinding": "Schematic illustrating primary X-ray photons passing between angled lead grid strips toward the image receptor while oblique Compton-scattered photons from the patient are absorbed.",
+      "altText": "Diagram showing an X-ray tube, primary radiation, patient scatter, focused anti-scatter grid, and image receptor",
+      "rationaleVisualCue": "Follow the diverging <mark>primary radiation rays</mark> aligned with the <mark>angled strips of the focused anti-scatter grid</mark> while oblique <mark>Compton-scattered photons strike the lead septa</mark>, increasing radiographic <mark>subject contrast</mark> at the cost of higher patient mAs.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 9682,
+      "sizeKB": 9.5,
+      "dimensions": {
+        "width": 344,
+        "height": 299
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:20.465Z"
+    },
+    {
+      "id": "med-surg-hand-wrist-pa-radiograph",
+      "key": "local:med-surg/hand-wrist-pa-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/hand-wrist-pa-radiograph.webp",
+      "url": "/clinical-lab/med-surg/hand-wrist-pa-radiograph.webp",
+      "title": "Unlabeled PA Hand & Wrist Radiograph — Low-kVp Bone Contrast",
+      "subject": "Musculoskeletal Assessment & Extremity Imaging",
+      "clinicalFinding": "High-contrast PA radiograph of the right hand and wrist clearly delineating the distal radius and ulna, eight carpal bones, five metacarpals, and proximal/middle/distal phalanges with intact joint spaces.",
+      "altText": "Unlabeled PA hand and wrist radiograph showing crisp carpal bones, metacarpals, phalanges, and distal forearm",
+      "rationaleVisualCue": "Note the <mark>short-scale high contrast</mark> produced by <mark>low-kVp extremity technique</mark>, sharply separating dense <mark>cortical bone margins and carpal/interphalangeal joint spaces</mark> from surrounding soft tissue without fracture displacement.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 17012,
+      "sizeKB": 16.6,
+      "dimensions": {
+        "width": 461,
+        "height": 610
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:21.430Z"
+    },
+    {
       "id": "med-surg-head-neck-imrt-gantry-drr-portals",
       "key": "local:med-surg/head-neck-imrt-gantry-drr-portals.webp",
       "sourceType": "local-image",
@@ -7022,6 +7280,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T23:33:41.181Z"
+    },
+    {
+      "id": "med-surg-igrt-linear-accelerator-obi-console",
+      "key": "local:med-surg/igrt-linear-accelerator-obi-console.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/igrt-linear-accelerator-obi-console.webp",
+      "url": "/clinical-lab/med-surg/igrt-linear-accelerator-obi-console.webp",
+      "title": "Image-Guided Radiation Therapy (IGRT) Linear Accelerator & kV Console",
+      "subject": "Oncology Radiation Therapy & Image Verification",
+      "clinicalFinding": "Linear accelerator gantry equipped with retracted/extended kilovoltage onboard imaging arms and treatment couch monitored by a multi-screen console.",
+      "altText": "Linear accelerator treatment unit with onboard imaging arms positioned beside a three-monitor radiation therapy console",
+      "rationaleVisualCue": "Identify the <mark>linear accelerator gantry</mark> paired with <mark>onboard kilovoltage (kV) imaging arms</mark> and treatment verification monitors used for <mark>daily setup alignment before beam delivery</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 17256,
+      "sizeKB": 16.9,
+      "dimensions": {
+        "width": 469,
+        "height": 294
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:20.370Z"
     },
     {
       "id": "med-surg-intravenous-pyelogram-ivp-ureters-bladder",
@@ -7151,6 +7452,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:34:33.524Z"
+    },
+    {
+      "id": "med-surg-knee-ap-radiograph-exposure-density-comparison",
+      "key": "local:med-surg/knee-ap-radiograph-exposure-density-comparison.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/knee-ap-radiograph-exposure-density-comparison.webp",
+      "url": "/clinical-lab/med-surg/knee-ap-radiograph-exposure-density-comparison.webp",
+      "title": "AP Knee Radiograph Exposure Density Comparison",
+      "subject": "Radiographic Density, mAs & Diagnostic Exposure",
+      "clinicalFinding": "Side-by-side anteroposterior knee radiographs showing excessive brightness/washed-out bone detail on the left versus optimal cortical and trabecular visualization on the right.",
+      "altText": "Side-by-side AP knee radiographs comparing under-penetrated washed-out bright bone on the left with well-exposed trabecular detail on the right",
+      "rationaleVisualCue": "Compare the left image showing <mark>insufficient optical density / clipped bright cortex</mark> obscuring trabeculae against the right image with <mark>optimal mAs/kVp balance</mark> revealing the <mark>tibial plateau, fibular head, and joint space</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 16296,
+      "sizeKB": 15.9,
+      "dimensions": {
+        "width": 652,
+        "height": 433
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:20.414Z"
+    },
+    {
+      "id": "med-surg-knee-lateral-kvp-mas-contrast-comparison",
+      "key": "local:med-surg/knee-lateral-kvp-mas-contrast-comparison.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/knee-lateral-kvp-mas-contrast-comparison.webp",
+      "url": "/clinical-lab/med-surg/knee-lateral-kvp-mas-contrast-comparison.webp",
+      "title": "Lateral Knee Radiograph 70–110 kVp & mAs Contrast Scale Series",
+      "subject": "Radiographic Contrast, 15% kVp Rule & Dose Optimization",
+      "clinicalFinding": "Four-panel lateral knee radiograph progression from 70 kVp / 7.3 mAs (high contrast, fewer gray shades) through 82 kVp / 3.5 mAs, 95 kVp / 1.7 mAs, to 110 kVp / 1.0 mAs (long-scale low contrast, reduced mAs exposure).",
+      "altText": "Four-panel lateral knee radiograph series taken at 70, 82, 95, and 110 kVp with compensating mAs reductions",
+      "rationaleVisualCue": "Apply the <mark>15% kVp rule</mark>: each ~15% increase in <mark>kVp paired with a 50% mAs reduction</mark> (from <mark>70 kVp / 7.3 mAs</mark> up to <mark>110 kVp / 1.0 mAs</mark>) maintains image brightness while widening the <mark>gray scale (longer scale / lower radiographic contrast)</mark> and lowering skin dose.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 40914,
+      "sizeKB": 40,
+      "dimensions": {
+        "width": 1400,
+        "height": 538
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:21.235Z"
     },
     {
       "id": "med-surg-kub-plain-abdominal-radiograph",
@@ -8185,6 +8572,49 @@
       "updatedAt": "2026-12-18T21:51:36.927Z"
     },
     {
+      "id": "med-surg-remote-fluoroscopy-radiography-suite",
+      "key": "local:med-surg/remote-fluoroscopy-radiography-suite.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/remote-fluoroscopy-radiography-suite.webp",
+      "url": "/clinical-lab/med-surg/remote-fluoroscopy-radiography-suite.webp",
+      "title": "Remote Fluoroscopy & Digital Radiography Suite",
+      "subject": "Diagnostic Imaging & Radiation Safety",
+      "clinicalFinding": "Supine patient positioned on a fluoroscopic examination table with overhead X-ray tube assembly and shielded operator control console displaying an abdominal fluoroscopy monitor.",
+      "altText": "Patient lying supine in a remote fluoroscopy and digital radiography suite with an operator viewing live imaging at a shielded control console",
+      "rationaleVisualCue": "Note the <mark>shielded remote control console</mark> and <mark>overhead tube/table alignment</mark>, reducing operator scatter exposure via <mark>distance and structural shielding</mark> during fluoroscopic contrast exams.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 14304,
+      "sizeKB": 14,
+      "dimensions": {
+        "width": 350,
+        "height": 283
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:20.330Z"
+    },
+    {
       "id": "med-surg-res-ipsa-retained-surgical-hemostat-abdomen",
       "key": "local:med-surg/res-ipsa-retained-surgical-hemostat-abdomen.webp",
       "sourceType": "local-image",
@@ -9217,6 +9647,49 @@
       "updatedAt": "2026-12-18T22:19:35.427Z"
     },
     {
+      "id": "med-surg-xray-cassette-intensifying-screen",
+      "key": "local:med-surg/xray-cassette-intensifying-screen.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/xray-cassette-intensifying-screen.webp",
+      "url": "/clinical-lab/med-surg/xray-cassette-intensifying-screen.webp",
+      "title": "Radiographic Image Receptor Cassette & Intensifying Screen",
+      "subject": "Diagnostic Imaging Instrumentation & Technique",
+      "clinicalFinding": "Open 10x12 radiographic image receptor cassette housing a phosphor screen and photostimulable/radiographic receptor plate.",
+      "altText": "Open 10x12 radiographic image receptor cassette displaying internal intensifying screen surface",
+      "rationaleVisualCue": "Identify the <mark>protective cassette housing</mark> and internal <mark>phosphor/receptor layer</mark>, which convert transmitted X-ray photons into light or stored latent signal; proper cassette sizing (<mark>10x12 in</mark>) prevents edge cutoff during extremity and pediatric positioning.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 43850,
+      "sizeKB": 42.8,
+      "dimensions": {
+        "width": 739,
+        "height": 608
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:20.294Z"
+    },
+    {
       "id": "med-surg-xray-tissue-penetration-photoelectric-compton",
       "key": "local:med-surg/xray-tissue-penetration-photoelectric-compton.webp",
       "sourceType": "local-image",
@@ -9258,6 +9731,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T23:02:31.291Z"
+    },
+    {
+      "id": "med-surg-xray-tube-collimator-controls-labeled",
+      "key": "local:med-surg/xray-tube-collimator-controls-labeled.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/xray-tube-collimator-controls-labeled.webp",
+      "url": "/clinical-lab/med-surg/xray-tube-collimator-controls-labeled.webp",
+      "title": "Diagnostic X-Ray Tube Housing & Collimator Assembly (Labeled)",
+      "subject": "Radiographic Equipment & Beam Restriction Controls",
+      "clinicalFinding": "Labeled overhead diagnostic X-ray tube assembly identifying anode end, cathode end, fan cooling housing, collimator housing, collimation shutters, positional locks, and operating handle.",
+      "altText": "Labeled photograph of an overhead X-ray tube and collimator assembly showing anode end, cathode end, cooling housing, and collimation controls",
+      "rationaleVisualCue": "Locate the <mark>cathode and anode ends</mark> (governing the <mark>anode heel effect</mark> with thicker anatomy under the cathode) and the <mark>collimator controls</mark> used to restrict the primary beam to the region of interest and reduce scatter fog.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 26150,
+      "sizeKB": 25.5,
+      "dimensions": {
+        "width": 540,
+        "height": 415
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:44:20.563Z"
     },
     {
       "id": "pharmacology-iv-infusion-pump-pole-setup-display",
