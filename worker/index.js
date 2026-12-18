@@ -82,6 +82,37 @@ function getWorkerAdminToken(request, url) {
 
 const workerLabOverrides = {};
 
+async function readWorkerLabManifest(env, origin) {
+  let manifest = { version: 1, syncedAt: null, totalAssets: 0, items: [] };
+  if (env.ASSETS) {
+    try {
+      const mRes = await env.ASSETS.fetch(new Request(`${origin}/clinical-lab/manifest.json`));
+      if (mRes.ok) manifest = await mRes.json();
+    } catch {
+      // ignore missing manifest
+    }
+  }
+  return manifest;
+}
+
+async function getWorkerAssignedExhibits(env, origin, unitId, setLetter = 'A') {
+  const manifest = await readWorkerLabManifest(env, origin);
+  const lab = buildClinicalLabPayload({
+    manifest,
+    overrides: workerLabOverrides,
+    svgCatalog: CLINICAL_EXHIBIT_CATALOG
+  });
+  const normSet = String(setLetter || 'A').toUpperCase();
+  return [...lab.manifest.items, ...lab.svgCatalog].filter(
+    (item) =>
+      item.auditStatus === 'verified' &&
+      !item.legalFlagged &&
+      Array.isArray(item.assignedUnitIds) &&
+      item.assignedUnitIds.includes(unitId) &&
+      (!item.assignedSets || item.assignedSets.includes(normSet))
+  );
+}
+
 function parseJsonSafe(str, fallback = []) {
   try {
     return JSON.parse(str);
@@ -265,12 +296,15 @@ export default {
       }
 
       if (request.method === 'GET' && (match = pathname.match(/^\/api\/generate\/exam-set\/([^/]+)\/([^/]+)$/))) {
-        const ctx = await getUnitBundleContext(env, decodeURIComponent(match[1]));
+        const unitId = decodeURIComponent(match[1]);
+        const setLetter = decodeURIComponent(match[2]);
+        const ctx = await getUnitBundleContext(env, unitId);
         if (!ctx) return jsonResponse({ error: 'Course unit not found' }, 404, request, cfg);
         const candidateName = url.searchParams.get('candidateName') || 'Registered Nursing Candidate';
         const cohortLabel = url.searchParams.get('cohortLabel') || `${ctx.course.program_track} Cohort 2026`;
+        const assignedExhibits = await getWorkerAssignedExhibits(env, url.origin, unitId, setLetter);
         return jsonResponse(
-          generateExamSet({ ...ctx, setLetter: decodeURIComponent(match[2]), candidateName, cohortLabel }),
+          generateExamSet({ ...ctx, setLetter, candidateName, cohortLabel, assignedExhibits }),
           200,
           request,
           cfg
@@ -434,15 +468,7 @@ export default {
       }
 
       if (request.method === 'GET' && pathname === '/api/admin/clinical-lab') {
-        let manifest = { version: 1, syncedAt: null, totalAssets: 0, items: [] };
-        if (env.ASSETS) {
-          try {
-            const mRes = await env.ASSETS.fetch(new Request(`${url.origin}/clinical-lab/manifest.json`));
-            if (mRes.ok) manifest = await mRes.json();
-          } catch {
-            // fallback empty manifest
-          }
-        }
+        const manifest = await readWorkerLabManifest(env, url.origin);
         return jsonResponse(
           buildClinicalLabPayload({ manifest, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG }),
           200,
@@ -455,8 +481,11 @@ export default {
         const b = await request.json().catch(() => ({}));
         const key = String(b?.exhibitKey || '').trim();
         if (!key) return jsonResponse({ error: 'exhibitKey is required.' }, 400, request, cfg);
-        const licenseType = String(b?.licenseType || 'original-svg').trim();
-        const attribution = String(b?.attribution || '').trim();
+        const licenseType = String(b?.licenseType || 'Proprietary / Owned').trim();
+        const isOwned = licenseType.toLowerCase().includes('proprietary') || licenseType === 'original-svg';
+        const sourceName = String(b?.sourceName || (isOwned ? 'NursingExamGuides.com' : '')).trim();
+        const sourceAttribution = String(b?.sourceAttribution || b?.attribution || (isOwned ? '© NursingExamGuides.com' : '')).trim();
+        const attribution = sourceAttribution;
         const criteriaPassed = b?.criteriaPassed || {};
         const desiredStatus = b?.auditStatus === 'verified' ? 'verified' : 'pending';
         if (desiredStatus === 'verified' && isCcByFlagged(licenseType, attribution)) {
@@ -468,13 +497,16 @@ export default {
         workerLabOverrides[key] = {
           ...(workerLabOverrides[key] || {}),
           licenseType,
+          sourceName,
+          sourceAttribution,
           attribution,
           criteriaPassed,
           auditStatus: isCcByFlagged(licenseType, attribution) ? 'pending' : desiredStatus,
           ...(b?.hotspot !== undefined ? { hotspot: b.hotspot } : {})
         };
+        const manifest = await readWorkerLabManifest(env, url.origin);
         return jsonResponse(
-          buildClinicalLabPayload({ manifest: { items: [] }, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG }),
+          buildClinicalLabPayload({ manifest, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG }),
           200,
           request,
           cfg
@@ -487,7 +519,8 @@ export default {
         const unitIds = Array.isArray(b?.unitIds) ? b.unitIds.map(String).filter(Boolean) : [];
         const setLetters = Array.isArray(b?.setLetters) && b.setLetters.length ? b.setLetters.map((s) => String(s).toUpperCase()) : ['A'];
         if (!key) return jsonResponse({ error: 'exhibitKey is required.' }, 400, request, cfg);
-        const lab = buildClinicalLabPayload({ manifest: { items: [] }, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG });
+        const manifest = await readWorkerLabManifest(env, url.origin);
+        const lab = buildClinicalLabPayload({ manifest, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG });
         const targetItem = [...lab.manifest.items, ...lab.svgCatalog].find((i) => i.key === key);
         if (!targetItem) return jsonResponse({ error: 'Clinical Lab exhibit not found.' }, 404, request, cfg);
         if (targetItem.legalFlagged || targetItem.auditStatus !== 'verified') {
@@ -499,7 +532,7 @@ export default {
           assignedSets: setLetters
         };
         return jsonResponse(
-          buildClinicalLabPayload({ manifest: { items: [] }, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG }),
+          buildClinicalLabPayload({ manifest, overrides: workerLabOverrides, svgCatalog: CLINICAL_EXHIBIT_CATALOG }),
           200,
           request,
           cfg

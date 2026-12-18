@@ -522,7 +522,8 @@ export function generateExamSet({ university, course, unit, setLetter = 'A', can
               type: 'local-image',
               imageUrl: ex.url,
               title: ex.title,
-              caption: ex.attribution ? `Verified Clinical Exhibit • Attribution: ${ex.attribution}` : 'Verified Clinical Image Lab Exhibit (5/5 Criteria Passed)'
+              altText: ex.altText || ex.title,
+              caption: `Verified Clinical Exhibit • ${ex.sourceAttribution || ex.attribution || '© NursingExamGuides.com'}`
             }
           : {
               tabLabel: ex.type?.toUpperCase() || 'Exhibit',
@@ -530,12 +531,12 @@ export function generateExamSet({ university, course, unit, setLetter = 'A', can
               type: ex.type,
               preset: ex.preset,
               title: ex.title,
-              caption: ex.attribution ? `Verified Clinical Exhibit • ${ex.attribution}` : 'Calibrated Clinical Exhibit'
+              caption: ex.sourceAttribution || ex.attribution ? `Verified Clinical Exhibit • ${ex.sourceAttribution || ex.attribution}` : 'Calibrated Clinical Exhibit'
             };
         slot.exhibit = mapped;
         slot.exhibits = [mapped];
         if (!slot.rationaleVisualCue) {
-          slot.rationaleVisualCue = `Inspect key clinical landmarks in <mark>${ex.title}</mark> alongside patient cues before prioritizing interventions.`;
+          slot.rationaleVisualCue = ex.rationaleVisualCue || `Inspect key clinical landmarks in <mark>${ex.title}</mark> alongside patient cues before prioritizing interventions.`;
         }
       }
     }

@@ -613,8 +613,11 @@ app.post('/api/admin/clinical-lab/audit', requireAdmin, (req, res) => {
   const key = String(b.exhibitKey || '').trim();
   if (!key) return res.status(400).json({ error: 'exhibitKey is required.' });
 
-  const licenseType = String(b.licenseType || 'original-svg').trim();
-  const attribution = String(b.attribution || '').trim();
+  const licenseType = String(b.licenseType || 'Proprietary / Owned').trim();
+  const isOwned = licenseType.toLowerCase().includes('proprietary') || licenseType === 'original-svg';
+  const sourceName = String(b.sourceName || (isOwned ? 'NursingExamGuides.com' : '')).trim();
+  const sourceAttribution = String(b.sourceAttribution || b.attribution || (isOwned ? '© NursingExamGuides.com' : '')).trim();
+  const attribution = sourceAttribution;
   const criteriaPassed = b.criteriaPassed || {};
   const desiredStatus = b.auditStatus === 'verified' ? 'verified' : 'pending';
 
@@ -631,6 +634,8 @@ app.post('/api/admin/clinical-lab/audit', requireAdmin, (req, res) => {
 
   saveLabOverride(key, {
     licenseType,
+    sourceName,
+    sourceAttribution,
     attribution,
     criteriaPassed,
     auditStatus: isCcByFlagged(licenseType, attribution) ? 'pending' : desiredStatus,

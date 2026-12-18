@@ -183,7 +183,7 @@ export default function AdminCurriculumPage({
   useEffect(() => {
     if (!selectedLabExhibit) return;
     setAuditLicense(selectedLabExhibit.licenseType || 'original-svg');
-    setAuditAttribution(selectedLabExhibit.attribution || '');
+    setAuditAttribution(selectedLabExhibit.sourceAttribution || selectedLabExhibit.attribution || '');
     setAuditCriteria(
       selectedLabExhibit.criteriaPassed || {
         relevance: true,
@@ -204,9 +204,12 @@ export default function AdminCurriculumPage({
     setLabSaving(true);
     setLabFeedback('');
     try {
+      const isOwned = String(auditLicense).toLowerCase().includes('proprietary') || auditLicense === 'original-svg';
       const updated = await api.saveClinicalLabAudit({
         exhibitKey: selectedLabExhibit.key,
         licenseType: auditLicense,
+        sourceName: isOwned ? (selectedLabExhibit.sourceName || 'NursingExamGuides.com') : (selectedLabExhibit.sourceName || ''),
+        sourceAttribution: auditAttribution || (auditLicense === 'Proprietary / Owned' ? '© NursingExamGuides.com' : ''),
         attribution: auditAttribution,
         criteriaPassed: auditCriteria,
         auditStatus: targetStatus,
@@ -542,6 +545,41 @@ export default function AdminCurriculumPage({
                 )}
               </div>
 
+              {/* Selected Exhibit Curated Clinical Metadata */}
+              {selectedLabExhibit && selectedLabExhibit.sourceType === 'local-image' && (
+                <div style={{ marginTop: 10, padding: '10px 12px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: 8, fontSize: 12 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
+                    <strong style={{ color: '#0b2545' }}>{selectedLabExhibit.subject || 'Clinical Exhibit'}</strong>
+                    <span
+                      style={{
+                        padding: '2px 8px',
+                        borderRadius: 999,
+                        fontSize: 11,
+                        fontWeight: 700,
+                        background: selectedLabExhibit.auditStatus === 'verified' ? '#dcfce7' : '#fef3c7',
+                        color: selectedLabExhibit.auditStatus === 'verified' ? '#166534' : '#92400e'
+                      }}
+                    >
+                      {selectedLabExhibit.reviewLabel || (selectedLabExhibit.auditStatus === 'verified' ? 'Verified (5/5 Criteria)' : 'Pending 5/5 Admin Review')}
+                    </span>
+                  </div>
+                  {selectedLabExhibit.clinicalFinding && (
+                    <div style={{ color: '#334155', marginBottom: 3 }}>
+                      <strong>Clinical Finding:</strong> {selectedLabExhibit.clinicalFinding}
+                    </div>
+                  )}
+                  {selectedLabExhibit.rationaleVisualCue && (
+                    <div style={{ color: '#334155', marginBottom: 3 }}>
+                      <strong>Distractor Visual Cue:</strong>{' '}
+                      <span dangerouslySetInnerHTML={{ __html: selectedLabExhibit.rationaleVisualCue }} />
+                    </div>
+                  )}
+                  <div style={{ color: '#475569' }}>
+                    <strong>Rights:</strong> {selectedLabExhibit.licenseType} &bull; {selectedLabExhibit.sourceName || 'NursingExamGuides.com'} ({selectedLabExhibit.sourceAttribution || selectedLabExhibit.attribution || '© NursingExamGuides.com'})
+                  </div>
+                </div>
+              )}
+
               {/* 5-Point Audit & Legal Attribution Card */}
               <div className="admin-criteria-card">
                 <h4 style={{ margin: '0 0 8px', color: '#0b2545' }}>5-Point Exam Setting Audit &amp; Legal Gate</h4>
@@ -565,8 +603,15 @@ export default function AdminCurriculumPage({
                       id="audit-license-select"
                       className="input-field"
                       value={auditLicense}
-                      onChange={(e) => setAuditLicense(e.target.value)}
+                      onChange={(e) => {
+                        const nextLic = e.target.value;
+                        setAuditLicense(nextLic);
+                        if (nextLic === 'Proprietary / Owned' && !auditAttribution.trim()) {
+                          setAuditAttribution('© NursingExamGuides.com');
+                        }
+                      }}
                     >
+                      <option value="Proprietary / Owned">Proprietary / Owned (NursingExamGuides.com)</option>
                       <option value="original-svg">Original Vector SVG (NursingExamGuides)</option>
                       <option value="public-domain">Public Domain (NIH / CDC / OpenStax)</option>
                       <option value="cc0">CC0 Waiver</option>
@@ -574,12 +619,12 @@ export default function AdminCurriculumPage({
                     </select>
                   </div>
                   <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label htmlFor="audit-attr-input">Attribution Credit (Mandatory for CC-BY)</label>
+                    <label htmlFor="audit-attr-input">Source / Rights Attribution (Mandatory only for CC-BY)</label>
                     <input
                       id="audit-attr-input"
                       type="text"
                       className="input-field"
-                      placeholder={auditLicense === 'cc-by' ? 'REQUIRED: Author, Source, License URL' : 'Optional credit'}
+                      placeholder={auditLicense === 'cc-by' ? 'REQUIRED: Author, Source, License URL' : 'e.g., © NursingExamGuides.com'}
                       value={auditAttribution}
                       onChange={(e) => setAuditAttribution(e.target.value)}
                     />
@@ -704,14 +749,42 @@ export default function AdminCurriculumPage({
                 ) : (
                   <div style={{ marginTop: 12, display: 'grid', gap: 8 }}>
                     {labData.manifest.items.map((asset) => (
-                      <div key={asset.id} style={{ padding: 10, border: '1px solid #cbd5e1', borderRadius: 8, fontSize: 12 }}>
-                        <div style={{ fontWeight: 700, color: '#0b2545' }}>{asset.file}</div>
+                      <div
+                        key={asset.id}
+                        style={{
+                          padding: 10,
+                          border: previewExhibitKey === asset.key ? '2px solid #0B6BDB' : '1px solid #cbd5e1',
+                          borderRadius: 8,
+                          fontSize: 12,
+                          cursor: 'pointer',
+                          background: previewExhibitKey === asset.key ? '#eff6ff' : '#ffffff'
+                        }}
+                        onClick={() => setPreviewExhibitKey(asset.key)}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                          <span style={{ fontWeight: 700, color: '#0b2545' }}>{asset.title}</span>
+                          <span
+                            style={{
+                              fontSize: 10.5,
+                              fontWeight: 700,
+                              padding: '1px 7px',
+                              borderRadius: 999,
+                              background: asset.auditStatus === 'verified' ? '#dcfce7' : '#fef3c7',
+                              color: asset.auditStatus === 'verified' ? '#166534' : '#92400e'
+                            }}
+                          >
+                            {asset.auditStatus === 'verified' ? '✓ 5/5 Verified' : 'Pending 5/5'}
+                          </span>
+                        </div>
                         <div style={{ color: '#475569', marginTop: 2 }}>
-                          {asset.format} &bull; {asset.sizeKB} KB
+                          <code>{asset.file}</code> &bull; {asset.format} &bull; {asset.sizeKB} KB
                           {asset.dimensions ? ` • ${asset.dimensions.width}×${asset.dimensions.height}px` : ''} &bull;{' '}
                           <span style={{ color: asset.optimizeStatus === 'optimal' ? '#15803d' : '#b45309', fontWeight: 700 }}>
                             {asset.optimizeStatus}
                           </span>
+                        </div>
+                        <div style={{ color: '#64748b', marginTop: 2, fontSize: 11 }}>
+                          {asset.licenseType} &bull; {asset.sourceAttribution || asset.attribution || '© NursingExamGuides.com'}
                         </div>
                       </div>
                     ))}

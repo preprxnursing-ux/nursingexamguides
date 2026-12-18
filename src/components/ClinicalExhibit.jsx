@@ -123,10 +123,10 @@ export default function ClinicalExhibit({
 
   const renderGraphicContent = (extraClass = '') => (
     isLocalRaster ? (
-      <img
-        src={activeExhibit.imageUrl}
-        alt={activeExhibit.title || 'Clinical Lab Exhibit'}
-        className={`clinical-local-img ${extraClass}`}
+        <img
+          src={activeExhibit.imageUrl}
+          alt={activeExhibit.altText || activeExhibit.title || 'Clinical Lab Exhibit'}
+          className={`clinical-local-img ${extraClass}`}
         loading="lazy"
         decoding="async"
         draggable={isAdmin}

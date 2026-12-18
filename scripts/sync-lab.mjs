@@ -9,6 +9,23 @@ const LAB_DIR = path.join(ROOT_DIR, 'public', 'clinical-lab');
 const MANIFEST_PATH = path.join(LAB_DIR, 'manifest.json');
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.svg']);
 const RASTER_MAX_BYTES = 250 * 1024;
+const CLINICAL_LAB_FOLDERS = [
+  'med-surg',
+  'fundamentals-wounds',
+  'pharmacology',
+  'maternity-peds',
+  'anatomy-patho',
+  'critical-care'
+];
+
+const FOLDER_SUBJECT_MAP = {
+  'med-surg': 'Medical-Surgical Nursing & Diagnostic Imaging',
+  'fundamentals-wounds': 'Fundamentals of Nursing & Positioning',
+  'pharmacology': 'Pharmacology & Dosage Calculation',
+  'maternity-peds': 'Maternal-Newborn & Pediatric Nursing',
+  'anatomy-patho': 'Anatomy, Planes & Pathophysiology',
+  'critical-care': 'Critical Care & Emergency Triage'
+};
 
 function readImageDimensions(filePath, ext) {
   try {
@@ -44,6 +61,11 @@ function readImageDimensions(filePath, ext) {
         const b = buf.readUInt32LE(21);
         return { width: (b & 0x3fff) + 1, height: ((b >> 14) & 0x3fff) + 1 };
       }
+      if (chunk === 'VP8X' && buf.length >= 30) {
+        const w = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+        const h = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+        return { width: w, height: h };
+      }
     }
   } catch {
     return null;
@@ -70,6 +92,9 @@ function walkImages(dir, relBase = '') {
 
 export function syncClinicalLab() {
   fs.mkdirSync(LAB_DIR, { recursive: true });
+  for (const folder of CLINICAL_LAB_FOLDERS) {
+    fs.mkdirSync(path.join(LAB_DIR, folder), { recursive: true });
+  }
 
   let existing = { items: [] };
   if (fs.existsSync(MANIFEST_PATH)) {
@@ -89,9 +114,13 @@ export function syncClinicalLab() {
     const prev = existingMap.get(rel) || {};
     const sizeKB = Number((stat.size / 1024).toFixed(1));
     const isVector = ext === '.svg';
+    const folder = rel.includes('/') ? rel.split('/')[0] : '';
     const optimizeStatus = isVector || stat.size <= RASTER_MAX_BYTES ? 'optimal' : 'compress-recommended';
-    const licenseType = prev.licenseType || (isVector ? 'original-svg' : 'public-domain');
-    const attribution = prev.attribution || '';
+    const licenseType = prev.licenseType || (isVector ? 'original-svg' : 'Proprietary / Owned');
+    const isOwned = String(licenseType).toLowerCase().includes('proprietary') || licenseType === 'original-svg';
+    const sourceName = prev.sourceName || (isOwned ? 'NursingExamGuides.com' : '');
+    const sourceAttribution = prev.sourceAttribution || prev.attribution || (isOwned ? '© NursingExamGuides.com' : '');
+    const attribution = sourceAttribution;
     const legalFlagged = licenseType === 'cc-by' && !attribution.trim();
     const criteriaPassed = prev.criteriaPassed || {
       relevance: !isVector ? false : true,
@@ -102,25 +131,35 @@ export function syncClinicalLab() {
     };
     const allCriteria = Object.values(criteriaPassed).every(Boolean);
     const auditStatus = !legalFlagged && allCriteria && prev.auditStatus === 'verified' ? 'verified' : 'pending';
+    const reviewLabel = auditStatus === 'verified' ? 'Verified (5/5 Criteria)' : 'Pending 5/5 Admin Review';
+    const cleanBaseTitle = path.basename(rel, ext).replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
     return {
       id: prev.id || rel.replace(/\.[^.]+$/, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
       key: `local:${rel}`,
       sourceType: 'local-image',
+      folder,
       file: rel,
       url: `/clinical-lab/${rel}`,
-      title: prev.title || path.basename(rel, ext).replace(/[-_]+/g, ' '),
+      title: prev.title || cleanBaseTitle,
+      subject: prev.subject || FOLDER_SUBJECT_MAP[folder] || 'Nursing Clinical Exhibit',
+      clinicalFinding: prev.clinicalFinding || '',
+      altText: prev.altText || prev.title || cleanBaseTitle,
+      rationaleVisualCue: prev.rationaleVisualCue || '',
       category: prev.category || (isVector ? 'vector-exhibit' : 'clinical-image'),
       format: ext.replace('.', '').toUpperCase(),
       sizeBytes: stat.size,
       sizeKB,
       dimensions: dims,
       optimizeStatus,
+      sourceName,
       licenseType,
+      sourceAttribution,
       attribution,
       legalFlagged,
       criteriaPassed,
       auditStatus,
+      reviewLabel,
       assignedUnitIds: Array.isArray(prev.assignedUnitIds) ? prev.assignedUnitIds : [],
       assignedSets: Array.isArray(prev.assignedSets) && prev.assignedSets.length ? prev.assignedSets : ['A'],
       hotspot: prev.hotspot || null,
