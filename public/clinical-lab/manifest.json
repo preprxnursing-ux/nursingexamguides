@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T22:34:35.850Z",
+  "syncedAt": "2026-12-18T22:44:13.080Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 127,
+  "totalAssets": 152,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -142,6 +142,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:39.810Z"
+    },
+    {
+      "id": "anatomy-patho-acetabulum-pelvic-articulation",
+      "key": "local:anatomy-patho/acetabulum-pelvic-articulation.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/acetabulum-pelvic-articulation.webp",
+      "url": "/clinical-lab/anatomy-patho/acetabulum-pelvic-articulation.webp",
+      "title": "Lateral Pelvis & Acetabular Hip Socket Articulation",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral right pelvis illustration highlighting the deep hemispherical acetabulum framed superiorly by the ilium, posteriorly by ischium/sacrum/coccyx, and anteriorly by the pubic tubercle.",
+      "altText": "Lateral illustration of right pelvis and sacrum highlighting the ilium, pubis, coccyx, and deep acetabulum hip socket",
+      "rationaleVisualCue": "Recognize the <mark>deep cotyloid acetabulum socket</mark> stabilizing the femoral head; posterior trauma risks posterior hip dislocation and sciatic nerve injury.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 28026,
+      "sizeKB": 27.4,
+      "dimensions": {
+        "width": 560,
+        "height": 478
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:08.804Z"
     },
     {
       "id": "anatomy-patho-adrenal-cortex-medulla-histology",
@@ -1477,6 +1520,92 @@
       "updatedAt": "2026-12-18T22:19:28.329Z"
     },
     {
+      "id": "anatomy-patho-female-pelvis-anterior-landmarks",
+      "key": "local:anatomy-patho/female-pelvis-anterior-landmarks.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/female-pelvis-anterior-landmarks.webp",
+      "url": "/clinical-lab/anatomy-patho/female-pelvis-anterior-landmarks.webp",
+      "title": "Female Bony Pelvis: Gynaecoid Inlet, Open Iliac Wings & Pubic Arch",
+      "subject": "Maternity, Obstetrics & Pelvic Anatomy",
+      "clinicalFinding": "Anterior female pelvic skeleton displaying flared iliac wings, broader circular pelvic inlet, wider obtuse subpubic angle, sacroiliac joints, sacrum, coccyx, and pubic symphysis.",
+      "altText": "Anterior view of female bony pelvis highlighting flared iliac blades, wider pelvic inlet, sacrum, ischium, pubis, and pubic symphysis",
+      "rationaleVisualCue": "Identify the <mark>wider subpubic arch and oval inlet of the gynecoid female pelvis</mark> required for favorable fetal head engagement during cephalopelvic assessment.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 20798,
+      "sizeKB": 20.3,
+      "dimensions": {
+        "width": 530,
+        "height": 400
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:08.577Z"
+    },
+    {
+      "id": "anatomy-patho-femur-long-bone-trochanters-epicondyles",
+      "key": "local:anatomy-patho/femur-long-bone-trochanters-epicondyles.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/femur-long-bone-trochanters-epicondyles.webp",
+      "url": "/clinical-lab/anatomy-patho/femur-long-bone-trochanters-epicondyles.webp",
+      "title": "Femur Osteology: Head, Neck, Greater/Lesser Trochanters, Shaft & Epicondyles",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior femoral diagram paired with thigh surface orientation labeling femoral head, neck, greater/lesser trochanters, diaphyseal shaft, and medial/lateral distal epicondyles.",
+      "altText": "Anterior anatomy diagram of the femur labeling head, neck, greater and lesser trochanters, shaft, and medial/lateral epicondyles",
+      "rationaleVisualCue": "Note <mark>femoral neck fractures disrupt retinacular blood supply to the femoral head</mark> (avascular necrosis risk), while midshaft femur fractures cause <mark>1–1.5 L occult blood loss and fat embolism</mark> risk.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 10612,
+      "sizeKB": 10.4,
+      "dimensions": {
+        "width": 350,
+        "height": 234
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:10.457Z"
+    },
+    {
       "id": "anatomy-patho-fourth-ventricle-coronal-cerebellar-slice",
       "key": "local:anatomy-patho/fourth-ventricle-coronal-cerebellar-slice.webp",
       "sourceType": "local-image",
@@ -1604,6 +1733,135 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:50.287Z"
+    },
+    {
+      "id": "anatomy-patho-genitourinary-system-male-female-comparison",
+      "key": "local:anatomy-patho/genitourinary-system-male-female-comparison.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/genitourinary-system-male-female-comparison.webp",
+      "url": "/clinical-lab/anatomy-patho/genitourinary-system-male-female-comparison.webp",
+      "title": "Male vs. Female Genitourinary Tract Anatomy Comparison",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Side-by-side anterior schematic comparing male and female kidneys, retroperitoneal ureters, urinary bladder, prostate gland (male), and relative urethral lengths.",
+      "altText": "Comparison line drawing of male and female urinary systems showing kidneys, ureters, bladder, male prostate, and urethra",
+      "rationaleVisualCue": "Connect the <mark>shorter female urethra (&sim;4 cm)</mark> with ascending UTI susceptibility and the <mark>male prostatic urethra encirclement</mark> with BPH urinary retention.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 15196,
+      "sizeKB": 14.8,
+      "dimensions": {
+        "width": 451,
+        "height": 274
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:09.095Z"
+    },
+    {
+      "id": "anatomy-patho-hip-bone-ischial-tuberosity-gluteal-surface",
+      "key": "local:anatomy-patho/hip-bone-ischial-tuberosity-gluteal-surface.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/hip-bone-ischial-tuberosity-gluteal-surface.webp",
+      "url": "/clinical-lab/anatomy-patho/hip-bone-ischial-tuberosity-gluteal-surface.webp",
+      "title": "Ischium, Ischial Tuberosity & Gluteal Wing Landmarks",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral os coxae diagram labeling the weight-bearing seated ischial tuberosity, superior/inferior pubic rami, sciatic notch, acetabular fossa, and external gluteal muscle surface.",
+      "altText": "Lateral hip bone diagram labeling iliac crest, gluteal surface, sciatic notch, acetabulum, rami, and ischial tuberosity",
+      "rationaleVisualCue": "Inspect the <mark>ischial tuberosities in wheelchair-bound or seated clients</mark> as a primary bony prominence at high risk for deep stage 3–4 pressure injury.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 19820,
+      "sizeKB": 19.4,
+      "dimensions": {
+        "width": 445,
+        "height": 280
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:08.875Z"
+    },
+    {
+      "id": "anatomy-patho-ilium-ischium-pubis-osteology-landmarks",
+      "key": "local:anatomy-patho/ilium-ischium-pubis-osteology-landmarks.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/ilium-ischium-pubis-osteology-landmarks.webp",
+      "url": "/clinical-lab/anatomy-patho/ilium-ischium-pubis-osteology-landmarks.webp",
+      "title": "Lateral Os Coxae Bone Specimen: Gluteal Lines, Spines & Acetabulum",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "High-contrast lateral hip bone specimen isolating iliac crest, ASIS/AIIS, PSIS/PIIS, three gluteal lines, greater/lesser sciatic notches, ischial spine/tuberosity, and lunate acetabular surface.",
+      "altText": "Lateral bony pelvis specimen highlighting the boundaries and landmarks of ilium, ischium, pubis, gluteal lines, and acetabulum",
+      "rationaleVisualCue": "Palpate the <mark>iliac crest (L4 vertebral landmark) and ASIS</mark> when positioning orthopedic/neurosurgical patients and locating the ventrogluteal IM site.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 64304,
+      "sizeKB": 62.8,
+      "dimensions": {
+        "width": 493,
+        "height": 469
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:08.742Z"
     },
     {
       "id": "anatomy-patho-inferior-brain-circle-of-willis-vessels",
@@ -1735,6 +1993,49 @@
       "updatedAt": "2026-12-18T22:06:53.094Z"
     },
     {
+      "id": "anatomy-patho-knee-joint-sagittal-meniscus-patella-bursa",
+      "key": "local:anatomy-patho/knee-joint-sagittal-meniscus-patella-bursa.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/knee-joint-sagittal-meniscus-patella-bursa.webp",
+      "url": "/clinical-lab/anatomy-patho/knee-joint-sagittal-meniscus-patella-bursa.webp",
+      "title": "Sagittal Knee Joint Anatomy (Patella, Meniscus, Synovium, Bursae & Tendon)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Sagittal knee cross-section illustrating distal femur, patella, quadriceps/patellar tendons, articular cartilage, fibrocartilage meniscus, synovial membrane/fluid, bursae, fat pads, tibia, and fibula.",
+      "altText": "Sagittal knee diagram labeling femur, tibia, fibula, patella, patellar tendon, meniscus, synovial fluid/membrane, articular cartilage, and bursae",
+      "rationaleVisualCue": "Differentiate <mark>prepatellar bursitis swelling</mark> anterior to the patella from <mark>intra-articular joint effusion (positive bulge/ballottement test)</mark> and meniscal locking.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 44810,
+      "sizeKB": 43.8,
+      "dimensions": {
+        "width": 530,
+        "height": 525
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:10.517Z"
+    },
+    {
       "id": "anatomy-patho-large-intestine-haustra-overview",
       "key": "local:anatomy-patho/large-intestine-haustra-overview.webp",
       "sourceType": "local-image",
@@ -1776,6 +2077,135 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:49.152Z"
+    },
+    {
+      "id": "anatomy-patho-lower-extremity-arterial-tree-aorta-to-dorsalis-pedis",
+      "key": "local:anatomy-patho/lower-extremity-arterial-tree-aorta-to-dorsalis-pedis.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/lower-extremity-arterial-tree-aorta-to-dorsalis-pedis.webp",
+      "url": "/clinical-lab/anatomy-patho/lower-extremity-arterial-tree-aorta-to-dorsalis-pedis.webp",
+      "title": "Lower Extremity Arterial Tree (Aorta to Dorsalis Pedis & Posterior Tibial)",
+      "subject": "Medical-Surgical Nursing & Peripheral Vascular Assessment",
+      "clinicalFinding": "Schematic trace of distal aorta -> iliac arteries -> common femoral -> profunda femoris -> superficial femoral -> popliteal -> anterior tibial/peroneal/posterior tibial -> dorsalis pedis.",
+      "altText": "Diagram of lower limb arterial anatomy from aorta and femoral artery down through popliteal, posterior tibial, peroneal, anterior tibial, and dorsalis pedis",
+      "rationaleVisualCue": "Check bilateral <mark>femoral, popliteal, posterior tibial, and dorsalis pedis pulses</mark> when assessing <mark>PAD (intermittent claudication, cool/pale foot)</mark> or acute arterial occlusion (6 Ps).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 31700,
+      "sizeKB": 31,
+      "dimensions": {
+        "width": 293,
+        "height": 406
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:10.113Z"
+    },
+    {
+      "id": "anatomy-patho-lower-extremity-arterial-venous-circulation",
+      "key": "local:anatomy-patho/lower-extremity-arterial-venous-circulation.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/lower-extremity-arterial-venous-circulation.webp",
+      "url": "/clinical-lab/anatomy-patho/lower-extremity-arterial-venous-circulation.webp",
+      "title": "Lower Extremity Arterial vs. Deep/Superficial Venous Circulation",
+      "subject": "Medical-Surgical Nursing & Vascular Assessment",
+      "clinicalFinding": "Bilateral leg comparison diagram showing femoral/popliteal/tibial/dorsalis pedis/plantar arterial supply (red) alongside deep femoral/tibial and superficial great/small saphenous venous return (blue).",
+      "altText": "Bilateral leg circulation diagram comparing arterial pathways on the left and deep/superficial venous pathways on the right",
+      "rationaleVisualCue": "Distinguish <mark>DVT in deep femoral/popliteal veins (unilateral warm calf edema, pulmonary embolism risk)</mark> from <mark>chronic venous insufficiency (brown hemosiderin gaiter staining around medial malleolus)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 48440,
+      "sizeKB": 47.3,
+      "dimensions": {
+        "width": 530,
+        "height": 500
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:11.492Z"
+    },
+    {
+      "id": "anatomy-patho-male-pelvis-anterior-landmarks",
+      "key": "local:anatomy-patho/male-pelvis-anterior-landmarks.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/male-pelvis-anterior-landmarks.webp",
+      "url": "/clinical-lab/anatomy-patho/male-pelvis-anterior-landmarks.webp",
+      "title": "Male Bony Pelvis: Anterior Landmarks (Sacrum, Ilium, Ischium, Pubis & Femur)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior male pelvic skeleton labeling sacroiliac joint, iliac crest, ilium, sacrum, coccyx, ischium, pubis, pubic symphysis, and proximal femur with narrower subpubic arch.",
+      "altText": "Anterior view of male bony pelvis labeling sacroiliac joint, sacrum, coccyx, iliac crest, ilium, ischium, pubis, pubic symphysis, and femur",
+      "rationaleVisualCue": "Contrast the <mark>narrower male pelvic inlet and acute subpubic arch (&lt;90°)</mark> with the wider gynecoid female pelvis on physical assessment and radiography.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 21322,
+      "sizeKB": 20.8,
+      "dimensions": {
+        "width": 530,
+        "height": 400
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:08.526Z"
     },
     {
       "id": "anatomy-patho-mandible-osteology-condyle-coronoid",
@@ -2079,6 +2509,49 @@
       "updatedAt": "2026-12-18T22:19:32.531Z"
     },
     {
+      "id": "anatomy-patho-os-coxae-pelvic-girdle-anterior-lateral-medial",
+      "key": "local:anatomy-patho/os-coxae-pelvic-girdle-anterior-lateral-medial.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/os-coxae-pelvic-girdle-anterior-lateral-medial.webp",
+      "url": "/clinical-lab/anatomy-patho/os-coxae-pelvic-girdle-anterior-lateral-medial.webp",
+      "title": "Pelvic Girdle & Os Coxae Three-View Osteology (Anterior, Lateral & Medial)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Three-angle osteology plate pairing anterior articulated pelvis with lateral and medial os coxae showing ilium, ischium, pubis, greater/lesser sciatic notches, acetabulum, and obturator foramen.",
+      "altText": "Three-part anatomical drawing of the pelvic girdle in anterior view plus lateral and medial views of a single hip bone",
+      "rationaleVisualCue": "Verify the <mark>acetabulum socket forms at the fusion of ilium, ischium, and pubis</mark>, while the obturator foramen lies inferiorly between the pubic and ischial rami.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 87540,
+      "sizeKB": 85.5,
+      "dimensions": {
+        "width": 479,
+        "height": 497
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:08.657Z"
+    },
+    {
       "id": "anatomy-patho-pancreas-exocrine-acinar-endocrine-islets",
       "key": "local:anatomy-patho/pancreas-exocrine-acinar-endocrine-islets.webp",
       "sourceType": "local-image",
@@ -2206,6 +2679,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:30.948Z"
+    },
+    {
+      "id": "anatomy-patho-pelvic-brim-arcuate-line-anterior",
+      "key": "local:anatomy-patho/pelvic-brim-arcuate-line-anterior.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/pelvic-brim-arcuate-line-anterior.webp",
+      "url": "/clinical-lab/anatomy-patho/pelvic-brim-arcuate-line-anterior.webp",
+      "title": "True Pelvic Brim & Arcuate Line Anterior Osteology Schematic",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "High-contrast line drawing of anterior pelvis demarcating the sacral promontory, arcuate line, pelvic brim separating true/false pelvis, acetabulum, obturator foramen, superior pubic ramus, and pubic symphysis.",
+      "altText": "Black-and-white anatomical line drawing of the bony pelvis labeling sacral promontory, arcuate line, pelvic brim, acetabulum, and symphysis pubis",
+      "rationaleVisualCue": "Use the <mark>sacral promontory, arcuate line, and superior pubic symphysis border</mark> (pelvic brim) to separate the false greater pelvis from the true obstetric lesser pelvis.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 77300,
+      "sizeKB": 75.5,
+      "dimensions": {
+        "width": 801,
+        "height": 523
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:10.274Z"
+    },
+    {
+      "id": "anatomy-patho-pelvis-sciatic-notches-obturator-foramen",
+      "key": "local:anatomy-patho/pelvis-sciatic-notches-obturator-foramen.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/pelvis-sciatic-notches-obturator-foramen.webp",
+      "url": "/clinical-lab/anatomy-patho/pelvis-sciatic-notches-obturator-foramen.webp",
+      "title": "Posterior Pelvic Landmarks: Greater/Lesser Sciatic Notches & Obturator Foramen",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Posterior-oblique pelvic illustration color-highlighting the greater sciatic notch (yellow), ischial spine divider, lesser sciatic notch (green), ischiopubic ramus, and obturator foramen.",
+      "altText": "Annotated pelvis diagram highlighting the greater sciatic notch, ischial spine, lesser sciatic notch, and obturator foramen",
+      "rationaleVisualCue": "Locate the <mark>ischial spines separating the greater and lesser sciatic notches</mark>—used clinically as the <mark>0 station reference plane</mark> for fetal head descent during labor.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 34050,
+      "sizeKB": 33.3,
+      "dimensions": {
+        "width": 431,
+        "height": 301
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:08.944Z"
     },
     {
       "id": "anatomy-patho-psoas-major-iliacus-posterior-wall",
@@ -2638,6 +3197,49 @@
       "updatedAt": "2026-12-18T22:19:36.902Z"
     },
     {
+      "id": "anatomy-patho-symphysis-pubis-greater-trochanter-plane",
+      "key": "local:anatomy-patho/symphysis-pubis-greater-trochanter-plane.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/symphysis-pubis-greater-trochanter-plane.webp",
+      "url": "/clinical-lab/anatomy-patho/symphysis-pubis-greater-trochanter-plane.webp",
+      "title": "Symphysis Pubis & Greater Trochanter Horizontal Surface Plane",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior pelvis-femur alignment diagram relating the midline fibrocartilaginous pubic symphysis, sacroiliac joints, sacrum, coccyx, and palpable lateral greater trochanter.",
+      "altText": "Anterior diagram of the bony pelvis and proximal femur showing symphysis pubis aligned horizontally with the greater trochanter",
+      "rationaleVisualCue": "Use the <mark>greater trochanter as the lateral surface landmark aligned at the pubic symphysis level</mark> when assessing hip fracture shortening/external rotation or placing trochanter rolls.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 28054,
+      "sizeKB": 27.4,
+      "dimensions": {
+        "width": 322,
+        "height": 264
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:08.845Z"
+    },
+    {
       "id": "anatomy-patho-temporal-bone-mastoid-process-highlight",
       "key": "local:anatomy-patho/temporal-bone-mastoid-process-highlight.webp",
       "sourceType": "local-image",
@@ -2851,6 +3453,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:46.278Z"
+    },
+    {
+      "id": "anatomy-patho-tibia-fibula-malleoli-anterior-posterior",
+      "key": "local:anatomy-patho/tibia-fibula-malleoli-anterior-posterior.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/tibia-fibula-malleoli-anterior-posterior.webp",
+      "url": "/clinical-lab/anatomy-patho/tibia-fibula-malleoli-anterior-posterior.webp",
+      "title": "Lower Leg Osteology: Weight-Bearing Tibia, Lateral Fibula & Malleoli",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior (a) and posterior (b) anatomical plate of tibia and fibula labeling intercondylar eminence, medial/lateral tibial condyles, tibial tuberosity, anterior crest, fibular head, and medial/lateral malleoli.",
+      "altText": "Anterior and posterior osteology drawings of the tibia and fibula labeling condyles, tibial tuberosity, anterior crest, and medial/lateral malleoli",
+      "rationaleVisualCue": "Monitor open or closed <mark>tibial shaft fractures closely for acute compartment syndrome (unrelieved pain out of proportion, paresthesia, tense compartment)</mark> requiring urgent fasciotomy.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 248170,
+      "sizeKB": 242.4,
+      "dimensions": {
+        "width": 940,
+        "height": 1290
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:11.424Z"
     },
     {
       "id": "anatomy-patho-transverse-axial-plane-axes",
@@ -3324,6 +3969,178 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:36.150Z"
+    },
+    {
+      "id": "maternity-peds-cervix-uterus-inferior-os-speculum-view",
+      "key": "local:maternity-peds/cervix-uterus-inferior-os-speculum-view.webp",
+      "sourceType": "local-image",
+      "folder": "maternity-peds",
+      "file": "maternity-peds/cervix-uterus-inferior-os-speculum-view.webp",
+      "url": "/clinical-lab/maternity-peds/cervix-uterus-inferior-os-speculum-view.webp",
+      "title": "Cervix Coronal Relationship & Inferior Speculum View of External Os",
+      "subject": "Maternity, Obstetrics & Gynecologic Nursing",
+      "clinicalFinding": "Dual illustration pairing coronal uterus-cervix-vagina junction with an inferior speculum view of the circular ectocervix and central external cervical os.",
+      "altText": "Diagram showing the cervix projecting into the upper vagina paired with an inferior clinical view of the external cervical os",
+      "rationaleVisualCue": "Distinguish <mark>cervical effacement (thinning) and dilation of the external os</mark> during labor checks and recognize friable/ulcerated mucosa on Pap/STI screening.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 17548,
+      "sizeKB": 17.1,
+      "dimensions": {
+        "width": 540,
+        "height": 352
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:09.148Z"
+    },
+    {
+      "id": "maternity-peds-fallopian-tube-segments-ampulla-fimbriae",
+      "key": "local:maternity-peds/fallopian-tube-segments-ampulla-fimbriae.webp",
+      "sourceType": "local-image",
+      "folder": "maternity-peds",
+      "file": "maternity-peds/fallopian-tube-segments-ampulla-fimbriae.webp",
+      "url": "/clinical-lab/maternity-peds/fallopian-tube-segments-ampulla-fimbriae.webp",
+      "title": "Fallopian Tube Segments (Fimbriae, Infundibulum, Ampulla, Isthmus & Mesosalpinx)",
+      "subject": "Maternity, Obstetrics & Gynecologic Nursing",
+      "clinicalFinding": "Dissected coronal reproductive plate labeling abdominal ostium, fimbriae, infundibulum, widened ampulla (fertilization site), narrow isthmus, pars uterina, uterine ostium, and mesosalpinx.",
+      "altText": "Annotated diagram of the fallopian tube labeling fimbriae, infundibulum, ampulla, isthmus, pars uterina, and mesosalpinx",
+      "rationaleVisualCue": "Remember fertilization and most <mark>ectopic pregnancies occur in the ampullary segment</mark>; sudden <mark>referred shoulder pain + hypotension</mark> indicates tubal rupture and hemoperitoneum.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 80086,
+      "sizeKB": 78.2,
+      "dimensions": {
+        "width": 513,
+        "height": 263
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:10.034Z"
+    },
+    {
+      "id": "maternity-peds-uterus-broad-ligament-ovaries-tubes",
+      "key": "local:maternity-peds/uterus-broad-ligament-ovaries-tubes.webp",
+      "sourceType": "local-image",
+      "folder": "maternity-peds",
+      "file": "maternity-peds/uterus-broad-ligament-ovaries-tubes.webp",
+      "url": "/clinical-lab/maternity-peds/uterus-broad-ligament-ovaries-tubes.webp",
+      "title": "Uterus, Broad Ligament, Ovaries & Fallopian Tubes",
+      "subject": "Maternity, Obstetrics & Gynecologic Nursing",
+      "clinicalFinding": "High-resolution posterior-coronal anatomical plate showing broad ligament peritoneal fold draping across the uterus, ovaries, fimbriated fallopian tubes, cervix, and vaginal rugae.",
+      "altText": "Detailed anatomical drawing of uterus, cervix, vagina, bilateral ovaries, fallopian tubes, and broad ligament",
+      "rationaleVisualCue": "Locate the <mark>broad ligament supporting uterine and adnexal structures</mark>; abrupt unilateral pelvic pain with free fluid raises concern for <mark>ectopic rupture or ovarian torsion</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 89366,
+      "sizeKB": 87.3,
+      "dimensions": {
+        "width": 1283,
+        "height": 1283
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:09.687Z"
+    },
+    {
+      "id": "maternity-peds-uterus-fundus-endometrium-myometrium-layers",
+      "key": "local:maternity-peds/uterus-fundus-endometrium-myometrium-layers.webp",
+      "sourceType": "local-image",
+      "folder": "maternity-peds",
+      "file": "maternity-peds/uterus-fundus-endometrium-myometrium-layers.webp",
+      "url": "/clinical-lab/maternity-peds/uterus-fundus-endometrium-myometrium-layers.webp",
+      "title": "Uterine Wall Layers & Landmarks (Fundus, Endometrium, Myometrium & Cervical Canal)",
+      "subject": "Maternity, Obstetrics & Gynecologic Nursing",
+      "clinicalFinding": "Coronal cross-section illustrating uterine fundus, body, inner endometrium, thick smooth-muscle myometrium, internal/external cervical canal, vaginal fornices, fallopian tubes, and ovaries.",
+      "altText": "Coronal cross-section of a normal uterus labeling fundus, body, endometrium, myometrium, cervical canal, vagina, ovaries, and fallopian tubes",
+      "rationaleVisualCue": "Palpate the <mark>uterine fundus postpartum (umbilicus level immediately post-delivery, descending ~1 cm/day)</mark>; boggy/elevated fundus above umbilicus with lateral deviation signals <mark>uterine atony or full bladder</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 63494,
+      "sizeKB": 62,
+      "dimensions": {
+        "width": 467,
+        "height": 289
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:09.482Z"
     },
     {
       "id": "med-surg-axial-brain-ct-12-slice-series",
@@ -4100,6 +4917,49 @@
       "updatedAt": "2026-12-18T22:06:52.594Z"
     },
     {
+      "id": "med-surg-double-contrast-barium-enema-colon",
+      "key": "local:med-surg/double-contrast-barium-enema-colon.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/double-contrast-barium-enema-colon.webp",
+      "url": "/clinical-lab/med-surg/double-contrast-barium-enema-colon.webp",
+      "title": "Double-Contrast Barium Enema: Haustrated Large Bowel & Colic Flexures",
+      "subject": "Medical-Surgical Nursing & GI Diagnostic Imaging",
+      "clinicalFinding": "Double-contrast fluoroscopic barium enema radiograph coating the rectum, sigmoid, ascending/transverse/descending colon, right hepatic flexure, and higher left splenic colic flexure.",
+      "altText": "Double-contrast barium enema radiograph labeling rectum, sigmoid, ascending, transverse, descending colon, and right/left colic flexures",
+      "rationaleVisualCue": "Prioritize post-barium enema care: <mark>increase fluids/laxative as ordered to prevent fecal barium impaction</mark>, monitor for <mark>bowel perforation pain/rigid abdomen</mark>, and note expected chalky stools.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 15684,
+      "sizeKB": 15.3,
+      "dimensions": {
+        "width": 336,
+        "height": 338
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:09.058Z"
+    },
+    {
       "id": "med-surg-intravenous-pyelogram-ivp-ureters-bladder",
       "key": "local:med-surg/intravenous-pyelogram-ivp-ureters-bladder.webp",
       "sourceType": "local-image",
@@ -4571,6 +5431,178 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:34:34.033Z"
+    },
+    {
+      "id": "med-surg-pelvic-arteriogram-iliac-bifurcation",
+      "key": "local:med-surg/pelvic-arteriogram-iliac-bifurcation.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/pelvic-arteriogram-iliac-bifurcation.webp",
+      "url": "/clinical-lab/med-surg/pelvic-arteriogram-iliac-bifurcation.webp",
+      "title": "Pelvic Arteriogram: Distal Aorta (1), Internal Iliac (2) & External Iliac (3)",
+      "subject": "Medical-Surgical Nursing & Vascular Diagnostic Imaging",
+      "clinicalFinding": "Contrast pelvic angiogram numbering the distal abdominal aorta at L4 bifurcation (1), pelvic internal iliac / hypogastric artery (2), and external iliac continuation toward the femoral sheath (3).",
+      "altText": "Contrast pelvic arteriogram numbering the distal aorta (1), internal iliac artery (2), and external iliac artery (3)",
+      "rationaleVisualCue": "Trace <mark>external iliac (3) continuing as the common femoral artery</mark> below the inguinal ligament—the primary arterial access route requiring <mark>post-angiogram hematoma/pulse/bleeding monitoring</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 15058,
+      "sizeKB": 14.7,
+      "dimensions": {
+        "width": 513,
+        "height": 417
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:10.169Z"
+    },
+    {
+      "id": "med-surg-pelvis-ap-radiograph-sacral-struts-acetabulum",
+      "key": "local:med-surg/pelvis-ap-radiograph-sacral-struts-acetabulum.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/pelvis-ap-radiograph-sacral-struts-acetabulum.webp",
+      "url": "/clinical-lab/med-surg/pelvis-ap-radiograph-sacral-struts-acetabulum.webp",
+      "title": "AP Pelvis Radiograph: Sacral Struts, SI Joints & Pelvic Ring Landmarks",
+      "subject": "Medical-Surgical Nursing & Orthopedic Imaging",
+      "clinicalFinding": "Labeled anteroposterior pelvic X-ray delineating ilium, sacrum, sacral foraminal struts, sacroiliac joint, acetabulum, femoral head, superior/inferior pubic rami, ischium, obturator foramen, and pubic symphysis.",
+      "altText": "AP pelvis X-ray labeled in red for ilium, sacrum, sacral struts, SI joint, acetabulum, femoral head, pubic rami, obturator foramen, and pubic symphysis",
+      "rationaleVisualCue": "Assess pelvic ring integrity after high-energy blunt trauma: <mark>disruption of pubic rami or SI joint widening</mark> signals life-threatening retroperitoneal pelvic hemorrhage.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 27134,
+      "sizeKB": 26.5,
+      "dimensions": {
+        "width": 500,
+        "height": 403
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:09.014Z"
+    },
+    {
+      "id": "med-surg-pelvis-drr-kv-igrt-orthogonal-alignment",
+      "key": "local:med-surg/pelvis-drr-kv-igrt-orthogonal-alignment.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/pelvis-drr-kv-igrt-orthogonal-alignment.webp",
+      "url": "/clinical-lab/med-surg/pelvis-drr-kv-igrt-orthogonal-alignment.webp",
+      "title": "Pelvic Radiotherapy DRR vs. Orthogonal kV IGRT Image Verification",
+      "subject": "Medical-Surgical Nursing, Oncology & Radiation Alignment",
+      "clinicalFinding": "Side-by-side sagittal and AP pelvic digitally reconstructed radiographs (DRR) fused with kV onboard verification films showing X/Y/Z isocenter alignment axes for pelvic tumor localization.",
+      "altText": "Four-panel pelvic radiotherapy verification screenshot pairing sagittal and AP DRR plans with orthogonal kV portal alignment films",
+      "rationaleVisualCue": "Reinforce <mark>consistent bladder/bowel filling protocols (full bladder / empty rectum) before each pelvic radiotherapy fraction</mark> so internal organ position matches daily IGRT verification.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 53568,
+      "sizeKB": 52.3,
+      "dimensions": {
+        "width": 800,
+        "height": 462
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:11.595Z"
+    },
+    {
+      "id": "med-surg-popliteal-artery-aneurysm-thigh-leg",
+      "key": "local:med-surg/popliteal-artery-aneurysm-thigh-leg.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/popliteal-artery-aneurysm-thigh-leg.webp",
+      "url": "/clinical-lab/med-surg/popliteal-artery-aneurysm-thigh-leg.webp",
+      "title": "Femoral-Popliteal Arterial Continuity & Popliteal Artery Aneurysm",
+      "subject": "Medical-Surgical Nursing & Vascular Pathophysiology",
+      "clinicalFinding": "Anatomical lower-limb vascular illustration depicting aorta, iliac, and femoral arteries passing posteriorly into a saccular popliteal artery aneurysm behind the knee.",
+      "altText": "Lower extremity vascular diagram tracing femoral artery distally to a saccular popliteal artery aneurysm behind the knee",
+      "rationaleVisualCue": "Identify a <mark>pulsatile mass behind the knee</mark> as a <mark>popliteal artery aneurysm</mark>, carrying high risk of distal thromboembolism (acute limb ischemia) or rupture rather than simple Baker cyst.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 7564,
+      "sizeKB": 7.4,
+      "dimensions": {
+        "width": 200,
+        "height": 400
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:10.201Z"
     },
     {
       "id": "med-surg-radiation-therapy-ap-supine-setup",
@@ -5302,6 +6334,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:37.025Z"
+    },
+    {
+      "id": "med-surg-total-hip-arthroplasty-right-radiograph",
+      "key": "local:med-surg/total-hip-arthroplasty-right-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/total-hip-arthroplasty-right-radiograph.webp",
+      "url": "/clinical-lab/med-surg/total-hip-arthroplasty-right-radiograph.webp",
+      "title": "AP Pelvis Radiograph: Right Total Hip Arthroplasty (THA Prosthesis)",
+      "subject": "Medical-Surgical Nursing & Orthopedic Post-Op Care",
+      "clinicalFinding": "Anteroposterior pelvic radiograph demonstrating an intact radiopaque right cemented femoral stem and acetabular cup prosthesis compared with the native left hip joint.",
+      "altText": "AP pelvis X-ray showing a right total hip arthroplasty metallic stem and acetabular cup alongside a native left hip",
+      "rationaleVisualCue": "Enforce post-THA posterior-approach precautions: <mark>avoid hip flexion &gt;90°, adduction past midline, and internal rotation</mark> (use abduction pillow; watch for sudden severe pain and <mark>shortened, internally/externally rotated leg</mark> signaling dislocation).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 45162,
+      "sizeKB": 44.1,
+      "dimensions": {
+        "width": 947,
+        "height": 761
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:44:10.423Z"
     },
     {
       "id": "med-surg-upper-gi-double-contrast-gastric-rugae",
