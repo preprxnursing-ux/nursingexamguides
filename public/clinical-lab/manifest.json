@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T22:53:08.724Z",
+  "syncedAt": "2026-12-18T23:02:32.989Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 161,
+  "totalAssets": 170,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -5089,6 +5089,92 @@
       "updatedAt": "2026-12-18T22:06:47.764Z"
     },
     {
+      "id": "med-surg-chest-pa-normal-radiograph-lungs-mediastinum",
+      "key": "local:med-surg/chest-pa-normal-radiograph-lungs-mediastinum.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/chest-pa-normal-radiograph-lungs-mediastinum.webp",
+      "url": "/clinical-lab/med-surg/chest-pa-normal-radiograph-lungs-mediastinum.webp",
+      "title": "Normal PA Chest Radiograph: Radiolucent Lung Fields, Ribs & Mediastinum",
+      "subject": "Medical-Surgical Nursing, Critical Care & Pulmonary Assessment",
+      "clinicalFinding": "Unlabeled posteroanterior chest radiograph displaying well-aerated radiolucent lung fields, sharp costophrenic angles, central trachea, clavicles, ribs, and normal cardiothoracic ratio.",
+      "altText": "Normal PA chest X-ray displaying clear dark lung fields, sharp costophrenic angles, clavicles, ribs, and normal cardiac silhouette",
+      "rationaleVisualCue": "Compare a <mark>normal upright PA chest X-ray (cardiothoracic ratio &lt;50%, sharp costophrenic angles, midline trachea)</mark> against pleural effusion blunting, cardiomegaly, or tracheal deviation in <mark>tension pneumothorax</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 8392,
+      "sizeKB": 8.2,
+      "dimensions": {
+        "width": 359,
+        "height": 300
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:02:31.457Z"
+    },
+    {
+      "id": "med-surg-compton-scattering-outer-shell-electron",
+      "key": "local:med-surg/compton-scattering-outer-shell-electron.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/compton-scattering-outer-shell-electron.webp",
+      "url": "/clinical-lab/med-surg/compton-scattering-outer-shell-electron.webp",
+      "title": "Compton Scattering: Outer-Shell Electron Ejection & Photon Deflection",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging Biophysics",
+      "clinicalFinding": "Atomic schematic of Compton interaction showing an incident photon knocking out a loosely bound outer-shell orbital electron and continuing at reduced energy in a scattered trajectory.",
+      "altText": "Atomic diagram showing an incoming X-ray photon colliding with an outer-shell electron, ejecting the electron and deflecting as a scattered photon",
+      "rationaleVisualCue": "Connect <mark>higher kVp / larger irradiated tissue volume to increased Compton scatter</mark>, reducing radiographic contrast and increasing <mark>occupational scatter dose</mark> near the portable X-ray table.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 58556,
+      "sizeKB": 57.2,
+      "dimensions": {
+        "width": 659,
+        "height": 548
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:02:31.363Z"
+    },
+    {
       "id": "med-surg-ct-simulation-laser-alignment",
       "key": "local:med-surg/ct-simulation-laser-alignment.webp",
       "sourceType": "local-image",
@@ -5734,6 +5820,49 @@
       "updatedAt": "2026-12-18T22:53:06.225Z"
     },
     {
+      "id": "med-surg-linac-collimator-mlc-cutaway-beam",
+      "key": "local:med-surg/linac-collimator-mlc-cutaway-beam.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/linac-collimator-mlc-cutaway-beam.webp",
+      "url": "/clinical-lab/med-surg/linac-collimator-mlc-cutaway-beam.webp",
+      "title": "Linear Accelerator Head Cutaway: Target, Jaws & Multileaf Collimator",
+      "subject": "Medical-Surgical Nursing, Oncology & Radiotherapy Physics",
+      "clinicalFinding": "Cutaway visualization of a megavoltage Linac head illustrating photon source, primary collimator, dual adjustable jaws, and shaped tungsten multileaf collimator (MLC) sparing surrounding healthy tissue.",
+      "altText": "Cutaway rendering of a linear accelerator gantry head showing primary collimator, jaws, and shaped multileaf collimator beam aperture",
+      "rationaleVisualCue": "Connect <mark>conformal MLC beam shaping to reduced normal-tissue radiation dose</mark> (sparing parotids, spinal cord, bladder, or rectum while targeting the tumor volume).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 62640,
+      "sizeKB": 61.2,
+      "dimensions": {
+        "width": 873,
+        "height": 1351
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:02:30.723Z"
+    },
+    {
       "id": "med-surg-linac-shielded-bunker-floorplan",
       "key": "local:med-surg/linac-shielded-bunker-floorplan.webp",
       "sourceType": "local-image",
@@ -5775,6 +5904,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:34:34.033Z"
+    },
+    {
+      "id": "med-surg-open-vs-collimated-beam-scatter-reduction",
+      "key": "local:med-surg/open-vs-collimated-beam-scatter-reduction.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/open-vs-collimated-beam-scatter-reduction.webp",
+      "url": "/clinical-lab/med-surg/open-vs-collimated-beam-scatter-reduction.webp",
+      "title": "Open Beam vs. Collimated Beam: Tissue Dose & Scatter Reduction",
+      "subject": "Medical-Surgical Nursing & ALARA Diagnostic Safety",
+      "clinicalFinding": "Annotated dual comparison diagram illustrating an uncollimated wide beam producing heavy scatter fog versus a tight collimated beam minimizing irradiated tissue volume and scatter.",
+      "altText": "Comparison diagram showing an Open Beam with extensive off-axis scatter versus a narrow Collimated Beam with minimal scatter",
+      "rationaleVisualCue": "Enforce <mark>tight beam collimation (ALARA)</mark> to both <mark>reduce unnecessary gonadal/thyroid radiation dose</mark> and eliminate scatter fog reaching the image receptor.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 15116,
+      "sizeKB": 14.8,
+      "dimensions": {
+        "width": 423,
+        "height": 250
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:02:31.505Z"
     },
     {
       "id": "med-surg-pelvic-arteriogram-iliac-bifurcation",
@@ -5863,6 +6035,49 @@
       "updatedAt": "2026-12-18T22:44:09.014Z"
     },
     {
+      "id": "med-surg-pelvis-ap-unlabeled-radiograph",
+      "key": "local:med-surg/pelvis-ap-unlabeled-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/pelvis-ap-unlabeled-radiograph.webp",
+      "url": "/clinical-lab/med-surg/pelvis-ap-unlabeled-radiograph.webp",
+      "title": "AP Pelvis Radiograph (Unlabeled Clinical Film for Assessment)",
+      "subject": "Medical-Surgical Nursing & Orthopedic Assessment",
+      "clinicalFinding": "Clean anteroposterior pelvic X-ray visualizing bilateral iliac wings, sacroiliac joints, sacrum, pubic symphysis, obturator rings, and femoral heads/necks without overlay labels.",
+      "altText": "Unlabeled AP pelvic radiograph showing bilateral iliac bones, sacrum, pubic symphysis, and proximal femora",
+      "rationaleVisualCue": "Evaluate <mark>Shenton arc continuity, femoral neck cortical lines, and symmetric obturator rings</mark> when screening elderly fall victims for occult <mark>hip fracture or pelvic ring diastasis</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 5188,
+      "sizeKB": 5.1,
+      "dimensions": {
+        "width": 290,
+        "height": 226
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:02:31.426Z"
+    },
+    {
       "id": "med-surg-pelvis-drr-kv-igrt-orthogonal-alignment",
       "key": "local:med-surg/pelvis-drr-kv-igrt-orthogonal-alignment.webp",
       "sourceType": "local-image",
@@ -5904,6 +6119,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:44:11.595Z"
+    },
+    {
+      "id": "med-surg-photoelectric-absorption-inner-shell-electron",
+      "key": "local:med-surg/photoelectric-absorption-inner-shell-electron.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/photoelectric-absorption-inner-shell-electron.webp",
+      "url": "/clinical-lab/med-surg/photoelectric-absorption-inner-shell-electron.webp",
+      "title": "Photoelectric Absorption: Inner-Shell Electron Ejection",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging Biophysics",
+      "clinicalFinding": "Atomic schematic of photoelectric interaction in which an incident X-ray photon is completely absorbed by an inner-shell electron, ejecting a photoelectron.",
+      "altText": "Atomic diagram showing an incoming X-ray photon absorbed by an inner-shell electron which is ejected as an outgoing photoelectron",
+      "rationaleVisualCue": "Recognize <mark>photoelectric absorption increases differential tissue contrast</mark> (bone vs. soft tissue/air) while accounting for <mark>true absorbed patient radiation dose</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 42950,
+      "sizeKB": 41.9,
+      "dimensions": {
+        "width": 640,
+        "height": 473
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:02:30.923Z"
     },
     {
       "id": "med-surg-popliteal-artery-aneurysm-thigh-leg",
@@ -5990,6 +6248,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:36.493Z"
+    },
+    {
+      "id": "med-surg-radiographic-grid-contrast-comparison",
+      "key": "local:med-surg/radiographic-grid-contrast-comparison.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/radiographic-grid-contrast-comparison.webp",
+      "url": "/clinical-lab/med-surg/radiographic-grid-contrast-comparison.webp",
+      "title": "Radiographic Image Contrast: Without Grid vs. With Anti-Scatter Grid",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging Quality",
+      "clinicalFinding": "Side-by-side thoracic/mediastinal radiographs comparing low-contrast scatter-fogged exposure without a grid against sharp cortical/bone-soft-tissue contrast with an anti-scatter grid.",
+      "altText": "Side-by-side chest radiographs labeled Without GRID showing hazy low contrast and With GRID showing sharp image contrast",
+      "rationaleVisualCue": "Understand why <mark>thick body parts (&gt;10–12 cm) require anti-scatter grids</mark> to absorb off-axis Compton scatter and restore <mark>diagnostic contrast for subtle fractures or lung infiltrates</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 4710,
+      "sizeKB": 4.6,
+      "dimensions": {
+        "width": 300,
+        "height": 201
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:02:31.394Z"
     },
     {
       "id": "med-surg-radiographic-pa-projection-diagram",
@@ -6723,6 +7024,49 @@
       "updatedAt": "2026-12-18T22:44:10.423Z"
     },
     {
+      "id": "med-surg-tungsten-multileaf-collimator-leaves",
+      "key": "local:med-surg/tungsten-multileaf-collimator-leaves.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/tungsten-multileaf-collimator-leaves.webp",
+      "url": "/clinical-lab/med-surg/tungsten-multileaf-collimator-leaves.webp",
+      "title": "Tungsten Multileaf Collimator (MLC) Leaf Bank Inside Linac Head",
+      "subject": "Medical-Surgical Nursing, Oncology & Radiotherapy Equipment",
+      "clinicalFinding": "Photograph looking inside the radiotherapy collimator assembly at high-atomic-number tungsten leaves forming a sculpted irregular treatment aperture.",
+      "altText": "Close-up photograph looking into a radiation therapy collimator head showing opposing rows of tungsten multileaf collimator leaves",
+      "rationaleVisualCue": "Explain how <mark>independent high-Z tungsten MLC leaves conform the photon field to irregular tumor margins</mark>, decreasing scatter and <mark>ALARA exposure to adjacent critical organs</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 68214,
+      "sizeKB": 66.6,
+      "dimensions": {
+        "width": 1024,
+        "height": 682
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:02:30.870Z"
+    },
+    {
       "id": "med-surg-upper-gi-double-contrast-gastric-rugae",
       "key": "local:med-surg/upper-gi-double-contrast-gastric-rugae.webp",
       "sourceType": "local-image",
@@ -6893,6 +7237,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:35.427Z"
+    },
+    {
+      "id": "med-surg-xray-tissue-penetration-photoelectric-compton",
+      "key": "local:med-surg/xray-tissue-penetration-photoelectric-compton.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/xray-tissue-penetration-photoelectric-compton.webp",
+      "url": "/clinical-lab/med-surg/xray-tissue-penetration-photoelectric-compton.webp",
+      "title": "X-Ray Tissue Interactions: Complete Penetration, Photoelectric & Compton",
+      "subject": "Medical-Surgical Nursing & Radiation Protection Biophysics",
+      "clinicalFinding": "Lateral torso diagram contrasting unobstructed beam penetration (image formation), photoelectric absorption (patient dose), and deflected Compton scatter (image fog & occupational exposure).",
+      "altText": "Lateral human torso diagram contrasting beam penetration, photoelectric absorption, and off-axis Compton scatter",
+      "rationaleVisualCue": "Remember <mark>Compton scatter generates both image fog and occupational exposure to bedside staff</mark>—requiring <mark>shielding, distance, and strict collimation (ALARA)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 57180,
+      "sizeKB": 55.8,
+      "dimensions": {
+        "width": 640,
+        "height": 578
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:02:31.291Z"
     },
     {
       "id": "pharmacology-iv-infusion-pump-pole-setup-display",
