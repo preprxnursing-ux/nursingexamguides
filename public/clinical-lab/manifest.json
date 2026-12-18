@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T22:06:55.725Z",
+  "syncedAt": "2026-12-18T22:19:41.749Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 64,
+  "totalAssets": 119,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -531,6 +531,92 @@
       "updatedAt": "2026-12-18T21:51:40.681Z"
     },
     {
+      "id": "anatomy-patho-brain-midsagittal-cerebrum-brainstem-cerebellum",
+      "key": "local:anatomy-patho/brain-midsagittal-cerebrum-brainstem-cerebellum.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/brain-midsagittal-cerebrum-brainstem-cerebellum.webp",
+      "url": "/clinical-lab/anatomy-patho/brain-midsagittal-cerebrum-brainstem-cerebellum.webp",
+      "title": "Midsagittal Brain & Brainstem Overview (Meninges, Corpus Callosum & Diencephalon)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Sagittal cutaway labeling meninges, skull, cerebrum convolutions/sulci, corpus callosum, diencephalon, brainstem (midbrain, pons, medulla oblongata), cerebellum, and spinal cord.",
+      "altText": "Midsagittal brain diagram labeling Meninges, Skull, Cerebrum, Corpus callosum, Diencephalon, Midbrain, Pons, Medulla oblongata, Cerebellum, and Spinal Cord",
+      "rationaleVisualCue": "Separate <mark>supratentorial cerebral cortex</mark> from <mark>brainstem cardiorespiratory centers (pons/medulla)</mark> above the foramen magnum.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 74274,
+      "sizeKB": 72.5,
+      "dimensions": {
+        "width": 550,
+        "height": 335
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:36.069Z"
+    },
+    {
+      "id": "anatomy-patho-brainstem-three-divisions-midbrain-pons-medulla",
+      "key": "local:anatomy-patho/brainstem-three-divisions-midbrain-pons-medulla.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/brainstem-three-divisions-midbrain-pons-medulla.webp",
+      "url": "/clinical-lab/anatomy-patho/brainstem-three-divisions-midbrain-pons-medulla.webp",
+      "title": "Brainstem Three Divisions (Midbrain, Pons & Medulla Oblongata)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Sagittal schematic color-coding Midbrain (green), Pons (purple), and Medulla Oblongata (blue) descending toward the spinal cord anterior to the cerebellum.",
+      "altText": "Sagittal brain line diagram color-coding Midbrain green, Pons purple, and Medulla blue leading to spinal cord",
+      "rationaleVisualCue": "Recall <mark>10 of 12 cranial nerves originate in the brainstem</mark> and <mark>medullary compression (herniation)</mark> produces irregular Cheyne-Stokes/apneic respirations and Cushing triad.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 11746,
+      "sizeKB": 11.5,
+      "dimensions": {
+        "width": 396,
+        "height": 360
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:38.968Z"
+    },
+    {
       "id": "anatomy-patho-cecum-ileocecal-valve-appendix",
       "key": "local:anatomy-patho/cecum-ileocecal-valve-appendix.webp",
       "sourceType": "local-image",
@@ -617,6 +703,221 @@
       "updatedAt": "2026-12-18T21:51:36.202Z"
     },
     {
+      "id": "anatomy-patho-cerebral-arterial-circulation-circle-of-willis",
+      "key": "local:anatomy-patho/cerebral-arterial-circulation-circle-of-willis.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cerebral-arterial-circulation-circle-of-willis.webp",
+      "url": "/clinical-lab/anatomy-patho/cerebral-arterial-circulation-circle-of-willis.webp",
+      "title": "Cerebral Arterial Circulation & Circle of Willis Overview",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Full head-and-neck arterial map labeling common/internal/external carotids, vertebral arteries, basilar artery, Circle of Willis, anterior/middle/posterior cerebral, and communicating arteries.",
+      "altText": "Head and neck arterial diagram labeling carotid and vertebral arteries feeding the Circle of Willis and ACA, MCA, and PCA branches",
+      "rationaleVisualCue": "Connect <mark>Circle of Willis anastomoses</mark> with collateral perfusion and <mark>ACA/ACom saccular berry aneurysm rupture</mark> causing sudden thunderclap subarachnoid hemorrhage.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 71052,
+      "sizeKB": 69.4,
+      "dimensions": {
+        "width": 530,
+        "height": 530
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:39.535Z"
+    },
+    {
+      "id": "anatomy-patho-cerebral-cortex-four-lobes-sulci",
+      "key": "local:anatomy-patho/cerebral-cortex-four-lobes-sulci.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cerebral-cortex-four-lobes-sulci.webp",
+      "url": "/clinical-lab/anatomy-patho/cerebral-cortex-four-lobes-sulci.webp",
+      "title": "Cerebral Cortex 4 Major Lobes (Frontal, Parietal, Temporal, Occipital) & Sulci",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Color-coded lateral cerebrum identifying Central sulcus separating Frontal (motor/executive) and Parietal (sensory) lobes, plus Lateral sulcus bordering Temporal (auditory/Wernicke) and posterior Occipital (vision) lobes.",
+      "altText": "Color-coded lateral brain diagram labeling Frontal, Parietal, Temporal, and Occipital lobes, Central sulcus, and Lateral sulcus",
+      "rationaleVisualCue": "Localize stroke deficits by lobe: <mark>Frontal (Broca aphasia, judgment, motor)</mark>, <mark>Parietal (sensory/neglect)</mark>, <mark>Temporal (Wernicke/hearing)</mark>, <mark>Occipital (vision)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 138034,
+      "sizeKB": 134.8,
+      "dimensions": {
+        "width": 550,
+        "height": 524
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:38.763Z"
+    },
+    {
+      "id": "anatomy-patho-cerebral-cortex-gray-vs-white-matter",
+      "key": "local:anatomy-patho/cerebral-cortex-gray-vs-white-matter.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cerebral-cortex-gray-vs-white-matter.webp",
+      "url": "/clinical-lab/anatomy-patho/cerebral-cortex-gray-vs-white-matter.webp",
+      "title": "Cerebral Cortex Histologic Architecture: Outer Gray Matter vs. Inner White Matter",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Cross-sectional cortical fold diagram labeling elevated Gyrus, depressed Sulcus, deep Fissure, outer Gray matter (cerebral cortex neuron cell bodies), and underlying myelinated White matter.",
+      "altText": "Cortical fold cross-section labeling Gyrus, Sulcus, Fissure, outer Cerebral cortex gray matter, and deeper Cerebral white matter",
+      "rationaleVisualCue": "Differentiate <mark>loss of gray-white matter differentiation on early stroke CT</mark> and recall <mark>demyelinating white matter plaques in Multiple Sclerosis</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 26094,
+      "sizeKB": 25.5,
+      "dimensions": {
+        "width": 300,
+        "height": 200
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:38.926Z"
+    },
+    {
+      "id": "anatomy-patho-cerebral-ventricles-anterior-projection",
+      "key": "local:anatomy-patho/cerebral-ventricles-anterior-projection.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cerebral-ventricles-anterior-projection.webp",
+      "url": "/clinical-lab/anatomy-patho/cerebral-ventricles-anterior-projection.webp",
+      "title": "Cerebral Ventricles Anterior Projection (Horns, Interventricular Foramen & 4th Ventricle)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Coronal outline of the ventricular system labeling lateral ventricle anterior/inferior horns, interventricular foramen (of Monro), third ventricle, cerebral aqueduct, fourth ventricle, and foramen of Luschka.",
+      "altText": "Anterior coronal outline labeling Lateral Ventricles, Interventricular Foramen, Third Ventricle, Cerebral Aqueduct, Fourth Ventricle, and Foramen of Luschka",
+      "rationaleVisualCue": "Trace CSF flow <mark>Lateral → Foramen of Monro → Third → Cerebral Aqueduct → Fourth Ventricle</mark> when identifying non-communicating obstructive hydrocephalus.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 17136,
+      "sizeKB": 16.7,
+      "dimensions": {
+        "width": 448,
+        "height": 576
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:36.969Z"
+    },
+    {
+      "id": "anatomy-patho-cervical-carotid-vertebral-arteries-arch",
+      "key": "local:anatomy-patho/cervical-carotid-vertebral-arteries-arch.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cervical-carotid-vertebral-arteries-arch.webp",
+      "url": "/clinical-lab/anatomy-patho/cervical-carotid-vertebral-arteries-arch.webp",
+      "title": "Aortic Arch Cervical Arteries (Carotid & Vertebral Supply to Basilar Artery)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior neck/head vascular schematic showing aortic arch giving rise to right/left common, internal, and external carotid arteries plus bilateral vertebral arteries uniting into the basilar artery.",
+      "altText": "Head and neck arterial diagram showing aortic arch branching into carotid and vertebral arteries ascending to basilar artery",
+      "rationaleVisualCue": "Assess <mark>carotid bruits before palpating (never palpate both carotids simultaneously)</mark> and check for <mark>hyperextension trauma disrupting vertebral arteries</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 73684,
+      "sizeKB": 72,
+      "dimensions": {
+        "width": 436,
+        "height": 408
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:39.434Z"
+    },
+    {
       "id": "anatomy-patho-colon-hepatic-splenic-flexures",
       "key": "local:anatomy-patho/colon-hepatic-splenic-flexures.webp",
       "sourceType": "local-image",
@@ -701,6 +1002,135 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:38.246Z"
+    },
+    {
+      "id": "anatomy-patho-cranial-meninges-spaces-sagittal-sinus",
+      "key": "local:anatomy-patho/cranial-meninges-spaces-sagittal-sinus.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cranial-meninges-spaces-sagittal-sinus.webp",
+      "url": "/clinical-lab/anatomy-patho/cranial-meninges-spaces-sagittal-sinus.webp",
+      "title": "Cranial Meninges & Hematoma Spaces (Dura, Subdural, Arachnoid, Subarachnoid & Pia)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "3D cutaway of scalp, periosteum, skull, two-layer dura mater enclosing superior sagittal sinus, subdural space, arachnoid mater, subarachnoid space, arachnoid villus, blood vessel, pia mater, and falx cerebri.",
+      "altText": "3D diagram of cranial meninges labeling Scalp, Skull, Dura mater, Superior sagittal sinus, Subdural space, Arachnoid mater, Subarachnoid space, Arachnoid villus, and Pia mater",
+      "rationaleVisualCue": "Differentiate hematoma planes: <mark>epidural (arterial above dura)</mark>, <mark>subdural (bridging veins beneath dura)</mark>, and <mark>subarachnoid (aneurysm blood mixing with CSF)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 264638,
+      "sizeKB": 258.4,
+      "dimensions": {
+        "width": 1055,
+        "height": 530
+      },
+      "optimizeStatus": "compress-recommended",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Exceeds 250 KB mobile budget: convert to WebP (q=86-90, max-width 1400px) to preserve zoomed clarity while cutting transfer size.",
+      "updatedAt": "2026-12-18T22:19:36.873Z"
+    },
+    {
+      "id": "anatomy-patho-cranial-vault-eight-bones-lateral",
+      "key": "local:anatomy-patho/cranial-vault-eight-bones-lateral.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cranial-vault-eight-bones-lateral.webp",
+      "url": "/clinical-lab/anatomy-patho/cranial-vault-eight-bones-lateral.webp",
+      "title": "Cranium (8 Cranial Bones): Frontal, Parietal, Temporal, Occipital, Sphenoid & Ethmoid",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral skull schematic distinguishing the 8 neurocranial bones enclosing the brain from the facial skeleton.",
+      "altText": "Lateral skull schematic labeling Parietal, Temporal, Occipital, Frontal, Sphenoid, and Ethmoid cranial bones",
+      "rationaleVisualCue": "Locate the <mark>pterion junction (frontal, parietal, sphenoid, temporal)</mark> overlying the middle meningeal artery — classic site of arterial epidural hematoma.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 33804,
+      "sizeKB": 33,
+      "dimensions": {
+        "width": 350,
+        "height": 261
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:32.891Z"
+    },
+    {
+      "id": "anatomy-patho-csf-circulation-8-step-reabsorption",
+      "key": "local:anatomy-patho/csf-circulation-8-step-reabsorption.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/csf-circulation-8-step-reabsorption.webp",
+      "url": "/clinical-lab/anatomy-patho/csf-circulation-8-step-reabsorption.webp",
+      "title": "Cerebrospinal Fluid (CSF) 8-Step Circulation & Arachnoid Villi Reabsorption",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Numbered sagittal pathway (Steps 1–8) tracing CSF secretion by choroid plexus, transit through ventricles and apertures, subarachnoid cushioning, and venous reabsorption at arachnoid villi in superior sagittal sinus.",
+      "altText": "Sagittal brain diagram with numbered steps 1 through 8 tracing CSF production in choroid plexus to reabsorption at arachnoid villi into dural venous sinus",
+      "rationaleVisualCue": "Connect <mark>impaired arachnoid villi CSF reabsorption after SAH or meningitis</mark> with communicating hydrocephalus and papilledema.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 373876,
+      "sizeKB": 365.1,
+      "dimensions": {
+        "width": 886,
+        "height": 707
+      },
+      "optimizeStatus": "compress-recommended",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Exceeds 250 KB mobile budget: convert to WebP (q=86-90, max-width 1400px) to preserve zoomed clarity while cutting transfer size.",
+      "updatedAt": "2026-12-18T22:19:38.402Z"
     },
     {
       "id": "anatomy-patho-descending-colon-retroperitoneal-path",
@@ -832,6 +1262,307 @@
       "updatedAt": "2026-12-18T22:06:45.846Z"
     },
     {
+      "id": "anatomy-patho-ear-outer-middle-inner-cochlea-anatomy",
+      "key": "local:anatomy-patho/ear-outer-middle-inner-cochlea-anatomy.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/ear-outer-middle-inner-cochlea-anatomy.webp",
+      "url": "/clinical-lab/anatomy-patho/ear-outer-middle-inner-cochlea-anatomy.webp",
+      "title": "Ear Anatomy: Outer Pinna, Ossicles (Malleus, Incus, Stapes) & Inner Cochlea",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Coronal cutaway dividing Outer Ear (pinna, ear canal, eardrum), Middle Ear (malleus, incus, stapes, eustachian tube), and Inner Ear (vestibular system, cochlea, facial & auditory nerves).",
+      "altText": "Detailed coronal ear diagram labeling Outer, Middle, and Inner Ear including pinna, ear drum, malleus, incus, stapes, cochlea, vestibular system, and eustachian tube",
+      "rationaleVisualCue": "Correlate <mark>inner ear cochlear/vestibular ototoxicity (aminoglycosides, cisplatin, furosemide)</mark> with tinnitus and vertigo, and <mark>pull pinna UP & BACK in adults</mark> for ear drops.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 35330,
+      "sizeKB": 34.5,
+      "dimensions": {
+        "width": 420,
+        "height": 397
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:35.479Z"
+    },
+    {
+      "id": "anatomy-patho-ethmoid-bone-crista-galli-cribriform",
+      "key": "local:anatomy-patho/ethmoid-bone-crista-galli-cribriform.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/ethmoid-bone-crista-galli-cribriform.webp",
+      "url": "/clinical-lab/anatomy-patho/ethmoid-bone-crista-galli-cribriform.webp",
+      "title": "Ethmoid Bone (Crista Galli, Cribriform Plate, Sinus Air Cells & Perpendicular Plate)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Coronal cutaway of the ethmoid bone labeling superior crista galli, perforated cribriform plate, orbital lateral plate, ethmoid sinus air cells, and perpendicular nasal septum plate.",
+      "altText": "Anterior anatomical drawing of Ethmoid bone labeling Crista galli, Cribriform plate, Ethmoid sinus, Orbital plate, and Perpendicular plate",
+      "rationaleVisualCue": "Recall <mark>CN I olfactory fibers pierce the cribriform plate</mark> and <mark>falx cerebri anchors at crista galli</mark> — contraindicating nasal tubes in basilar trauma.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 92972,
+      "sizeKB": 90.8,
+      "dimensions": {
+        "width": 658,
+        "height": 553
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:33.698Z"
+    },
+    {
+      "id": "anatomy-patho-external-nasal-surface-landmarks-glabella",
+      "key": "local:anatomy-patho/external-nasal-surface-landmarks-glabella.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/external-nasal-surface-landmarks-glabella.webp",
+      "url": "/clinical-lab/anatomy-patho/external-nasal-surface-landmarks-glabella.webp",
+      "title": "External Nasal & Frontal Surface Landmarks (Glabella, Nasion, Rhinion & Philtrum)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Clinical anterior midface reference marking glabella, nasion, rhinion, supraalar crease, alar-sidewall, tip defining point, supratip, columella, and philtrum.",
+      "altText": "Close-up midface photograph labeling Glabella, Nasion, Rhinion, Alar-sidewall, Columella, and Philtrum",
+      "rationaleVisualCue": "Locate the <mark>glabella above the nasion</mark> when checking neonatal/adult glabellar tap reflex, CPAP mask bridge pressure, and NG tape anchoring.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 10570,
+      "sizeKB": 10.3,
+      "dimensions": {
+        "width": 250,
+        "height": 222
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:33.295Z"
+    },
+    {
+      "id": "anatomy-patho-eye-sagittal-color-sclera-lens-retina",
+      "key": "local:anatomy-patho/eye-sagittal-color-sclera-lens-retina.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/eye-sagittal-color-sclera-lens-retina.webp",
+      "url": "/clinical-lab/anatomy-patho/eye-sagittal-color-sclera-lens-retina.webp",
+      "title": "Ocular Anatomy: Sclera, Retina, Cornea, Iris, Pupil, Lens & Optic Nerve",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Color sagittal cutaway illustrating vascular retina, outer white sclera, transparent anterior cornea, iris aperture, lens, and optic nerve head.",
+      "altText": "Color eye cross-section diagram labeling Sclera, Retina, Optic nerve, Iris, Pupil, Cornea, and Lens",
+      "rationaleVisualCue": "Distinguish <mark>red painful eye with elevated IOP/halos (acute angle-closure glaucoma emergency)</mark> from painless progressive cataract clouding of the lens.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 41270,
+      "sizeKB": 40.3,
+      "dimensions": {
+        "width": 391,
+        "height": 255
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:32.211Z"
+    },
+    {
+      "id": "anatomy-patho-facial-bones-14-color-coded",
+      "key": "local:anatomy-patho/facial-bones-14-color-coded.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/facial-bones-14-color-coded.webp",
+      "url": "/clinical-lab/anatomy-patho/facial-bones-14-color-coded.webp",
+      "title": "14 Facial Bones Color-Coded Anterior Skull Diagram",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Color-coded anterior skull isolating all 14 facial bones: paired nasal, lacrimal, inferior nasal conchae, maxilla, palatine, zygomatic, plus single vomer and mandible.",
+      "altText": "Anterior skull diagram color-coding the 14 facial bones including maxilla, mandible, zygomatic, nasal, lacrimal, palatine, conchae, and vomer",
+      "rationaleVisualCue": "Distinguish <mark>Le Fort maxillary/zygomatic midface fractures (malocclusion, raccoon eyes)</mark> from <mark>isolated nasal or mandibular fractures</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 34834,
+      "sizeKB": 34,
+      "dimensions": {
+        "width": 250,
+        "height": 219
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:28.329Z"
+    },
+    {
+      "id": "anatomy-patho-fourth-ventricle-coronal-cerebellar-slice",
+      "key": "local:anatomy-patho/fourth-ventricle-coronal-cerebellar-slice.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/fourth-ventricle-coronal-cerebellar-slice.webp",
+      "url": "/clinical-lab/anatomy-patho/fourth-ventricle-coronal-cerebellar-slice.webp",
+      "title": "Coronal Brain Cutaway Highlighting Fourth Ventricle & Midbrain Aqueduct",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Coronal brain section showing lateral ventricles, septum pellucidum, interventricular foramen, third ventricle, midbrain aqueduct, and fourth ventricle leading to central canal.",
+      "altText": "Coronal brain illustration labeling Lateral ventricles, Interventricular foramen, Third ventricle, Septum pellucidum, Aqueduct of midbrain, and Fourth ventricle",
+      "rationaleVisualCue": "Identify <mark>septum pellucidum midline symmetry</mark> and unobstructed flow through the cerebral aqueduct into the fourth ventricle.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 35626,
+      "sizeKB": 34.8,
+      "dimensions": {
+        "width": 500,
+        "height": 408
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:37.518Z"
+    },
+    {
+      "id": "anatomy-patho-frontal-bone-lateral-skull-highlight",
+      "key": "local:anatomy-patho/frontal-bone-lateral-skull-highlight.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/frontal-bone-lateral-skull-highlight.webp",
+      "url": "/clinical-lab/anatomy-patho/frontal-bone-lateral-skull-highlight.webp",
+      "title": "Frontal Bone Highlight & Craniofacial Articulations",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral skull diagram highlighting the yellow frontal bone forming forehead, anterior cranial roof, and superior orbital rims.",
+      "altText": "Lateral skull illustration highlighting the Frontal bone yellow with surrounding parietal, temporal, sphenoid, ethmoid, nasal, and zygomatic labels",
+      "rationaleVisualCue": "Check <mark>frontal bone / supraorbital rim injuries</mark> for underlying frontal lobe executive/behavior deficits and frontal sinus CSF leaks.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 52454,
+      "sizeKB": 51.2,
+      "dimensions": {
+        "width": 500,
+        "height": 371
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:33.249Z"
+    },
+    {
       "id": "anatomy-patho-gallbladder-cystic-hepatic-ducts",
       "key": "local:anatomy-patho/gallbladder-cystic-hepatic-ducts.webp",
       "sourceType": "local-image",
@@ -873,6 +1604,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:50.287Z"
+    },
+    {
+      "id": "anatomy-patho-inferior-brain-circle-of-willis-vessels",
+      "key": "local:anatomy-patho/inferior-brain-circle-of-willis-vessels.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/inferior-brain-circle-of-willis-vessels.webp",
+      "url": "/clinical-lab/anatomy-patho/inferior-brain-circle-of-willis-vessels.webp",
+      "title": "Ventral Brain Surface & Complete Circle of Willis Vascular Ring",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Ventral brain plate cleanly illustrating ACA, ACom, internal carotid, MCA, PCom, PCA, superior cerebellar, basilar, AICA, vertebral, PICA, and anterior spinal arteries.",
+      "altText": "Inferior view of the brain labeling every artery of the Circle of Willis and vertebrobasilar circulation",
+      "rationaleVisualCue": "Match <mark>MCA occlusion (largest hemispheric territory)</mark> with contralateral face/arm weakness and <mark>PCom aneurysm</mark> with ipsilateral CN III dilated pupil compression.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 168614,
+      "sizeKB": 164.7,
+      "dimensions": {
+        "width": 767,
+        "height": 678
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:40.447Z"
+    },
+    {
+      "id": "anatomy-patho-interventricular-foramen-ventricular-cast",
+      "key": "local:anatomy-patho/interventricular-foramen-ventricular-cast.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/interventricular-foramen-ventricular-cast.webp",
+      "url": "/clinical-lab/anatomy-patho/interventricular-foramen-ventricular-cast.webp",
+      "title": "3D Lateral Cast of Brain Ventricles & Interventricular Foramen",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Shaded lateral ventricular cast labeling anterior/posterior/inferior horns of lateral ventricle, interventricular foramen connecting to third ventricle, optic/infundibular recesses, cerebral aqueduct, fourth ventricle, and lateral recess.",
+      "altText": "Detailed anatomical cast labeling Interventricular foramen, Lateral ventricle horns, Third ventricle, Cerebral aqueduct, Fourth ventricle, and Lateral recess",
+      "rationaleVisualCue": "Locate the <mark>interventricular foramen of Monro between lateral and third ventricles</mark> as an EVD (external ventricular drain) transducer leveling target (tragus).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 19666,
+      "sizeKB": 19.2,
+      "dimensions": {
+        "width": 450,
+        "height": 332
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:37.385Z"
     },
     {
       "id": "anatomy-patho-kidney-gross-coronal-anatomy",
@@ -961,6 +1778,92 @@
       "updatedAt": "2026-12-18T22:06:49.152Z"
     },
     {
+      "id": "anatomy-patho-mandible-osteology-condyle-coronoid",
+      "key": "local:anatomy-patho/mandible-osteology-condyle-coronoid.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/mandible-osteology-condyle-coronoid.webp",
+      "url": "/clinical-lab/anatomy-patho/mandible-osteology-condyle-coronoid.webp",
+      "title": "Mandible Osteology (Coronoid, Condyle, Ramus, Angle & Mental Foramen)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "High-clarity mandible plate labeling coronoid process, mandibular foramen, condyle, ramus, angle, mental foramen, body, symphysis, and alveolar ridge.",
+      "altText": "Detailed anatomical drawing of the mandible labeling coronoid, condyle, ramus, angle, mental foramen, body, symphysis, and alveolar ridge",
+      "rationaleVisualCue": "Monitor <mark>airway patency and wire cutters at bedside</mark> whenever mandibular angle/condyle fractures require intermaxillary fixation.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 195102,
+      "sizeKB": 190.5,
+      "dimensions": {
+        "width": 1039,
+        "height": 697
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:30.361Z"
+    },
+    {
+      "id": "anatomy-patho-maxilla-anterior-landmarks-sutures",
+      "key": "local:anatomy-patho/maxilla-anterior-landmarks-sutures.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/maxilla-anterior-landmarks-sutures.webp",
+      "url": "/clinical-lab/anatomy-patho/maxilla-anterior-landmarks-sutures.webp",
+      "title": "Paired Maxillary Bones (Orbital Plate, Infraorbital Foramen & Hard Palate)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Disarticulated paired maxillae displaying frontal process, zygomatic process, orbital plate, infraorbital foramen, alveolar process, and intermaxillary suture.",
+      "altText": "Anterior bony diagram of paired maxillary bones labeling infraorbital foramen, orbital plate, alveolar process, and intermaxillary suture",
+      "rationaleVisualCue": "Assess <mark>infraorbital nerve paresthesia (cheek numbness) and upper jaw malocclusion</mark> following blunt orbital floor / maxillary trauma.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 34672,
+      "sizeKB": 33.9,
+      "dimensions": {
+        "width": 300,
+        "height": 235
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:28.747Z"
+    },
+    {
       "id": "anatomy-patho-mesenteric-arterial-venous-arcade",
       "key": "local:anatomy-patho/mesenteric-arterial-venous-arcade.webp",
       "sourceType": "local-image",
@@ -1004,6 +1907,49 @@
       "updatedAt": "2026-12-18T22:06:47.306Z"
     },
     {
+      "id": "anatomy-patho-nasal-conchae-pharynx-sagittal-anatomy",
+      "key": "local:anatomy-patho/nasal-conchae-pharynx-sagittal-anatomy.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/nasal-conchae-pharynx-sagittal-anatomy.webp",
+      "url": "/clinical-lab/anatomy-patho/nasal-conchae-pharynx-sagittal-anatomy.webp",
+      "title": "Sagittal Upper Airway & Nasal Cavity (Turbinates, Sinuses & Pharynx)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Sagittal upper respiratory cutaway labeling frontal/sphenoid sinuses, inferior/middle/superior conchae, nasopharynx, eustachian opening, tonsil, oropharynx, epiglottis, and larynx.",
+      "altText": "Sagittal head diagram labeling frontal/sphenoid sinuses, superior/middle/inferior turbinates, nasopharynx, oropharynx, epiglottis, and larynx",
+      "rationaleVisualCue": "Respect <mark>inferior/middle nasal turbinate curvature along nasal floor</mark> during NG tube insertion (aim posteriorly/inferiorly along floor, never superiorly toward cribriform plate).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 142000,
+      "sizeKB": 138.7,
+      "dimensions": {
+        "width": 503,
+        "height": 508
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:29.524Z"
+    },
+    {
       "id": "anatomy-patho-nephron-tubular-segments-schematic",
       "key": "local:anatomy-patho/nephron-tubular-segments-schematic.webp",
       "sourceType": "local-image",
@@ -1045,6 +1991,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:53.128Z"
+    },
+    {
+      "id": "anatomy-patho-ocular-globe-anatomy-lens-retina-fovea",
+      "key": "local:anatomy-patho/ocular-globe-anatomy-lens-retina-fovea.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/ocular-globe-anatomy-lens-retina-fovea.webp",
+      "url": "/clinical-lab/anatomy-patho/ocular-globe-anatomy-lens-retina-fovea.webp",
+      "title": "Cross-Section of Human Eye Globe (Lens, Cornea, Retina, Macula, Fovea & Optic Nerve)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Clean horizontal eye section labeling cornea, pupil, iris, crystalline lens, vitreous gel, retina, macula, fovea, and posterior optic nerve.",
+      "altText": "Monochrome anatomical cutaway of human eye labeling Cornea, Pupil, Iris, Lens, Vitreous gel, Retina, Macula, Fovea, and Optic nerve",
+      "rationaleVisualCue": "Target <mark>anterior chamber angle & trabecular drainage (glaucoma)</mark>, <mark>lens opacity (cataracts/radiation)</mark>, and <mark>macular/retinal detachment urgency</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 35234,
+      "sizeKB": 34.4,
+      "dimensions": {
+        "width": 450,
+        "height": 369
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:31.959Z"
+    },
+    {
+      "id": "anatomy-patho-optic-nerve-chiasm-visual-pathway",
+      "key": "local:anatomy-patho/optic-nerve-chiasm-visual-pathway.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/optic-nerve-chiasm-visual-pathway.webp",
+      "url": "/clinical-lab/anatomy-patho/optic-nerve-chiasm-visual-pathway.webp",
+      "title": "Central Visual Pathway: Optic Nerve, Chiasm, LGN, Radiation & Visual Cortex",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Inferior brain view tracing visual fibers from retinas through optic nerves, optic chiasm decussation, optic tracts, lateral geniculate nucleus (LGN), optic radiations, to occipital primary visual cortex.",
+      "altText": "Brain inferior pathway diagram showing Optic nerve, Optic chiasm, Optic tract, Lateral geniculate nucleus, Optic radiation, and Primary visual cortex",
+      "rationaleVisualCue": "Predict <mark>bitemporal hemianopsia from pituitary tumor compression at the optic chiasm</mark> versus contralateral homonymous visual field loss posteriorly.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 87684,
+      "sizeKB": 85.6,
+      "dimensions": {
+        "width": 300,
+        "height": 352
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:32.531Z"
     },
     {
       "id": "anatomy-patho-pancreas-exocrine-acinar-endocrine-islets",
@@ -1133,6 +2165,49 @@
       "updatedAt": "2026-12-18T22:06:50.510Z"
     },
     {
+      "id": "anatomy-patho-paranasal-sinuses-four-pairs",
+      "key": "local:anatomy-patho/paranasal-sinuses-four-pairs.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/paranasal-sinuses-four-pairs.webp",
+      "url": "/clinical-lab/anatomy-patho/paranasal-sinuses-four-pairs.webp",
+      "title": "Paranasal Sinuses: Frontal, Ethmoid, Sphenoid & Maxillary Projections",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral and anterior skull overlays color-coding frontal (green), ethmoidal (orange), sphenoidal (purple), and maxillary (red) paranasal air sinuses.",
+      "altText": "Lateral and anterior skull views color-coding sphenoidal, ethmoidal, maxillary, and frontal sinuses",
+      "rationaleVisualCue": "Match <mark>sinus percussion/palpation sites (frontal above eyebrow, maxillary below cheekbone)</mark> with post-transsphenoidal pituitary approach precautions.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 54612,
+      "sizeKB": 53.3,
+      "dimensions": {
+        "width": 391,
+        "height": 255
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:30.948Z"
+    },
+    {
       "id": "anatomy-patho-psoas-major-iliacus-posterior-wall",
       "key": "local:anatomy-patho/psoas-major-iliacus-posterior-wall.webp",
       "sourceType": "local-image",
@@ -1219,6 +2294,49 @@
       "updatedAt": "2026-12-18T22:06:46.419Z"
     },
     {
+      "id": "anatomy-patho-sella-turcica-pituitary-diagram",
+      "key": "local:anatomy-patho/sella-turcica-pituitary-diagram.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/sella-turcica-pituitary-diagram.webp",
+      "url": "/clinical-lab/anatomy-patho/sella-turcica-pituitary-diagram.webp",
+      "title": "Sella Turcica Cross-Section & Anterior/Posterior Pituitary Lobes",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "High-clarity sagittal schematic showing pituitary stalk, anterior & posterior pituitary lobes nestled inside sella turcica above the sphenoid air cell, plus pons, medulla, and foramen magnum.",
+      "altText": "Black-and-white sagittal schematic labeling Sella Turcica, Sphenoid Air Cell, Anterior/Posterior Pituitary, Dura Mater, Pons, Medulla, and Foramen Magnum",
+      "rationaleVisualCue": "Connect <mark>posterior pituitary stalk manipulation after transsphenoidal resection</mark> directly with transient <mark>Diabetes Insipidus (polyuria, high serum Na+, low urine specific gravity)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 16244,
+      "sizeKB": 15.9,
+      "dimensions": {
+        "width": 1162,
+        "height": 699
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:34.875Z"
+    },
+    {
       "id": "anatomy-patho-sigmoid-colon-pelvic-brim",
       "key": "local:anatomy-patho/sigmoid-colon-pelvic-brim.webp",
       "sourceType": "local-image",
@@ -1303,6 +2421,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:48.567Z"
+    },
+    {
+      "id": "anatomy-patho-sphenoid-bone-anterior-cranial-fossa",
+      "key": "local:anatomy-patho/sphenoid-bone-anterior-cranial-fossa.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/sphenoid-bone-anterior-cranial-fossa.webp",
+      "url": "/clinical-lab/anatomy-patho/sphenoid-bone-anterior-cranial-fossa.webp",
+      "title": "Sphenoid Bone (\"Keystone\" of Cranium) & Anterior Cranial Fossa Floor",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Dual plate pairing superior cranial floor view (crista galli, optic canal, sella turcica, anterior/posterior clinoids, dorsum sella, clivus) with disarticulated bat-wing sphenoid (greater/lesser wings, pterygoid plates, foramen rotundum).",
+      "altText": "Dual plate showing superior cranial floor sella turcica and optic canals alongside posterior view of greater/lesser sphenoid wings and pterygoid plates",
+      "rationaleVisualCue": "Identify the <mark>sphenoid lesser wing / optic canal and central sella turcica</mark> separating frontal, temporal, and pituitary surgical zones.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 333898,
+      "sizeKB": 326.1,
+      "dimensions": {
+        "width": 1158,
+        "height": 825
+      },
+      "optimizeStatus": "compress-recommended",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Exceeds 250 KB mobile budget: convert to WebP (q=86-90, max-width 1400px) to preserve zoomed clarity while cutting transfer size.",
+      "updatedAt": "2026-12-18T22:19:34.828Z"
     },
     {
       "id": "anatomy-patho-spinal-curvatures-lordosis-kyphosis",
@@ -1432,6 +2593,178 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:48.078Z"
+    },
+    {
+      "id": "anatomy-patho-supratentorial-vs-infratentorial-compartments",
+      "key": "local:anatomy-patho/supratentorial-vs-infratentorial-compartments.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/supratentorial-vs-infratentorial-compartments.webp",
+      "url": "/clinical-lab/anatomy-patho/supratentorial-vs-infratentorial-compartments.webp",
+      "title": "Tentorial Separation: Supratentorial Lobes vs. Infratentorial Cerebellum & Brainstem",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral brain diagram with bold tentorial boundary separating supratentorial cerebral lobes (frontal, parietal, temporal, occipital) from infratentorial cerebellum, pons, and medulla.",
+      "altText": "Lateral brain diagram divided by black tentorial line into Supratentorial lobes above and Infratentorial cerebellum/pons/medulla below",
+      "rationaleVisualCue": "Recall <mark>post-op positioning rules: keep HOB elevated 30° for supratentorial craniotomy</mark> versus <mark>flat/side-lying precautions for infratentorial (posterior fossa) surgery</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 27458,
+      "sizeKB": 26.8,
+      "dimensions": {
+        "width": 530,
+        "height": 350
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:36.902Z"
+    },
+    {
+      "id": "anatomy-patho-temporal-bone-mastoid-process-highlight",
+      "key": "local:anatomy-patho/temporal-bone-mastoid-process-highlight.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/temporal-bone-mastoid-process-highlight.webp",
+      "url": "/clinical-lab/anatomy-patho/temporal-bone-mastoid-process-highlight.webp",
+      "title": "Craniofacial Color Map Isolating Temporal Bone & Mastoid Process",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral color-coded skull showing pink temporal bone beneath green parietal and behind yellow sphenoid/orange zygoma, with arrow pointing to mastoid process.",
+      "altText": "Color-coded lateral skull diagram isolating pink Temporal Bone and arrowing the Mastoid Process behind the jaw",
+      "rationaleVisualCue": "Use the <mark>mastoid tip and external auditory meatus</mark> as surface landmarks for cranial nerve VII exit and whole-brain radiation inferior field border.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 57900,
+      "sizeKB": 56.5,
+      "dimensions": {
+        "width": 275,
+        "height": 269
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:35.331Z"
+    },
+    {
+      "id": "anatomy-patho-temporal-bone-mastoid-styloid-osteology",
+      "key": "local:anatomy-patho/temporal-bone-mastoid-styloid-osteology.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/temporal-bone-mastoid-styloid-osteology.webp",
+      "url": "/clinical-lab/anatomy-patho/temporal-bone-mastoid-styloid-osteology.webp",
+      "title": "Right Temporal Bone Osteology (Squamous, Mastoid Process, Glenoid Fossa & Styloid)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Detailed lateral osteology plate labeling squamous portion, supramastoid crest, zygomatic process, glenoid fossa, external auditory meatus, tympanic plate, styloid process, and mastoid process.",
+      "altText": "Lateral anatomical engraving of the temporal bone labeling Squamous portion, Mastoid process, Glenoid fossa, Zygoma, and Styloid process",
+      "rationaleVisualCue": "Inspect the <mark>mastoid process behind the pinna</mark> for tenderness/swelling (mastoiditis) or ecchymosis (Battle sign after temporal bone fracture).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 109450,
+      "sizeKB": 106.9,
+      "dimensions": {
+        "width": 459,
+        "height": 404
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:35.108Z"
+    },
+    {
+      "id": "anatomy-patho-temporomandibular-joint-tmj-muscles",
+      "key": "local:anatomy-patho/temporomandibular-joint-tmj-muscles.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/temporomandibular-joint-tmj-muscles.webp",
+      "url": "/clinical-lab/anatomy-patho/temporomandibular-joint-tmj-muscles.webp",
+      "title": "Temporomandibular Joint (TMJ) Articular Disc, Masseter & Temporalis",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral skull illustration highlighting the TMJ hinge articulation, magnified articular disc between mandibular condyle and temporal fossa, temporalis, and masseter.",
+      "altText": "Lateral skull diagram showing temporalis muscle, masseter muscle, and magnified view of TMJ condyle and articular disc",
+      "rationaleVisualCue": "Differentiate <mark>CN V (Trigeminal) motor mastication muscles</mark> and TMJ crepitus/clicking from parotid gland swelling.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 66800,
+      "sizeKB": 65.2,
+      "dimensions": {
+        "width": 350,
+        "height": 350
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:30.671Z"
     },
     {
       "id": "anatomy-patho-thoracic-abdominal-aorta-junction",
@@ -1692,6 +3025,135 @@
       "updatedAt": "2026-12-18T22:06:52.489Z"
     },
     {
+      "id": "anatomy-patho-ventricular-system-choroid-plexus-3d",
+      "key": "local:anatomy-patho/ventricular-system-choroid-plexus-3d.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/ventricular-system-choroid-plexus-3d.webp",
+      "url": "/clinical-lab/anatomy-patho/ventricular-system-choroid-plexus-3d.webp",
+      "title": "Cerebral Ventricular System & Choroid Plexus CSF Secretion Sites",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral cutaway of right and left lateral ventricles containing red vascular choroid plexus, third ventricle, cerebral aqueduct, fourth ventricle, and central canal.",
+      "altText": "Lateral brain cutaway showing blue Ventricular System with red Choroid Plexus inside Lateral, Third, and Fourth Ventricles",
+      "rationaleVisualCue": "Recognize <mark>choroid plexus produces ~500 mL CSF/day</mark>; blockage or EVD clamping rapidly raises intracranial pressure (ICP > 20 mmHg).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 70362,
+      "sizeKB": 68.7,
+      "dimensions": {
+        "width": 372,
+        "height": 357
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:37.329Z"
+    },
+    {
+      "id": "anatomy-patho-vertebrobasilar-posterior-circulation-map",
+      "key": "local:anatomy-patho/vertebrobasilar-posterior-circulation-map.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/vertebrobasilar-posterior-circulation-map.webp",
+      "url": "/clinical-lab/anatomy-patho/vertebrobasilar-posterior-circulation-map.webp",
+      "title": "Vertebrobasilar System & Posterior Circle of Willis Branches",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Isolated arterial schematic labeling anterior/posterior spinal arteries, PICA, bilateral vertebral arteries uniting into basilar artery with pontine/AICA/SCA branches, PCA, and anterior/middle cerebral vessels.",
+      "altText": "Isolated arterial schematic labeling vertebral, basilar, pontine, cerebellar, posterior/middle/anterior cerebral, and communicating arteries",
+      "rationaleVisualCue": "Distinguish <mark>anterior carotid/MCA stroke (contralateral hemiparesis & aphasia)</mark> from <mark>vertebrobasilar stroke (vertigo, ataxia, diplopia, dysphagia, locked-in risk)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 98440,
+      "sizeKB": 96.1,
+      "dimensions": {
+        "width": 400,
+        "height": 320
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:39.880Z"
+    },
+    {
+      "id": "anatomy-patho-zygomatic-maxilla-mandible-lateral-plate",
+      "key": "local:anatomy-patho/zygomatic-maxilla-mandible-lateral-plate.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/zygomatic-maxilla-mandible-lateral-plate.webp",
+      "url": "/clinical-lab/anatomy-patho/zygomatic-maxilla-mandible-lateral-plate.webp",
+      "title": "Lateral Facial Skeleton: Zygomatic Bone, Maxilla & Mandible",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Detailed lateral osteology engraving highlighting the zygomatic arch/cheek prominence articulating with the maxilla and overlying the mandibular ramus.",
+      "altText": "Lateral skull illustration highlighting zygomatic bone, maxilla, and mandible articulation",
+      "rationaleVisualCue": "Check for <mark>flattened malar eminence, diplopia, and trismus</mark> with zygomaticomaxillary complex (tripod) fractures.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 29136,
+      "sizeKB": 28.5,
+      "dimensions": {
+        "width": 250,
+        "height": 209
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:28.946Z"
+    },
+    {
       "id": "fundamentals-wounds-abdominal-four-quadrants-assessment",
       "key": "local:fundamentals-wounds/abdominal-four-quadrants-assessment.webp",
       "sourceType": "local-image",
@@ -1778,6 +3240,92 @@
       "updatedAt": "2026-12-18T21:51:36.150Z"
     },
     {
+      "id": "med-surg-axial-brain-ct-12-slice-series",
+      "key": "local:med-surg/axial-brain-ct-12-slice-series.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-brain-ct-12-slice-series.webp",
+      "url": "/clinical-lab/med-surg/axial-brain-ct-12-slice-series.webp",
+      "title": "12-Slice Non-Contrast Axial Head CT Series (Skull Base to High Convexity)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Sequential 12-panel axial head CT montage progressing from posterior fossa/temporal poles through basal cisterns, lateral/third ventricles, to high frontoparietal cortex.",
+      "altText": "Twelve sequential non-contrast axial head CT slices progressing from posterior skull base up to high cerebral convexity",
+      "rationaleVisualCue": "Understand <mark>STAT non-contrast head CT is the #1 immediate diagnostic test in suspected stroke</mark> to rule out hemorrhage before tPA thrombolysis.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 39996,
+      "sizeKB": 39.1,
+      "dimensions": {
+        "width": 500,
+        "height": 375
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:37.478Z"
+    },
+    {
+      "id": "med-surg-axial-brain-ct-falx-ventricles-cistern",
+      "key": "local:med-surg/axial-brain-ct-falx-ventricles-cistern.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-brain-ct-falx-ventricles-cistern.webp",
+      "url": "/clinical-lab/med-surg/axial-brain-ct-falx-ventricles-cistern.webp",
+      "title": "Axial Brain CT Comparison: Midline Falx, Lateral/Third Ventricles & Basal Cistern",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Side-by-side non-contrast axial head CT and color-coded overlay labeling scalp, calvarium, midline falx cerebri, frontal horns of lateral ventricles, third ventricle, and basal cistern.",
+      "altText": "Dual axial head CT comparing raw scan against color-annotated Midline Falx, Lateral Ventricles, Third Ventricle, Basal Cistern, Skull, and Scalp",
+      "rationaleVisualCue": "Inspect <mark>midline falx shift, ventricular effacement, or compressed basal cisterns</mark> as urgent CT signs of impending uncal/transtentorial herniation.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 43344,
+      "sizeKB": 42.3,
+      "dimensions": {
+        "width": 685,
+        "height": 421
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:33.785Z"
+    },
+    {
       "id": "med-surg-axial-ct-aortic-bifurcation-psoas-muscles",
       "key": "local:med-surg/axial-ct-aortic-bifurcation-psoas-muscles.webp",
       "sourceType": "local-image",
@@ -1819,6 +3367,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:54.639Z"
+    },
+    {
+      "id": "med-surg-axial-ct-extraocular-rectus-muscles",
+      "key": "local:med-surg/axial-ct-extraocular-rectus-muscles.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-extraocular-rectus-muscles.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-extraocular-rectus-muscles.webp",
+      "title": "Axial Orbital CT: Lateral & Medial Rectus Extraocular Muscles",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Axial CT scan identifying the anterior lens alongside the lateral rectus muscle (CN VI abduction) and medial rectus muscle (CN III adduction).",
+      "altText": "Axial orbital CT labeling lens, lateral rectus muscle, and medial rectus muscle",
+      "rationaleVisualCue": "Pair <mark>medial rectus (CN III) vs. lateral rectus (CN VI)</mark> with extraocular motility testing (`Six Cardinal Fields of Gaze`) and orbital entrapment.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 17916,
+      "sizeKB": 17.5,
+      "dimensions": {
+        "width": 392,
+        "height": 339
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:32.654Z"
     },
     {
       "id": "med-surg-axial-ct-female-pelvis-bladder-uterus",
@@ -1950,6 +3541,178 @@
       "updatedAt": "2026-12-18T22:06:53.544Z"
     },
     {
+      "id": "med-surg-axial-ct-maxillary-sinuses-septum",
+      "key": "local:med-surg/axial-ct-maxillary-sinuses-septum.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-maxillary-sinuses-septum.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-maxillary-sinuses-septum.webp",
+      "title": "Axial Facial CT: Clear Maxillary Sinuses & Nasal Septum",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Axial CT slice through the midface displaying aerated bilateral black maxillary sinuses flanking a centered nasal septum.",
+      "altText": "Axial CT scan of the midface labeling Nose, Nasal Septum, and bilateral aerated Maxillary Sinuses",
+      "rationaleVisualCue": "Contrast normal <mark>air-filled radiolucent maxillary sinuses</mark> against air-fluid levels or mucosal thickening in acute bacterial sinusitis or trauma.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 16832,
+      "sizeKB": 16.4,
+      "dimensions": {
+        "width": 384,
+        "height": 244
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:28.798Z"
+    },
+    {
+      "id": "med-surg-axial-ct-optic-foramen-rectus-muscles",
+      "key": "local:med-surg/axial-ct-optic-foramen-rectus-muscles.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-optic-foramen-rectus-muscles.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-optic-foramen-rectus-muscles.webp",
+      "title": "Axial Orbital CT: Globe, Lens, Optic Nerve, Rectus Muscles & Optic Foramen",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Annotated axial orbital CT distinguishing globe, lens, retrobulbar fat, medial/lateral rectus extraocular muscles, optic nerve, ethmoid medial wall, and optic foramen.",
+      "altText": "Axial CT of orbits labeling Globe, Lens, Fat, Medial/Lateral Rectus muscles, Optic Nerve, and Optic Foramen",
+      "rationaleVisualCue": "Assess <mark>extraocular entrapment (diplopia/pain on upward/lateral gaze)</mark> and <mark>optic nerve compression at the optic foramen</mark> in orbital blowout fractures.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 35296,
+      "sizeKB": 34.5,
+      "dimensions": {
+        "width": 540,
+        "height": 488
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:31.672Z"
+    },
+    {
+      "id": "med-surg-axial-ct-orbital-lens-optic-nerves",
+      "key": "local:med-surg/axial-ct-orbital-lens-optic-nerves.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-orbital-lens-optic-nerves.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-orbital-lens-optic-nerves.webp",
+      "title": "Axial Orbital CT Highlighting Crystalline Lenses & Bilateral Optic Nerves",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Contrast axial CT slice highlighting anterior hyperdense ocular lenses and symmetric retrobulbar optic nerves (CN II) converging posteriorly.",
+      "altText": "Axial orbital CT scan pointing red arrows to hyperdense ocular Lens and bilateral retrobulbar Optic Nerves",
+      "rationaleVisualCue": "Protect the <mark>radiosensitive ocular lens (cataract threshold)</mark> and optic nerves during craniofacial/brain radiotherapy planning and trauma CT.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 16366,
+      "sizeKB": 16,
+      "dimensions": {
+        "width": 392,
+        "height": 339
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:32.594Z"
+    },
+    {
+      "id": "med-surg-axial-ct-orbits-lamina-papyracea-sphenoid",
+      "key": "local:med-surg/axial-ct-orbits-lamina-papyracea-sphenoid.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-orbits-lamina-papyracea-sphenoid.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-orbits-lamina-papyracea-sphenoid.webp",
+      "title": "Axial Cranial CT: Orbit, Lamina Papyracea, Ethmoid & Sphenoid Sinuses",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "High-resolution axial bone-window CT labeling orbital globe, thin medial orbital wall (lamina papyracea), bilateral ethmoid air cells, and sphenoid sinus.",
+      "altText": "Axial bone-window CT scan labeling Orbit, Lamina Papyracea, Ethmoidal Sinuses, and Sphenoid Sinus",
+      "rationaleVisualCue": "Monitor for <mark>periorbital cellulitis or subcutaneous emphysema</mark> when ethmoid sinusitis or fractures breach the thin lamina papyracea.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 83700,
+      "sizeKB": 81.7,
+      "dimensions": {
+        "width": 1280,
+        "height": 1005
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:31.430Z"
+    },
+    {
       "id": "med-surg-axial-ct-renal-level-kidneys-ivc",
       "key": "local:med-surg/axial-ct-renal-level-kidneys-ivc.webp",
       "sourceType": "local-image",
@@ -1991,6 +3754,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:52.666Z"
+    },
+    {
+      "id": "med-surg-axial-ct-skull-base-foramen-magnum",
+      "key": "local:med-surg/axial-ct-skull-base-foramen-magnum.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-ct-skull-base-foramen-magnum.webp",
+      "url": "/clinical-lab/med-surg/axial-ct-skull-base-foramen-magnum.webp",
+      "title": "Axial Skull Base CT: Posterior Fossa, Temporal Bones & Sinuses",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Axial CT slice at skull base demonstrating anterior maxillary sinuses, bilateral mastoid/petrous temporal bones, and posterior cranial fossa.",
+      "altText": "Axial skull base CT image visualizing maxillary sinuses, temporal petrous ridges, and posterior fossa around foramen magnum",
+      "rationaleVisualCue": "Recognize <mark>basilar skull base cues (Battle sign over mastoid, periorbital ecchymosis, hemotympanum)</mark> contraindicating blind nasal suction/NG tubes.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 23364,
+      "sizeKB": 22.8,
+      "dimensions": {
+        "width": 415,
+        "height": 400
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:31.574Z"
     },
     {
       "id": "med-surg-axial-ct-upper-abdomen-stomach-spleen",
@@ -2423,6 +4229,92 @@
       "updatedAt": "2026-12-18T21:51:36.859Z"
     },
     {
+      "id": "med-surg-lateral-skull-radiograph-sella-turcica-arrow",
+      "key": "local:med-surg/lateral-skull-radiograph-sella-turcica-arrow.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/lateral-skull-radiograph-sella-turcica-arrow.webp",
+      "url": "/clinical-lab/med-surg/lateral-skull-radiograph-sella-turcica-arrow.webp",
+      "title": "Lateral Skull Radiograph Highlighting Sella Turcica Pituitary Fossa",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "True lateral skull X-ray with red pointer isolating the saddle-shaped sella turcica depression along the sphenoid body above the sphenoid sinus.",
+      "altText": "Lateral skull X-ray with red arrow pointing to the sella turcica depression",
+      "rationaleVisualCue": "Identify <mark>sella turcica enlargement or double-floor erosion</mark> alongside clinical cues of acromegaly, Cushing disease, or visual field loss.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 21364,
+      "sizeKB": 20.9,
+      "dimensions": {
+        "width": 325,
+        "height": 378
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:34.936Z"
+    },
+    {
+      "id": "med-surg-lateral-skull-radiograph-sinuses",
+      "key": "local:med-surg/lateral-skull-radiograph-sinuses.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/lateral-skull-radiograph-sinuses.webp",
+      "url": "/clinical-lab/med-surg/lateral-skull-radiograph-sinuses.webp",
+      "title": "Lateral Cranial Radiograph of Paranasal Sinuses",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Lateral X-ray cleanly delineating anterior-to-posterior pneumatization of frontal, ethmoid, sphenoid, and maxillary sinuses.",
+      "altText": "Lateral skull X-ray labeling Frontal, Ethmoid, Sphenoid, and Maxillary Sinuses",
+      "rationaleVisualCue": "Inspect <mark>sphenoid sinus pneumatization directly anterior/inferior to sella turcica</mark> prior to transsphenoidal hypophysectomy care.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 62130,
+      "sizeKB": 60.7,
+      "dimensions": {
+        "width": 820,
+        "height": 624
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:31.201Z"
+    },
+    {
       "id": "med-surg-radiation-therapy-ap-supine-setup",
       "key": "local:med-surg/radiation-therapy-ap-supine-setup.webp",
       "sourceType": "local-image",
@@ -2552,6 +4444,178 @@
       "updatedAt": "2026-12-18T21:51:36.927Z"
     },
     {
+      "id": "med-surg-sagittal-brain-mri-brainstem-outlined",
+      "key": "local:med-surg/sagittal-brain-mri-brainstem-outlined.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/sagittal-brain-mri-brainstem-outlined.webp",
+      "url": "/clinical-lab/med-surg/sagittal-brain-mri-brainstem-outlined.webp",
+      "title": "Sagittal Brain MRI Outlining Brainstem Region (Midbrain, Pons & Medulla)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Mid-sagittal T1-weighted MRI with red contour outlining the entire brainstem extending from the midbrain tectum/peduncles through ventral pons to medulla at foramen magnum.",
+      "altText": "Sagittal T1 brain MRI with a red outline highlighting the midbrain, pons, and medulla brainstem structures",
+      "rationaleVisualCue": "Correlate <mark>pontine/brainstem lesions</mark> with pinpoint pupils, cranial nerve III–XII palsies, dysphagia (aspiration risk), and respiratory arrest.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 36770,
+      "sizeKB": 35.9,
+      "dimensions": {
+        "width": 600,
+        "height": 602
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:39.061Z"
+    },
+    {
+      "id": "med-surg-sagittal-brain-mri-foramen-magnum",
+      "key": "local:med-surg/sagittal-brain-mri-foramen-magnum.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/sagittal-brain-mri-foramen-magnum.webp",
+      "url": "/clinical-lab/med-surg/sagittal-brain-mri-foramen-magnum.webp",
+      "title": "Mid-Sagittal T2-Weighted Brain MRI (Cerebrum, Corpus Callosum, Brainstem & Cerebellum)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Clean mid-sagittal T2-weighted brain MRI visualizing cerebral gyri, corpus callosum, pons, medulla oblongata, cerebellar folia, and CSF spaces through foramen magnum.",
+      "altText": "Mid-sagittal T2-weighted brain MRI clearly visualizing cerebral cortex, corpus callosum, pons, medulla, cerebellum, and upper cervical cord",
+      "rationaleVisualCue": "Recognize <mark>cerebellar tonsillar descent below the foramen magnum</mark> on sagittal MRI as a critical contraindication to lumbar puncture.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 43970,
+      "sizeKB": 42.9,
+      "dimensions": {
+        "width": 498,
+        "height": 500
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:35.033Z"
+    },
+    {
+      "id": "med-surg-sagittal-brain-mri-thalamus-pons-medulla",
+      "key": "local:med-surg/sagittal-brain-mri-thalamus-pons-medulla.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/sagittal-brain-mri-thalamus-pons-medulla.webp",
+      "url": "/clinical-lab/med-surg/sagittal-brain-mri-thalamus-pons-medulla.webp",
+      "title": "Annotated Sagittal Brain MRI (Corpus Callosum, Thalamus, Hypothalamus, Pons & Medulla)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Mid-sagittal T1-weighted MRI directly labeling cerebrum, corpus callosum, thalamus, hypothalamus, pons, medulla, cerebellum, and spinal cord.",
+      "altText": "Annotated sagittal T1 brain MRI labeling cerebrum, corpus callosum, thalamus, hypothalamus, pons, medulla, cerebellum, and spinal cord",
+      "rationaleVisualCue": "Locate <mark>hypothalamus/pituitary stalk</mark> and <mark>medullary respiratory/vasomotor brainstem</mark> on sagittal MRI before assessing DI or Cushing triad.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 32228,
+      "sizeKB": 31.5,
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:36.153Z"
+    },
+    {
+      "id": "med-surg-sagittal-ct-paranasal-sinuses",
+      "key": "local:med-surg/sagittal-ct-paranasal-sinuses.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/sagittal-ct-paranasal-sinuses.webp",
+      "url": "/clinical-lab/med-surg/sagittal-ct-paranasal-sinuses.webp",
+      "title": "Sagittal Head CT: Frontal, Ethmoid, Sphenoid & Maxillary Sinuses",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Mid-sagittal CT reconstruction clearly arrowing aerated black cavities of frontal, ethmoid, sphenoid, and maxillary sinuses alongside cervical vertebrae.",
+      "altText": "Sagittal head CT scan with arrows pointing to Frontal, Sphenoid, Ethmoid, and Maxillary sinuses",
+      "rationaleVisualCue": "Check <mark>sphenoid sinus proximity to pituitary & optic chiasm</mark> on sagittal CT when planning post-op nasal packing/no nose-blowing orders.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 23140,
+      "sizeKB": 22.6,
+      "dimensions": {
+        "width": 348,
+        "height": 350
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:31.509Z"
+    },
+    {
       "id": "med-surg-sectional-thoracic-imrt-ct-planes",
       "key": "local:med-surg/sectional-thoracic-imrt-ct-planes.webp",
       "sourceType": "local-image",
@@ -2593,6 +4657,178 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:38.822Z"
+    },
+    {
+      "id": "med-surg-skull-radiograph-frontal-sinus-orbital-margins",
+      "key": "local:med-surg/skull-radiograph-frontal-sinus-orbital-margins.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/skull-radiograph-frontal-sinus-orbital-margins.webp",
+      "url": "/clinical-lab/med-surg/skull-radiograph-frontal-sinus-orbital-margins.webp",
+      "title": "PA Skull Radiograph: Frontal Bone, Orbital Margins & Ethmoid Sinuses",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Posteroanterior cranial X-ray labeling sagittal suture, frontal bone, frontal/ethmoid sinuses, crista galli, superior/inferior orbital margins, and petrous ridge.",
+      "altText": "PA skull radiograph labeling Sagittal Suture, Frontal Bone, Frontal/Ethmoid Sinuses, Superior/Inferior Orbital Margins, and Petrous Ridge",
+      "rationaleVisualCue": "Confirm <mark>symmetric orbital rims and intact petrous ridges projected inside lower orbits</mark> on standard PA skull imaging.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 35496,
+      "sizeKB": 34.7,
+      "dimensions": {
+        "width": 820,
+        "height": 610
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:35.585Z"
+    },
+    {
+      "id": "med-surg-skull-radiograph-lateral-sella-mandible",
+      "key": "local:med-surg/skull-radiograph-lateral-sella-mandible.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/skull-radiograph-lateral-sella-mandible.webp",
+      "url": "/clinical-lab/med-surg/skull-radiograph-lateral-sella-mandible.webp",
+      "title": "Lateral Skull Radiograph Landmarks (Sella Turcica, Sphenoid Wing, Condyles & Ramus)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Annotated lateral cranial radiograph labeling orbital roof, greater sphenoid wing, sella turcica, mandibular condyles/ramus, frontal/maxillary sinuses, and nasal bone.",
+      "altText": "Annotated lateral skull radiograph highlighting sella turcica, greater sphenoid wing, sinuses, and mandibular ramus",
+      "rationaleVisualCue": "Locate the <mark>sella turcica beneath the sphenoid roof</mark> when assessing pituitary adenoma enlargement or basilar skull fracture lines.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 36660,
+      "sizeKB": 35.8,
+      "dimensions": {
+        "width": 820,
+        "height": 564
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:28.570Z"
+    },
+    {
+      "id": "med-surg-skull-radiograph-lateral-sutures-clivus",
+      "key": "local:med-surg/skull-radiograph-lateral-sutures-clivus.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/skull-radiograph-lateral-sutures-clivus.webp",
+      "url": "/clinical-lab/med-surg/skull-radiograph-lateral-sutures-clivus.webp",
+      "title": "Lateral Cranial Radiograph: Sutures, Pituitary Fossa, Clivus & Mastoid Region",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Comprehensive lateral cranial X-ray labeling vertex, coronal/lambdoidal sutures, anterior/posterior clinoids, pituitary fossa/sella turcica, dorsum sellae, clivus, cribriform plate, external acoustic meatus, occipital bone, and mastoid.",
+      "altText": "Annotated lateral skull radiograph labeling vertex, coronal and lambdoidal sutures, pituitary fossa, clinoids, clivus, sinuses, external acoustic meatus, and mastoid",
+      "rationaleVisualCue": "Verify <mark>coronal & lambdoid cranial sutures vs. linear fracture lucencies</mark> and inspect pituitary fossa contour on lateral skull radiographs.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 43142,
+      "sizeKB": 42.1,
+      "dimensions": {
+        "width": 820,
+        "height": 480
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:35.670Z"
+    },
+    {
+      "id": "med-surg-skull-radiograph-pa-caldwell-landmarks",
+      "key": "local:med-surg/skull-radiograph-pa-caldwell-landmarks.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/skull-radiograph-pa-caldwell-landmarks.webp",
+      "url": "/clinical-lab/med-surg/skull-radiograph-pa-caldwell-landmarks.webp",
+      "title": "PA Skull Radiograph Landmarks (Sutures, Sinuses, Crista Galli & Petrous Ridge)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Annotated posteroanterior skull X-ray labeling sagittal/lambdoid sutures, frontal/ethmoid/maxillary sinuses, crista galli, cribriform plate, petrous ridge, and mastoid air cells.",
+      "altText": "Annotated PA skull X-ray labeling sutures, frontal/ethmoid/maxillary sinuses, orbital rims, petrous ridge, and skull base",
+      "rationaleVisualCue": "Evaluate <mark>periorbital/basilar trauma involving cribriform plate and frontal/ethmoid sinuses</mark> for clear rhinorrhea CSF leak (halo ring sign / glucose positive).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 56898,
+      "sizeKB": 55.6,
+      "dimensions": {
+        "width": 820,
+        "height": 693
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:28.468Z"
     },
     {
       "id": "med-surg-small-bowel-follow-through-barium",
@@ -2765,6 +5001,135 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:48.138Z"
+    },
+    {
+      "id": "med-surg-waters-skull-radiograph-odontoid-mastoid",
+      "key": "local:med-surg/waters-skull-radiograph-odontoid-mastoid.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/waters-skull-radiograph-odontoid-mastoid.webp",
+      "url": "/clinical-lab/med-surg/waters-skull-radiograph-odontoid-mastoid.webp",
+      "title": "Waters Projection Radiograph (Sinuses, Zygoma, Mastoid & Odontoid Process)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Annotated Waters X-ray identifying frontal/maxillary sinuses, inferior orbital rim, zygomatic bone/arch, petrous ridge, coronoid process, mastoid, mandibular angle, and C2 odontoid process.",
+      "altText": "Waters view radiograph labeling bony nasal septum, sinuses, orbital rim, zygoma, petrous ridge, mastoid, and odontoid process",
+      "rationaleVisualCue": "Note <mark>odontoid process (C2 dens) and zygomatic arch symmetry</mark> when ruling out combined craniofacial and high cervical spine injury.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 33144,
+      "sizeKB": 32.4,
+      "dimensions": {
+        "width": 820,
+        "height": 564
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:31.058Z"
+    },
+    {
+      "id": "med-surg-waters-view-sinus-facial-radiograph",
+      "key": "local:med-surg/waters-view-sinus-facial-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/waters-view-sinus-facial-radiograph.webp",
+      "url": "/clinical-lab/med-surg/waters-view-sinus-facial-radiograph.webp",
+      "title": "Waters View Facial Radiograph (Maxillary, Frontal & Ethmoid Sinuses)",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Occipitomental (Waters view) facial radiograph clearly projecting frontal sinuses, ethmoid sinuses, maxillary sinuses, bony nasal septum, inferior nasal conchae, zygoma, and mandible.",
+      "altText": "Waters view radiograph labeling frontal, ethmoid, and maxillary sinuses, bony nasal septum, zygomatic arch, and mandible",
+      "rationaleVisualCue": "Use <mark>Waters (occipitomental) projection</mark> to clear petrous ridges below maxillary sinuses when evaluating facial trauma or sinusitis.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 20108,
+      "sizeKB": 19.6,
+      "dimensions": {
+        "width": 400,
+        "height": 363
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:29.596Z"
+    },
+    {
+      "id": "med-surg-wbrt-lateral-cranial-simulation-film",
+      "key": "local:med-surg/wbrt-lateral-cranial-simulation-film.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/wbrt-lateral-cranial-simulation-film.webp",
+      "url": "/clinical-lab/med-surg/wbrt-lateral-cranial-simulation-film.webp",
+      "title": "Whole-Brain Radiotherapy (WBRT) Lateral Port Simulation Radiograph",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging",
+      "clinicalFinding": "Lateral cranial radiotherapy simulation radiograph demonstrating multileaf collimator shielding blocks protecting ocular globes and facial structures while covering the cranial vault down to C1/mastoid.",
+      "altText": "Lateral cranial radiotherapy simulation radiograph with stepped black shielding boundary protecting the eyes and face",
+      "rationaleVisualCue": "Relate <mark>WBRT field shielding of eyes/orbit</mark> with expected patient teaching: temporary patchy alopecia, fatigue, and mild scalp erythema care (lukewarm water, no harsh dyes).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 29140,
+      "sizeKB": 28.5,
+      "dimensions": {
+        "width": 678,
+        "height": 594
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:19:35.427Z"
     }
   ]
 }
