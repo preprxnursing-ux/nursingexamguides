@@ -351,20 +351,7 @@ export default function App() {
           {/* Full-bleed Changing Mint-Aqua Hero Backdrop */}
           <div className="hero-mint-backdrop" aria-hidden="true" />
 
-          {/* Left Margin Quick Navigator: starts directly below navbar logo */}
-          <div className="home-rail-slot no-print">
-            <LeftSidebarRail
-              universities={universities}
-              activeTrack={activeTrack}
-              onSelectTrack={setActiveTrack}
-              activeUniId={showcaseUniId}
-              onQuickSelectUniversity={handleQuickSelectUniversity}
-              onNavigateTab={setActiveTab}
-              onScrollToSection={scrollToSection}
-            />
-          </div>
-
-          {/* Right Column Row 1: Hero Headline, Eagle Logo & 3D Exam Finder */}
+          {/* Main Left Column Row 1: Hero Headline, Eagle Logo & 3D Exam Finder */}
           <section className="hero-blueprint-content">
             <div className="hero-top-row">
               <div className="hero-header">
@@ -406,7 +393,20 @@ export default function App() {
             </div>
           </section>
 
-          {/* Right Column Row 2: Search Results, Schools Showcase & Supporting Sections */}
+          {/* Far-Right Edge Quick Navigator: starts directly below navbar */}
+          <div className="home-rail-slot no-print">
+            <LeftSidebarRail
+              universities={universities}
+              activeTrack={activeTrack}
+              onSelectTrack={setActiveTrack}
+              activeUniId={showcaseUniId}
+              onQuickSelectUniversity={handleQuickSelectUniversity}
+              onNavigateTab={setActiveTab}
+              onScrollToSection={scrollToSection}
+            />
+          </div>
+
+          {/* Main Left Column Row 2: Search Results, Schools Showcase & Supporting Sections */}
           <main className="main-content home-main-slot">
               {/* Live Search Results Panel wired to Navbar Searchbar */}
               {searchQuery.trim() && (

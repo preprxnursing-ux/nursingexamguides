@@ -35,7 +35,7 @@ export default function LeftSidebarRail({
           title="Expand quick navigation sidebar"
           aria-label="Expand quick navigation sidebar"
         >
-          <ChevronsRight size={18} />
+          <ChevronsLeft size={18} />
         </button>
       </aside>
     );
@@ -52,7 +52,7 @@ export default function LeftSidebarRail({
           title="Collapse sidebar"
           aria-label="Collapse sidebar"
         >
-          <ChevronsLeft size={16} />
+          <ChevronsRight size={16} />
         </button>
       </div>
 
