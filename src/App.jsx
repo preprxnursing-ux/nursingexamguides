@@ -277,7 +277,7 @@ export default function App() {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                 >
-                  <StackedEagleLogo surface="dark" size="hero" />
+                  <StackedEagleLogo surface="light" size="hero" />
                 </a>
               </div>
 
