@@ -98,7 +98,7 @@ export default function CascadingSelector({
           <p>Select your nursing school, course code, and exact unit/exam module to unlock study guides and Sets A–G.</p>
         </div>
         {selectedUnitId && (
-          <span className="step-badge" style={{ background: '#E2EEFF', color: '#1249B8', border: '1px solid #B7D2FA', fontWeight: 700, padding: '5px 10px' }}>
+          <span className="step-badge" style={{ background: '#dcfce7', color: '#166534', fontWeight: 700, padding: '5px 10px' }}>
             <CheckCircle2 size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />
             Product Shelf Unlocked
           </span>

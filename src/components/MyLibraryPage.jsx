@@ -15,12 +15,9 @@ export default function MyLibraryPage({ orders, onRefreshOrders, onLaunchReplica
 
   return (
     <div className="container page-section">
-      <div className="page-accent-banner">
+      <div className="section-heading">
         <div>
-          <span className="page-accent-eyebrow">
-            <Library size={13} /> Student Online Study Vault
-          </span>
-          <h1>My Exam Library &amp; Purchased Suites</h1>
+          <h2>My Exam Library &amp; Purchased Replica Suites</h2>
           <p>Launch any purchased Blended Study Guide, Post-Examination Analysis Set (A–G), or Complete Unit Mastery Bundle.</p>
         </div>
         <div className="library-toolbar">
@@ -39,9 +36,9 @@ export default function MyLibraryPage({ orders, onRefreshOrders, onLaunchReplica
 
       {visibleOrders.length === 0 ? (
         <div className="selector-panel" style={{ textAlign: 'center', padding: 48 }}>
-          <Library size={38} color="#1249B8" />
-          <h3 style={{ margin: '10px 0 6px', color: '#090D16' }}>No Purchased Study Suites Yet</h3>
-          <p style={{ color: '#4A5A75', maxWidth: 500, margin: '0 auto' }}>
+          <Library size={38} color="#0b2545" />
+          <h3 style={{ margin: '10px 0 6px', color: '#0b2545' }}>No Purchased Study Suites Yet</h3>
+          <p style={{ color: '#64748b', maxWidth: 500, margin: '0 auto' }}>
             Select a University, Course, and Unit using the 3-Step Cascading Selector, add a Study Guide, Set A–G, or Mastery Bundle to your cart, and complete checkout to unlock it permanently here.
           </p>
         </div>
@@ -49,16 +46,16 @@ export default function MyLibraryPage({ orders, onRefreshOrders, onLaunchReplica
         <div style={{ display: 'grid', gap: 18 }}>
           {visibleOrders.map((order) => (
             <div key={order.id} className="selector-panel">
-              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, borderBottom: '1px solid #D6E6FF', paddingBottom: 10, marginBottom: 14 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, borderBottom: '1px solid #e2e8f0', paddingBottom: 10, marginBottom: 14 }}>
                 <div>
-                  <strong style={{ color: '#090D16', fontSize: 16 }}>Order {order.order_number}</strong>
-                  <div style={{ fontSize: 12.5, color: '#4A5A75' }}>
+                  <strong style={{ color: '#0b2545', fontSize: 16 }}>Order {order.order_number}</strong>
+                  <div style={{ fontSize: 12.5, color: '#64748b' }}>
                     {order.customer_name} ({order.cohort_label}) &bull; {order.customer_email}
                   </div>
                 </div>
                 <div style={{ textAlign: 'right', fontSize: 13 }}>
                   <span className="save-tag">PAID ${Number(order.total).toFixed(2)}</span>
-                  <div style={{ fontSize: 11.5, color: '#4A5A75', marginTop: 4 }}>
+                  <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 4 }}>
                     {new Date(order.created_at).toLocaleString()}
                   </div>
                 </div>
@@ -69,10 +66,10 @@ export default function MyLibraryPage({ orders, onRefreshOrders, onLaunchReplica
                   <div
                     key={item.id}
                     style={{
-                      border: '1px solid #B7D2FA',
+                      border: '1px solid #cbd5e1',
                       borderRadius: 10,
                       padding: 14,
-                      background: '#EEF5FF',
+                      background: '#f8fafc',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
@@ -81,10 +78,10 @@ export default function MyLibraryPage({ orders, onRefreshOrders, onLaunchReplica
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: 11, fontWeight: 800, color: '#1249B8', textTransform: 'uppercase' }}>
+                      <div style={{ fontSize: 11, fontWeight: 800, color: '#007a87', textTransform: 'uppercase' }}>
                         {item.university_name} &bull; {item.course_code} &bull; {item.product_type.replace('_', ' ')}
                       </div>
-                      <div style={{ fontWeight: 700, fontSize: 14.5, color: '#090D16' }}>{item.title}</div>
+                      <div style={{ fontWeight: 700, fontSize: 14.5, color: '#0f172a' }}>{item.title}</div>
                     </div>
 
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>

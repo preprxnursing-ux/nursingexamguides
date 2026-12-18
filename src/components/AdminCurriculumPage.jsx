@@ -166,18 +166,9 @@ export default function AdminCurriculumPage({
   if (!isAdmin) {
     return (
       <div className="container page-section">
-        <div className="page-accent-banner" style={{ maxWidth: 480, margin: '0 auto 20px' }}>
-          <div>
-            <span className="page-accent-eyebrow">
-              <Lock size={13} /> Restricted Studio Access
-            </span>
-            <h2>Administrator Portal</h2>
-            <p>Authenticate to manage school templates and export print-ready PDFs.</p>
-          </div>
-        </div>
-        <div className="selector-panel" style={{ maxWidth: 480, margin: '0 auto', padding: 32 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10, color: '#090D16' }}>
-            <Lock size={22} color="#1D63ED" />
+        <div className="selector-panel" style={{ maxWidth: 460, margin: '24px auto', padding: 32 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10, color: '#0B2545' }}>
+            <Lock size={22} />
             <h2 style={{ margin: 0, fontSize: 20 }}>Admin Authentication</h2>
           </div>
           <p style={{ margin: '0 0 18px', fontSize: 13.5, color: '#64748b' }}>
@@ -212,16 +203,13 @@ export default function AdminCurriculumPage({
 
   return (
     <div className="container page-section">
-      <div className="page-accent-banner">
-        <div>
-          <span className="page-accent-eyebrow">
-            <ShieldCheck size={13} /> Authenticated as Admin &mdash; Curriculum Manager &amp; PDF/Print Export Unlocked
-          </span>
-          <h1>Admin Curriculum &amp; Replica Theme Manager</h1>
-          <p>Pre-populated with all 12 U.S. Nursing Universities + National Exam Boards. Add schools, courses, or granular units anytime.</p>
+      <div className="replica-controls" style={{ background: '#ecfdf5', borderColor: '#10b981', marginBottom: 24 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#065f46', fontWeight: 700, fontSize: 14 }}>
+          <ShieldCheck size={18} />
+          Authenticated as Admin &mdash; Curriculum Manager &amp; PDF/Print Export Unlocked
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <button type="button" className="btn-gold" onClick={onOpenAdminExportStudio}>
+          <button type="button" className="btn-primary" onClick={onOpenAdminExportStudio}>
             <Printer size={15} /> Open Admin Export / Print Studio
           </button>
           <button type="button" className="btn-secondary" onClick={onAdminLogout}>
@@ -230,16 +218,18 @@ export default function AdminCurriculumPage({
         </div>
       </div>
 
-      {statusMsg && (
-        <div style={{ marginBottom: 16 }}>
-          <span className="save-tag" style={{ padding: '6px 12px', fontSize: 12.5 }}>{statusMsg}</span>
+      <div className="section-heading">
+        <div>
+          <h2>Admin Curriculum &amp; Replica Theme Manager</h2>
+          <p>Pre-populated with all 12 U.S. Nursing Universities + National Exam Boards. Add schools, courses, or granular units anytime.</p>
         </div>
-      )}
+        {statusMsg && <span className="save-tag" style={{ padding: '6px 12px', fontSize: 12.5 }}>{statusMsg}</span>}
+      </div>
 
       <div className="admin-grid">
         {/* Panel 1: Add University */}
         <form className="selector-panel" onSubmit={handleAddUniversity}>
-          <h3 style={{ margin: '0 0 12px', color: '#090D16', display: 'flex', alignItems: 'center', gap: 7 }}>
+          <h3 style={{ margin: '0 0 12px', color: '#0b2545', display: 'flex', alignItems: 'center', gap: 7 }}>
             <Building2 size={18} /> Add Nursing University / Exam Board
           </h3>
           <div className="form-group">
@@ -273,7 +263,7 @@ export default function AdminCurriculumPage({
 
         {/* Panel 2: Add Course to Selected University */}
         <form className="selector-panel" onSubmit={handleAddCourse}>
-          <h3 style={{ margin: '0 0 12px', color: '#090D16', display: 'flex', alignItems: 'center', gap: 7 }}>
+          <h3 style={{ margin: '0 0 12px', color: '#0b2545', display: 'flex', alignItems: 'center', gap: 7 }}>
             <BookMarked size={18} /> Add Course to Selected University
           </h3>
           <div className="form-group">
@@ -322,7 +312,7 @@ export default function AdminCurriculumPage({
                   alignItems: 'center',
                   padding: '5px 8px',
                   borderRadius: 6,
-                  background: selectedCourseId === c.id ? '#E2EEFF' : 'transparent',
+                  background: selectedCourseId === c.id ? '#e6effa' : 'transparent',
                   fontSize: 12.5
                 }}
               >
@@ -343,7 +333,7 @@ export default function AdminCurriculumPage({
 
         {/* Panel 3: Add Granular Unit to Selected Course */}
         <form className="selector-panel" onSubmit={handleAddUnit}>
-          <h3 style={{ margin: '0 0 12px', color: '#090D16', display: 'flex', alignItems: 'center', gap: 7 }}>
+          <h3 style={{ margin: '0 0 12px', color: '#0b2545', display: 'flex', alignItems: 'center', gap: 7 }}>
             <Layers size={18} /> Add Unit / Exam Module
           </h3>
           <div className="form-group">

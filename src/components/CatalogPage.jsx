@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Search, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import CascadingSelector from './CascadingSelector.jsx';
 
 export default function CatalogPage({
@@ -31,18 +31,6 @@ export default function CatalogPage({
 
   return (
     <div className="container page-section">
-      <div className="page-accent-banner">
-        <div>
-          <span className="page-accent-eyebrow">
-            <ShieldCheck size={13} /> Complete U.S. Nursing Curriculum Directory
-          </span>
-          <h1>Nursing Exam Catalog &amp; 3-Step Selector</h1>
-          <p>
-            Browse all 12 U.S. nursing universities and national boards, filter by PN, ADN/ASN, BSN, or MSN/NP track, and unlock unit study guides &amp; Sets A–G.
-          </p>
-        </div>
-      </div>
-
       <CascadingSelector
         universities={universities}
         selectedUniId={selectedUniId}
@@ -103,7 +91,7 @@ export default function CatalogPage({
 
               <div className="uni-card-body">
                 <div>
-                  <div style={{ fontWeight: 600, color: '#141B29', marginBottom: 10 }}>
+                  <div style={{ fontWeight: 600, color: '#334155', marginBottom: 10 }}>
                     {uni.exam_platform}
                   </div>
                   <div className="track-chips">

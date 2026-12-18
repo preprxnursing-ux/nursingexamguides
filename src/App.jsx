@@ -439,7 +439,7 @@ export default function App() {
         />
       )}
 
-      {/* ==================== EAGLE OBSIDIAN-COBALT FOOTER ==================== */}
+      {/* ==================== MINT-ACCENTED (#DDF5F0) STRUCTURED FOOTER ==================== */}
       <footer id="site-footer" className="mint-footer no-print">
         <div className="container">
           <div className="mint-footer-grid">
@@ -455,7 +455,7 @@ export default function App() {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                 >
-                  <StackedEagleLogo surface="dark" size="sm" />
+                  <StackedEagleLogo surface="light" size="footerLeft" />
                 </a>
               </div>
               <p className="footer-summary">
@@ -514,7 +514,7 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
-              <StackedEagleLogo surface="dark" size="footer" />
+              <StackedEagleLogo surface="light" size="footerCorner" />
             </a>
           </div>
         </div>
