@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T23:21:15.093Z",
+  "syncedAt": "2026-12-18T23:33:43.358Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 210,
+  "totalAssets": 216,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -5648,6 +5648,49 @@
       "updatedAt": "2026-12-18T23:21:08.155Z"
     },
     {
+      "id": "med-surg-axial-chest-ct-motion-artifact-comparison",
+      "key": "local:med-surg/axial-chest-ct-motion-artifact-comparison.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-chest-ct-motion-artifact-comparison.webp",
+      "url": "/clinical-lab/med-surg/axial-chest-ct-motion-artifact-comparison.webp",
+      "title": "Axial Chest CT: Diagnostic Detail vs. Respiratory Motion Blurring",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging Preparation",
+      "clinicalFinding": "Eight-panel axial chest CT comparison contrasting sharp bronchial/vascular borders during proper breath-hold (a, b, f, h) against blurred double-edge rib/lung artifacts caused by patient motion (c, d, e, g).",
+      "altText": "Eight-panel axial chest CT grid contrasting crisp images during immobilization/breath-hold against blurred rib and lung motion artifacts",
+      "rationaleVisualCue": "Prioritize pre-CT nursing preparation: assess <mark>pain, dyspnea, or anxiety</mark> beforehand and coach clients on <mark>consistent end-inspiratory breath-hold commands</mark> to prevent motion blurring and repeat radiation scans.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 57272,
+      "sizeKB": 55.9,
+      "dimensions": {
+        "width": 615,
+        "height": 794
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:33:41.302Z"
+    },
+    {
       "id": "med-surg-axial-chest-ct-pulmonary-trunk-aorta-la",
       "key": "local:med-surg/axial-chest-ct-pulmonary-trunk-aorta-la.webp",
       "sourceType": "local-image",
@@ -6379,6 +6422,49 @@
       "updatedAt": "2026-12-18T22:06:47.764Z"
     },
     {
+      "id": "med-surg-beam-angulation-shape-distortion-shoulder",
+      "key": "local:med-surg/beam-angulation-shape-distortion-shoulder.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/beam-angulation-shape-distortion-shoulder.webp",
+      "url": "/clinical-lab/med-surg/beam-angulation-shape-distortion-shoulder.webp",
+      "title": "Radiographic Shape Distortion: Perpendicular (A/B) vs. Angled Central Ray (C/D)",
+      "subject": "Medical-Surgical Nursing & Orthopedic Imaging Quality",
+      "clinicalFinding": "Paired positioning diagrams and shoulder radiographs demonstrating true clavicular/glenoid alignment with perpendicular CR (A/B) versus elongated/distorted projection with steep CR angulation (C/D).",
+      "altText": "Diagram and paired shoulder radiographs comparing perpendicular central ray alignment (A, B) against cephalad central ray angulation causing shape distortion (C, D)",
+      "rationaleVisualCue": "Account for <mark>beam angulation and part obliquity</mark> before diagnosing joint space narrowing, displaced fractures, or <mark>apical pneumothorax extension</mark> on bedside trauma films.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 16258,
+      "sizeKB": 15.9,
+      "dimensions": {
+        "width": 394,
+        "height": 273
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:33:41.037Z"
+    },
+    {
       "id": "med-surg-chest-ct-left-breast-mass-measurement",
       "key": "local:med-surg/chest-ct-left-breast-mass-measurement.webp",
       "sourceType": "local-image",
@@ -6850,6 +6936,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:44:09.058Z"
+    },
+    {
+      "id": "med-surg-focal-spot-magnification-geometric-unsharpness",
+      "key": "local:med-surg/focal-spot-magnification-geometric-unsharpness.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/focal-spot-magnification-geometric-unsharpness.webp",
+      "url": "/clinical-lab/med-surg/focal-spot-magnification-geometric-unsharpness.webp",
+      "title": "Geometric Unsharpness (Penumbra): Focal Spot Size & Magnification Factors",
+      "subject": "Medical-Surgical Nursing & Diagnostic Image Quality",
+      "clinicalFinding": "Four-case optical geometry diagram illustrating how small focal spot and low magnification minimize unsharp penumbra edges whereas large focal spot or high OID magnification degrade image sharpness.",
+      "altText": "Four-panel diagram comparing Small Focal Spot, Large Focal Spot, Low Magnification, and High Magnification showing unsharpness at the recording plane",
+      "rationaleVisualCue": "Connect <mark>small focal spot + short OID (part close to detector) + long SID</mark> with crisp cortical trabecular sharpness needed to detect <mark>hairline stress fractures and early pulmonary interstitial markings</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 26616,
+      "sizeKB": 26,
+      "dimensions": {
+        "width": 796,
+        "height": 326
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:33:41.367Z"
+    },
+    {
+      "id": "med-surg-head-neck-imrt-gantry-drr-portals",
+      "key": "local:med-surg/head-neck-imrt-gantry-drr-portals.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/head-neck-imrt-gantry-drr-portals.webp",
+      "url": "/clinical-lab/med-surg/head-neck-imrt-gantry-drr-portals.webp",
+      "title": "Head & Neck Radiotherapy Gantry DRRs: Parotid, Spinal Cord & Tumor Volumes",
+      "subject": "Medical-Surgical Nursing, Oncology & Head-Neck Radiation Care",
+      "clinicalFinding": "Five-angle head-and-neck DRR portal set (G270°, G90°, G140–150°, G210–220°, G180°) outlining cervical spinal cord (cyan), parotid glands (yellow/magenta), and pharyngeal target (red).",
+      "altText": "Five-panel head and neck radiotherapy DRR portals across gantry angles showing yellow field boxes shielding spinal cord and parotid glands",
+      "rationaleVisualCue": "Prepare head-and-neck radiation patients for <mark>xerostomia (parotid irradiation -> saliva substitutes, soft moist foods, dental caries prophylaxis)</mark> and <mark>oral mucositis</mark> (alcohol-free rinses, pain control).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 38790,
+      "sizeKB": 37.9,
+      "dimensions": {
+        "width": 464,
+        "height": 696
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:33:41.181Z"
     },
     {
       "id": "med-surg-intravenous-pyelogram-ivp-ureters-bladder",
@@ -7540,6 +7712,49 @@
       "updatedAt": "2026-12-18T22:44:10.169Z"
     },
     {
+      "id": "med-surg-pelvic-imrt-multi-beam-drr-portals",
+      "key": "local:med-surg/pelvic-imrt-multi-beam-drr-portals.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/pelvic-imrt-multi-beam-drr-portals.webp",
+      "url": "/clinical-lab/med-surg/pelvic-imrt-multi-beam-drr-portals.webp",
+      "title": "Pelvic Multi-Beam Radiotherapy DRR Portals & Bladder/Rectum Dose Conformality",
+      "subject": "Medical-Surgical Nursing, Oncology & Pelvic Radiation Side Effects",
+      "clinicalFinding": "Six-beam pelvic digitally reconstructed radiograph (DRR) layout showing stepped MLC apertures conforming around prostate/cervical target while sparing yellow bladder and orange/brown rectum.",
+      "altText": "Multi-panel pelvic radiotherapy beam-eye-view DRRs outlining green multileaf apertures around colored target, bladder, and rectal volumes",
+      "rationaleVisualCue": "Anticipate organ-specific <mark>pelvic radiation toxicities</mark> from adjacent field scatter: <mark>radiation cystitis (dysuria, hematuria)</mark>, proctitis/diarrhea, and skin desquamation—teach gentle skin care and hydration.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 23820,
+      "sizeKB": 23.3,
+      "dimensions": {
+        "width": 400,
+        "height": 384
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:33:41.093Z"
+    },
+    {
       "id": "med-surg-pelvis-ap-radiograph-sacral-struts-acetabulum",
       "key": "local:med-surg/pelvis-ap-radiograph-sacral-struts-acetabulum.webp",
       "sourceType": "local-image",
@@ -7839,6 +8054,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T23:02:31.394Z"
+    },
+    {
+      "id": "med-surg-radiographic-magnification-oid-geometry",
+      "key": "local:med-surg/radiographic-magnification-oid-geometry.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/radiographic-magnification-oid-geometry.webp",
+      "url": "/clinical-lab/med-surg/radiographic-magnification-oid-geometry.webp",
+      "title": "Radiographic Size Distortion (Magnification) vs. Object-to-Image Distance (OID)",
+      "subject": "Medical-Surgical Nursing & Radiographic Interpretation",
+      "clinicalFinding": "Beam projection geometry diagram relating X-ray source, adjustable collimator, object distance from image receptor (OID), central ray (CR), and projected image magnification.",
+      "altText": "Geometry diagram showing X-ray source, collimator, body part separated by OID from the image receptor, and resulting size magnification",
+      "rationaleVisualCue": "Remember why an <mark>AP supine portable chest X-ray artificially magnifies the heart (pseudocardiomegaly)</mark>: the anterior heart sits farther from the posterior IR (<mark>increased OID, shorter SID</mark>) compared with a standard upright PA 72-inch film.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 33642,
+      "sizeKB": 32.9,
+      "dimensions": {
+        "width": 345,
+        "height": 375
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:33:40.992Z"
     },
     {
       "id": "med-surg-radiographic-pa-projection-diagram",
