@@ -91,7 +91,7 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1220px;
+  max-width: 1260px;
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -523,8 +523,12 @@ button {
     linear-gradient(135deg, #090D16 0%, #0E1C38 52%, #1249B8 100%);
   background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%, 100% 100%;
   color: #ffffff;
-  padding: 52px 0 60px;
+  padding: 34px 32px 36px;
+  border-radius: 18px;
+  border: 1px solid rgba(56, 152, 255, 0.32);
   border-bottom: 4px solid var(--logo-cobalt);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 38px;
 }
 
 .hero-header {
@@ -911,8 +915,8 @@ button {
 .main-shell {
   display: flex;
   align-items: flex-start;
-  gap: 28px;
-  padding-top: 44px;
+  gap: 26px;
+  padding-top: 22px;
   padding-bottom: 56px;
 }
 
@@ -920,7 +924,9 @@ button {
   width: 244px;
   flex-shrink: 0;
   position: sticky;
-  top: 132px;
+  top: 128px;
+  max-height: calc(100vh - 144px);
+  overflow-y: auto;
   background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
   border: 1px solid var(--logo-border-ice);
   border-radius: 16px;
@@ -2304,7 +2310,9 @@ button {
     display: block;
   }
   .hero-blueprint {
-    padding: 36px 0 44px;
+    padding: 24px 16px 26px;
+    border-radius: 14px;
+    margin-bottom: 28px;
   }
   .selector-panel,
   .how-it-works-panel,
