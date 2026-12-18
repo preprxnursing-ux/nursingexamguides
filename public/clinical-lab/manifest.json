@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T23:02:32.989Z",
+  "syncedAt": "2026-12-18T23:21:15.093Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 170,
+  "totalAssets": 210,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -445,6 +445,49 @@
       "updatedAt": "2026-12-18T21:51:36.040Z"
     },
     {
+      "id": "anatomy-patho-aortic-arch-coronary-head-neck-branches",
+      "key": "local:anatomy-patho/aortic-arch-coronary-head-neck-branches.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/aortic-arch-coronary-head-neck-branches.webp",
+      "url": "/clinical-lab/anatomy-patho/aortic-arch-coronary-head-neck-branches.webp",
+      "title": "Thoracic Aorta: Coronary Origins & Three Great Aortic Arch Branches",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Color-coded thoracic aorta schematic displaying right/left coronary arteries arising just above the aortic root, ascending aorta, aortic arch giving off brachiocephalic/left CCA/left subclavian arteries, and descending aorta.",
+      "altText": "Schematic of thoracic aorta showing right and left coronary arteries, ascending aorta, three arch branches, and descending aorta",
+      "rationaleVisualCue": "Remember there is <mark>NO left brachiocephalic artery</mark>—the arch branches strictly in order: <mark>1) Brachiocephalic (innominate), 2) Left common carotid, 3) Left subclavian</mark>; unequal bilateral arm BPs suggest thoracic aortic dissection.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 60462,
+      "sizeKB": 59,
+      "dimensions": {
+        "width": 342,
+        "height": 423
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:10.062Z"
+    },
+    {
       "id": "anatomy-patho-ascending-colon-retroperitoneal-path",
       "key": "local:anatomy-patho/ascending-colon-retroperitoneal-path.webp",
       "sourceType": "local-image",
@@ -658,6 +701,135 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:38.968Z"
+    },
+    {
+      "id": "anatomy-patho-breast-sagittal-coopers-ligament-lobules",
+      "key": "local:anatomy-patho/breast-sagittal-coopers-ligament-lobules.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/breast-sagittal-coopers-ligament-lobules.webp",
+      "url": "/clinical-lab/anatomy-patho/breast-sagittal-coopers-ligament-lobules.webp",
+      "title": "Female Breast Sagittal Anatomy: Cooper’s Suspensory Ligament & Lobules",
+      "subject": "Medical-Surgical Nursing & Breast Oncology Assessment",
+      "clinicalFinding": "Sagittal cross-section labeling Cooper’s suspensory ligaments, glandular lobules, lactiferous ducts, retromammary fat, pectoralis major/minor, ribs, and inframammary crease.",
+      "altText": "Sagittal breast anatomy diagram labeling Cooper suspensory ligament, glandular lobules, ducts, pectoralis major and minor muscles, and inframammary crease",
+      "rationaleVisualCue": "Connect tumor infiltration shortening <mark>Cooper’s suspensory ligaments</mark> with <mark>skin dimpling, nipple retraction, or asymmetry</mark> during clinical breast examination.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 44126,
+      "sizeKB": 43.1,
+      "dimensions": {
+        "width": 321,
+        "height": 308
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.629Z"
+    },
+    {
+      "id": "anatomy-patho-cardiac-blood-flow-chambers-valves-diagram",
+      "key": "local:anatomy-patho/cardiac-blood-flow-chambers-valves-diagram.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cardiac-blood-flow-chambers-valves-diagram.webp",
+      "url": "/clinical-lab/anatomy-patho/cardiac-blood-flow-chambers-valves-diagram.webp",
+      "title": "Complete Cardiac Hemodynamics: Oxygen-Poor vs. Oxygen-Rich Flow Pathway",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Clean vector cardiac circulation schematic color-coding oxygen-poor venous pathway (SVC/IVC -> RA -> Tricuspid -> RV -> Pulmonary Valve -> PA) blue and oxygen-rich pathway (PV -> LA -> Mitral -> LV -> Aortic Valve -> AO) red.",
+      "altText": "Color-coded vector diagram of blood flow through heart chambers and valves with oxygen-rich red and oxygen-poor blue legend",
+      "rationaleVisualCue": "Trace left-sided (<mark>LV/mitral dysfunction -> pulmonary edema, crackles, pink frothy sputum</mark>) versus right-sided (<mark>RV/tricuspid dysfunction -> JVD, hepatomegaly, peripheral edema</mark>) heart failure signs.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 48210,
+      "sizeKB": 47.1,
+      "dimensions": {
+        "width": 523,
+        "height": 477
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:10.944Z"
+    },
+    {
+      "id": "anatomy-patho-cardiac-valves-tricuspid-pulmonary-mitral-aortic",
+      "key": "local:anatomy-patho/cardiac-valves-tricuspid-pulmonary-mitral-aortic.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/cardiac-valves-tricuspid-pulmonary-mitral-aortic.webp",
+      "url": "/clinical-lab/anatomy-patho/cardiac-valves-tricuspid-pulmonary-mitral-aortic.webp",
+      "title": "Heart Chambers & Four Cardiac Valves (Tricuspid, Pulmonary, Mitral, Aortic)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Coronal cutaway heart illustration labeling SVC, IVC, RA, tricuspid valve, RV, pulmonary valve, pulmonary arteries/veins, LA, mitral (bicuspid) valve, LV, and aortic valve with flow arrows.",
+      "altText": "Coronal heart cutaway labeling four chambers, tricuspid, pulmonary, mitral, and aortic valves, and directional blood flow arrows",
+      "rationaleVisualCue": "Remember valve flow sequence (<mark>Tricuspid -> Pulmonic -> Mitral/Bicuspid -> Aortic</mark>) and note <mark>mitral/tricuspid closure causes S1 (\"lub\")</mark> while <mark>aortic/pulmonic closure causes S2 (\"dub\")</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 34152,
+      "sizeKB": 33.4,
+      "dimensions": {
+        "width": 480,
+        "height": 331
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:10.279Z"
     },
     {
       "id": "anatomy-patho-cecum-ileocecal-valve-appendix",
@@ -959,6 +1131,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:39.434Z"
+    },
+    {
+      "id": "anatomy-patho-clavicle-superior-inferior-landmarks",
+      "key": "local:anatomy-patho/clavicle-superior-inferior-landmarks.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/clavicle-superior-inferior-landmarks.webp",
+      "url": "/clinical-lab/anatomy-patho/clavicle-superior-inferior-landmarks.webp",
+      "title": "Clavicle Superior & Inferior Osteology (Sternal vs. Acromial Ends)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Two-view osteology plate of left clavicle identifying medial sternal end (SC joint), lateral acromial end (AC joint), deltoid tubercle, conoid tubercle, trapezoid ridge, and rhomboid ligament impression.",
+      "altText": "Black-and-white superior and inferior drawings of left clavicle labeling medial sternal end, lateral acromial end, deltoid tubercle, conoid tubercle, and trapezoid ridge",
+      "rationaleVisualCue": "Assess middle-third <mark>clavicular fractures (most common pediatric/sports fracture)</mark> for <mark>subclavian vessel or brachial plexus compromise</mark> (distal radial pulse, capillary refill, distal sensation) and support with figure-of-8/sling.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 11676,
+      "sizeKB": 11.4,
+      "dimensions": {
+        "width": 1240,
+        "height": 843
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.840Z"
     },
     {
       "id": "anatomy-patho-colon-hepatic-splenic-flexures",
@@ -1346,6 +1561,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:35.479Z"
+    },
+    {
+      "id": "anatomy-patho-esophagus-trachea-pharynx-thoracic-course",
+      "key": "local:anatomy-patho/esophagus-trachea-pharynx-thoracic-course.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/esophagus-trachea-pharynx-thoracic-course.webp",
+      "url": "/clinical-lab/anatomy-patho/esophagus-trachea-pharynx-thoracic-course.webp",
+      "title": "Esophagus Course Posterior to Trachea Into Gastric Cardia",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Sagittal-oblique head, neck, and thorax plate showing nasal passage, pharynx, anterior trachea, and muscular esophagus descending posteriorly through thorax into lower esophageal sphincter/stomach.",
+      "altText": "Illustration tracing the airway from nasal cavity to trachea anterior to the esophagus descending into the stomach",
+      "rationaleVisualCue": "Keep airway protection priority during <mark>NG tube placement (verify pH/X-ray before feeds)</mark> and watch <mark>tracheoesophageal proximity</mark> in dysphagia or esophageal radiation esophagitis.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 21654,
+      "sizeKB": 21.1,
+      "dimensions": {
+        "width": 251,
+        "height": 300
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:10.997Z"
     },
     {
       "id": "anatomy-patho-ethmoid-bone-crista-galli-cribriform",
@@ -1821,6 +2079,49 @@
       "updatedAt": "2026-12-18T22:44:08.875Z"
     },
     {
+      "id": "anatomy-patho-humerus-anterior-posterior-neck-epicondyles",
+      "key": "local:anatomy-patho/humerus-anterior-posterior-neck-epicondyles.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/humerus-anterior-posterior-neck-epicondyles.webp",
+      "url": "/clinical-lab/anatomy-patho/humerus-anterior-posterior-neck-epicondyles.webp",
+      "title": "Right Humerus Anterior (a) & Posterior (b) Osteology Landmarks",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Paired anterior/posterior humerus plate detailing head, anatomical vs. surgical neck, greater/lesser tubercles, bicipital groove, deltoid tuberosity, spiral radial groove, trochlea, capitulum, and olecranon fossa.",
+      "altText": "Anterior and posterior anatomical illustrations of the right humerus labeling anatomical/surgical necks, radial groove, trochlea, capitulum, and epicondyles",
+      "rationaleVisualCue": "Check high-yield nerve pairings on humerus fractures: <mark>surgical neck -> axillary nerve</mark>, <mark>midshaft spiral/radial groove -> radial nerve (\"wrist drop\")</mark>, and <mark>supracondylar/distal -> brachial artery & median/ulnar nerves</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 126570,
+      "sizeKB": 123.6,
+      "dimensions": {
+        "width": 621,
+        "height": 466
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:12.381Z"
+    },
+    {
       "id": "anatomy-patho-ilium-ischium-pubis-osteology-landmarks",
       "key": "local:anatomy-patho/ilium-ischium-pubis-osteology-landmarks.webp",
       "sourceType": "local-image",
@@ -2165,6 +2466,49 @@
       "updatedAt": "2026-12-18T22:44:11.492Z"
     },
     {
+      "id": "anatomy-patho-lung-hilum-lobar-bronchus-coronal-model",
+      "key": "local:anatomy-patho/lung-hilum-lobar-bronchus-coronal-model.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/lung-hilum-lobar-bronchus-coronal-model.webp",
+      "url": "/clinical-lab/anatomy-patho/lung-hilum-lobar-bronchus-coronal-model.webp",
+      "title": "Lung Hilum (Root of Lung), Lobar Bronchi & Medial Surface Model",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Coronal anatomical torso model encircling the left pulmonary hilum where lobar bronchi, pulmonary arteries, pulmonary veins, and lymphatics enter and exit the medial lung surface.",
+      "altText": "Coronal anatomical torso model with black circle highlighting the left lung hilum, lobar bronchus, and pulmonary vessels",
+      "rationaleVisualCue": "Identify the <mark>pulmonary hilum</mark> as the mediastinal gateway where <mark>bronchi, pulmonary vessels, and hilar lymph nodes</mark> enter—frequently enlarged in lung carcinoma, sarcoidosis, or tuberculosis.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 38604,
+      "sizeKB": 37.7,
+      "dimensions": {
+        "width": 675,
+        "height": 356
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:08.939Z"
+    },
+    {
       "id": "anatomy-patho-male-pelvis-anterior-landmarks",
       "key": "local:anatomy-patho/male-pelvis-anterior-landmarks.webp",
       "sourceType": "local-image",
@@ -2292,6 +2636,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:28.747Z"
+    },
+    {
+      "id": "anatomy-patho-mediastinum-heart-lungs-diaphragm-model",
+      "key": "local:anatomy-patho/mediastinum-heart-lungs-diaphragm-model.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/mediastinum-heart-lungs-diaphragm-model.webp",
+      "url": "/clinical-lab/anatomy-patho/mediastinum-heart-lungs-diaphragm-model.webp",
+      "title": "Mediastinum Anatomy Between Lungs (Aorta, Heart & Diaphragm)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior anatomical torso model labeling aorta, centrally displaced left-tilted heart, right three-lobed and left two-lobed lungs, and inferior diaphragmatic dome.",
+      "altText": "Anatomical torso model showing mediastinal great vessels, heart, right and left lungs, and cut diaphragm",
+      "rationaleVisualCue": "Monitor mediastinal shift on chest imaging: <mark>trachea/heart pushed AWAY from affected side indicates tension pneumothorax or large pleural effusion</mark>, while pulling TOWARD affected side suggests atelectasis.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 27718,
+      "sizeKB": 27.1,
+      "dimensions": {
+        "width": 517,
+        "height": 370
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:09.259Z"
     },
     {
       "id": "anatomy-patho-mesenteric-arterial-venous-arcade",
@@ -2681,6 +3068,49 @@
       "updatedAt": "2026-12-18T22:19:30.948Z"
     },
     {
+      "id": "anatomy-patho-pectoralis-major-shoulder-musculature",
+      "key": "local:anatomy-patho/pectoralis-major-shoulder-musculature.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/pectoralis-major-shoulder-musculature.webp",
+      "url": "/clinical-lab/anatomy-patho/pectoralis-major-shoulder-musculature.webp",
+      "title": "Anterior Chest Wall & Shoulder Musculature (Pectoralis Major, Deltoid & Subscapularis)",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Dual-depth anterior thorax plate showing superficial pectoralis major, deltoid, and biceps on the right contrasted with deeper subscapularis, coracobrachialis, and rib cage on the left.",
+      "altText": "Anterior torso musculoskeletal illustration highlighting pectoralis major overlying the anterior rib cage alongside deltoid, subscapularis, and biceps muscles",
+      "rationaleVisualCue": "Guide post-mastectomy exercises safely: teach <mark>wall-climbing and gentle range-of-motion exercises after drain removal as ordered</mark> to prevent frozen shoulder and <mark>lymphedema on the affected extremity</mark> (no BP/venipuncture in that arm).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 53144,
+      "sizeKB": 51.9,
+      "dimensions": {
+        "width": 544,
+        "height": 343
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.360Z"
+    },
+    {
       "id": "anatomy-patho-pelvic-brim-arcuate-line-anterior",
       "key": "local:anatomy-patho/pelvic-brim-arcuate-line-anterior.webp",
       "sourceType": "local-image",
@@ -2767,6 +3197,49 @@
       "updatedAt": "2026-12-18T22:44:08.944Z"
     },
     {
+      "id": "anatomy-patho-pericardium-sac-pericardial-fluid-layers",
+      "key": "local:anatomy-patho/pericardium-sac-pericardial-fluid-layers.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/pericardium-sac-pericardial-fluid-layers.webp",
+      "url": "/clinical-lab/anatomy-patho/pericardium-sac-pericardial-fluid-layers.webp",
+      "title": "Pericardial Sac, Pericardial Cavity & Pericardial Fluid Inset",
+      "subject": "Critical Care & Cardiac Tamponade / Pericarditis",
+      "clinicalFinding": "Anterior heart cutaway illustrating the fibrous/serous pericardium enclosing the myocardium and coronary vessels, with high-magnification inset highlighting the potential pericardial fluid space.",
+      "altText": "Heart diagram with cutaway window revealing the pericardial sac and magnified inset of the pericardial fluid space",
+      "rationaleVisualCue": "Connect excess <mark>pericardial fluid/blood accumulation inside the non-compliant pericardial sac</mark> with <mark>Beck triad (hypotension, JVD, muffled heart sounds)</mark> and pulsus paradoxus in cardiac tamponade.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 48978,
+      "sizeKB": 47.8,
+      "dimensions": {
+        "width": 580,
+        "height": 634
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:10.229Z"
+    },
+    {
       "id": "anatomy-patho-psoas-major-iliacus-posterior-wall",
       "key": "local:anatomy-patho/psoas-major-iliacus-posterior-wall.webp",
       "sourceType": "local-image",
@@ -2808,6 +3281,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:54.417Z"
+    },
+    {
+      "id": "anatomy-patho-pulmonary-arteries-right-left-heart-flow",
+      "key": "local:anatomy-patho/pulmonary-arteries-right-left-heart-flow.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/pulmonary-arteries-right-left-heart-flow.webp",
+      "url": "/clinical-lab/anatomy-patho/pulmonary-arteries-right-left-heart-flow.webp",
+      "title": "Pulmonary Circulation Loop: Deoxygenated Pulmonary Artery vs. Pulmonary Vein",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Heart-and-lungs circulation schematic depicting deoxygenated systemic venous return pumped through right ventricle and pulmonary arteries (blue) to lung capillaries and returning via pulmonary veins (red) to left atrium.",
+      "altText": "Heart and bilateral lung circulation schematic showing deoxygenated blood exiting right ventricle via pulmonary arteries and oxygenated blood returning to left atrium",
+      "rationaleVisualCue": "Contrast the <mark>pulmonary artery (ONLY artery carrying deoxygenated blood)</mark> from the right ventricle with <mark>pulmonary veins carrying oxygenated blood</mark> back to the left atrium.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 129972,
+      "sizeKB": 126.9,
+      "dimensions": {
+        "width": 544,
+        "height": 449
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:10.878Z"
+    },
+    {
+      "id": "anatomy-patho-rib-cage-true-false-floating-pairs",
+      "key": "local:anatomy-patho/rib-cage-true-false-floating-pairs.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/rib-cage-true-false-floating-pairs.webp",
+      "url": "/clinical-lab/anatomy-patho/rib-cage-true-false-floating-pairs.webp",
+      "title": "Rib Cage Classification: 7 True, 5 False & 11–12 Floating Pairs",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior thorax plate grouping pairs 1–7 (true ribs with direct sternal costal cartilage), 8–10 (false vertebrochondral ribs), and 11–12 (floating vertebral ribs) alongside manubrium and clavicles.",
+      "altText": "Annotated anterior rib cage diagram grouping true ribs 1–7, false ribs 8–12, floating ribs 11–12, clavicle, and sternum",
+      "rationaleVisualCue": "Watch lower <mark>right floating/false rib fractures (ribs 9–12) for hepatic laceration</mark> and <mark>left ribs 9–12 fractures for splenic rupture</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 27278,
+      "sizeKB": 26.6,
+      "dimensions": {
+        "width": 400,
+        "height": 299
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:08.771Z"
     },
     {
       "id": "anatomy-patho-sacral-promontory-pelvic-inlet-ct",
@@ -2853,6 +3412,49 @@
       "updatedAt": "2026-12-18T22:06:46.419Z"
     },
     {
+      "id": "anatomy-patho-scapula-posterior-spine-acromion-glenoid",
+      "key": "local:anatomy-patho/scapula-posterior-spine-acromion-glenoid.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/scapula-posterior-spine-acromion-glenoid.webp",
+      "url": "/clinical-lab/anatomy-patho/scapula-posterior-spine-acromion-glenoid.webp",
+      "title": "Scapula Posterior Osteology: Spine, Acromion, Coracoid & Glenoid Cavity",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Clean posterior anatomical sketch of scapula labeling scapular spine, supraspinous/infraspinous fossae, acromion, coracoid process, glenoid cavity, and medial/lateral borders.",
+      "altText": "Black-and-white posterior anatomical drawing of the scapula labeling supraspinous fossa, scapular spine, infraspinous fossa, acromion, coracoid, and glenoid cavity",
+      "rationaleVisualCue": "Recognize <mark>scapular winging (medial border protruding posteriorly)</mark> during wall push-up testing indicates <mark>long thoracic nerve palsy</mark> (e.g., following axillary lymph node dissection or trauma).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 4842,
+      "sizeKB": 4.7,
+      "dimensions": {
+        "width": 671,
+        "height": 489
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.923Z"
+    },
+    {
       "id": "anatomy-patho-sella-turcica-pituitary-diagram",
       "key": "local:anatomy-patho/sella-turcica-pituitary-diagram.webp",
       "sourceType": "local-image",
@@ -2894,6 +3496,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:34.875Z"
+    },
+    {
+      "id": "anatomy-patho-shoulder-glenohumeral-rotator-cuff-anterior",
+      "key": "local:anatomy-patho/shoulder-glenohumeral-rotator-cuff-anterior.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/shoulder-glenohumeral-rotator-cuff-anterior.webp",
+      "url": "/clinical-lab/anatomy-patho/shoulder-glenohumeral-rotator-cuff-anterior.webp",
+      "title": "Anterior Glenohumeral Joint, Rotator Cuff Tendon & Acromion Space",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior shoulder joint illustration labeling clavicle, acromion, subacromial rotator cuff tendon inserting onto humeral tuberosities, hyaline cartilage, glenoid, humerus, and scapula.",
+      "altText": "Anterior shoulder anatomy illustration labeling clavicle, acromion, rotator cuff tendon, humeral head, glenoid, cartilage, and tuberosities",
+      "rationaleVisualCue": "Connect <mark>rotator cuff impingement/tear</mark> with <mark>painful arc abduction (60°–120°)</mark>, night pain lying on affected side, and positive drop-arm test.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 13264,
+      "sizeKB": 13,
+      "dimensions": {
+        "width": 340,
+        "height": 310
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.961Z"
     },
     {
       "id": "anatomy-patho-sigmoid-colon-pelvic-brim",
@@ -3109,6 +3754,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:51.645Z"
+    },
+    {
+      "id": "anatomy-patho-sternum-manubrium-angle-of-louis-xiphoid",
+      "key": "local:anatomy-patho/sternum-manubrium-angle-of-louis-xiphoid.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/sternum-manubrium-angle-of-louis-xiphoid.webp",
+      "url": "/clinical-lab/anatomy-patho/sternum-manubrium-angle-of-louis-xiphoid.webp",
+      "title": "Sternum Osteology: Manubrium, Sternal Angle (Angle of Louis) & Xiphoid",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior sternal osteology labeling manubrium, sternohyoid origin, first-to-seventh costal cartilage notches, sternal segments, and xiphoid process.",
+      "altText": "Detailed anatomical drawing of the sternum labeling manubrium, coastal notches 1 to 7, lines of union, and xiphoid process",
+      "rationaleVisualCue": "Locate the <mark>sternal angle (Angle of Louis, T4–T5, 2nd rib articulation)</mark> for counting intercostal spaces during <mark>12-lead ECG precordial placement (V1–V6) and cardiac auscultation</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 255844,
+      "sizeKB": 249.8,
+      "dimensions": {
+        "width": 980,
+        "height": 1143
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:08.012Z"
     },
     {
       "id": "anatomy-patho-stomach-regions-and-wall-layers",
@@ -3455,6 +4143,92 @@
       "updatedAt": "2026-12-18T22:06:46.278Z"
     },
     {
+      "id": "anatomy-patho-thoracic-rib-cage-anterior-osteology",
+      "key": "local:anatomy-patho/thoracic-rib-cage-anterior-osteology.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/thoracic-rib-cage-anterior-osteology.webp",
+      "url": "/clinical-lab/anatomy-patho/thoracic-rib-cage-anterior-osteology.webp",
+      "title": "Bony Thoracic Cage: Sternum, Costal Cartilages & True/False Ribs",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Anterior engraving of the complete bony thorax showing thoracic spine posteriorly, 12 paired ribs laterally, costal cartilages, and midline sternum.",
+      "altText": "Anterior engraving of the human rib cage showing all 12 rib pairs, costal cartilages, sternum, and thoracic vertebrae",
+      "rationaleVisualCue": "Monitor multiple adjacent <mark>rib fractures (2+ ribs fractured in 2+ places) for flail chest paradoxical chest wall movement</mark> and impaired ventilation.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 58634,
+      "sizeKB": 57.3,
+      "dimensions": {
+        "width": 300,
+        "height": 400
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:08.414Z"
+    },
+    {
+      "id": "anatomy-patho-thoracic-vertebrae-costal-facets-overhead-lateral",
+      "key": "local:anatomy-patho/thoracic-vertebrae-costal-facets-overhead-lateral.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/thoracic-vertebrae-costal-facets-overhead-lateral.webp",
+      "url": "/clinical-lab/anatomy-patho/thoracic-vertebrae-costal-facets-overhead-lateral.webp",
+      "title": "Thoracic Vertebra: Axial & Lateral Costal and Costotransverse Facets",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Paired axial overhead and lateral diagrams of a thoracic vertebra highlighting demifacets (costovertebral joints), transverse costal facets (costotransverse joints), intervertebral foramen, and downward-sloping spinous process.",
+      "altText": "Axial and lateral drawings of a thoracic vertebra labeling costal facets, costotransverse facets, intervertebral foramen, and spinous process",
+      "rationaleVisualCue": "Identify <mark>costal facets as the unique defining feature of thoracic vertebrae (T1–T12)</mark>, stabilizing the posterior rib cage against blunt chest compression.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 34762,
+      "sizeKB": 33.9,
+      "dimensions": {
+        "width": 400,
+        "height": 230
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:12.799Z"
+    },
+    {
       "id": "anatomy-patho-tibia-fibula-malleoli-anterior-posterior",
       "key": "local:anatomy-patho/tibia-fibula-malleoli-anterior-posterior.webp",
       "sourceType": "local-image",
@@ -3496,6 +4270,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:44:11.424Z"
+    },
+    {
+      "id": "anatomy-patho-trachea-carina-mainstem-bronchi-overlay",
+      "key": "local:anatomy-patho/trachea-carina-mainstem-bronchi-overlay.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/trachea-carina-mainstem-bronchi-overlay.webp",
+      "url": "/clinical-lab/anatomy-patho/trachea-carina-mainstem-bronchi-overlay.webp",
+      "title": "Trachea, Carina & Right vs. Left Mainstem Bronchus Angles on CXR",
+      "subject": "Critical Care & Airway / Aspiration Pathophysiology",
+      "clinicalFinding": "Chest radiograph overlay tracing the C6–T4/T5 trachea, carina bifurcation ridge, wider/more vertical right main bronchus, and more horizontal left main bronchus.",
+      "altText": "Chest X-ray overlay highlighting trachea, carina, steeper wider right main bronchus, and horizontal left main bronchus",
+      "rationaleVisualCue": "Remember the <mark>right mainstem bronchus is wider, shorter, and more vertical</mark> than the left—explaining why <mark>aspirated objects/gastric contents and overly deep ETTs lodge in the right lung</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 45386,
+      "sizeKB": 44.3,
+      "dimensions": {
+        "width": 350,
+        "height": 377
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:09.011Z"
     },
     {
       "id": "anatomy-patho-transverse-axial-plane-axes",
@@ -3582,6 +4399,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:50.051Z"
+    },
+    {
+      "id": "anatomy-patho-typical-rib-costovertebral-neurovascular-bundle",
+      "key": "local:anatomy-patho/typical-rib-costovertebral-neurovascular-bundle.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/typical-rib-costovertebral-neurovascular-bundle.webp",
+      "url": "/clinical-lab/anatomy-patho/typical-rib-costovertebral-neurovascular-bundle.webp",
+      "title": "Typical Rib Anatomy & Subcostal Vein-Artery-Nerve Bundle",
+      "subject": "Medical-Surgical Nursing & Thoracic Procedure Safety",
+      "clinicalFinding": "Rib articulation with thoracic vertebra (head, neck, tubercle) paired with cross-sectional inset highlighting the inferior costal groove containing the intercostal Vein, Artery, and Nerve.",
+      "altText": "Diagram of a rib articulating with a thoracic vertebra plus cross-section inset showing the Vein, Artery, and Nerve beneath the lower rib margin",
+      "rationaleVisualCue": "Insert thoracentesis needles and <mark>chest tubes directly ABOVE the upper border of the lower rib</mark> to avoid lacerating the <mark>subcostal vein, artery, and nerve (VAN) tucked beneath the inferior rib edge</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 56980,
+      "sizeKB": 55.6,
+      "dimensions": {
+        "width": 394,
+        "height": 303
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:08.714Z"
     },
     {
       "id": "anatomy-patho-urinary-bladder-trigone-detrusor-prostate",
@@ -3713,6 +4573,49 @@
       "updatedAt": "2026-12-18T22:19:37.329Z"
     },
     {
+      "id": "anatomy-patho-vertebral-column-regions-cauda-equina-lateral",
+      "key": "local:anatomy-patho/vertebral-column-regions-cauda-equina-lateral.webp",
+      "sourceType": "local-image",
+      "folder": "anatomy-patho",
+      "file": "anatomy-patho/vertebral-column-regions-cauda-equina-lateral.webp",
+      "url": "/clinical-lab/anatomy-patho/vertebral-column-regions-cauda-equina-lateral.webp",
+      "title": "Lateral Vertebral Column: 7 Cervical, 12 Thoracic, 5 Lumbar & Cauda Equina",
+      "subject": "Anatomy, Planes & Pathophysiology",
+      "clinicalFinding": "Lateral full-spine line drawing segmenting 7 cervical, 12 thoracic, 5 lumbar, fused sacrum, coccyx, intervertebral discs, and cauda equina nerve roots below L1–L2 conus.",
+      "altText": "Lateral spine schematic showing 7 cervical, 12 thoracic, 5 lumbar vertebrae, intervertebral discs, sacrum, coccyx, and cauda equina",
+      "rationaleVisualCue": "Remember the <mark>adult spinal cord terminates at L1–L2 (conus medullaris)</mark>—making <mark>L3–L4 or L4–L5 interspaces the safe lumbar puncture target</mark>; sudden <mark>saddle anesthesia + urinary retention signals cauda equina surgical emergency</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 15296,
+      "sizeKB": 14.9,
+      "dimensions": {
+        "width": 439,
+        "height": 590
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:12.423Z"
+    },
+    {
       "id": "anatomy-patho-vertebrobasilar-posterior-circulation-map",
       "key": "local:anatomy-patho/vertebrobasilar-posterior-circulation-map.webp",
       "sourceType": "local-image",
@@ -3840,6 +4743,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:53:07.105Z"
+    },
+    {
+      "id": "critical-care-ct-pulmonary-angiogram-bilateral-pe",
+      "key": "local:critical-care/ct-pulmonary-angiogram-bilateral-pe.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/ct-pulmonary-angiogram-bilateral-pe.webp",
+      "url": "/clinical-lab/critical-care/ct-pulmonary-angiogram-bilateral-pe.webp",
+      "title": "CT Pulmonary Angiogram (CTPA): Bilateral Pulmonary Artery Emboli",
+      "subject": "Critical Care & Pulmonary Embolism Emergency",
+      "clinicalFinding": "Contrast CT pulmonary angiogram demonstrating low-attenuation intraluminal filling defects (red arrows) within both the right and left main pulmonary arteries consistent with bilateral pulmonary embolism.",
+      "altText": "Contrast CT pulmonary angiogram with red arrows pointing to dark intraluminal thrombi within both right and left pulmonary arteries",
+      "rationaleVisualCue": "Prioritize emergent PE management when CTA shows <mark>central pulmonary artery filling defects (arrows)</mark>: elevate HOB, apply <mark>high-flow oxygen</mark>, establish IV access for <mark>unfractionated heparin / thrombolytics</mark>, and monitor for obstructive shock.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 45174,
+      "sizeKB": 44.1,
+      "dimensions": {
+        "width": 800,
+        "height": 630
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:09.645Z"
     },
     {
       "id": "critical-care-cuffed-tracheostomy-tube-stoma-ventilator-circuit",
@@ -4358,6 +5304,49 @@
       "updatedAt": "2026-12-18T22:44:10.034Z"
     },
     {
+      "id": "maternity-peds-pediatric-chest-radiograph-thymus-sail-sign",
+      "key": "local:maternity-peds/pediatric-chest-radiograph-thymus-sail-sign.webp",
+      "sourceType": "local-image",
+      "folder": "maternity-peds",
+      "file": "maternity-peds/pediatric-chest-radiograph-thymus-sail-sign.webp",
+      "url": "/clinical-lab/maternity-peds/pediatric-chest-radiograph-thymus-sail-sign.webp",
+      "title": "Infant Chest Radiograph: Prominent Superior Mediastinal Thymus Shadow",
+      "subject": "Pediatric Nursing & Diagnostic Assessment",
+      "clinicalFinding": "AP infant chest X-ray showing a normal wide superior mediastinal soft-tissue density (\"thymic sail sign\") overlying the upper heart border during early T-cell maturation.",
+      "altText": "Infant AP chest X-ray demonstrating a normal prominent superior mediastinal thymus shadow above the heart",
+      "rationaleVisualCue": "Distinguish a <mark>normal pediatric thymic shadow (\"sail sign\")</mark> in infants from pathologic mediastinal masses or cardiomegaly.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 16784,
+      "sizeKB": 16.4,
+      "dimensions": {
+        "width": 782,
+        "height": 782
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:09.347Z"
+    },
+    {
       "id": "maternity-peds-uterus-broad-ligament-ovaries-tubes",
       "key": "local:maternity-peds/uterus-broad-ligament-ovaries-tubes.webp",
       "sourceType": "local-image",
@@ -4444,6 +5433,49 @@
       "updatedAt": "2026-12-18T22:44:09.482Z"
     },
     {
+      "id": "med-surg-aortic-arch-mra-great-vessel-branches",
+      "key": "local:med-surg/aortic-arch-mra-great-vessel-branches.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/aortic-arch-mra-great-vessel-branches.webp",
+      "url": "/clinical-lab/med-surg/aortic-arch-mra-great-vessel-branches.webp",
+      "title": "Aortic Arch Branches & Vertebral/Subclavian Origin with MRA Correlation",
+      "subject": "Medical-Surgical Nursing & Vascular Diagnostics",
+      "clinicalFinding": "Annotated aortic arch cast model paired with magnetic resonance angiogram (MRA) inset tracing brachiocephalic, right/left common carotid, subclavian, and vertebral arteries.",
+      "altText": "Annotated aortic arch model and MRA inset showing brachiocephalic, carotid, subclavian, and vertebral arteries",
+      "rationaleVisualCue": "Monitor neurologic status and vertebral-basilar perfusion when pathology involves the <mark>proximal subclavian/vertebral origins</mark> (subclavian steal syndrome or arch aneurysm).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 32756,
+      "sizeKB": 32,
+      "dimensions": {
+        "width": 540,
+        "height": 376
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:10.138Z"
+    },
+    {
       "id": "med-surg-axial-brain-ct-12-slice-series",
       "key": "local:med-surg/axial-brain-ct-12-slice-series.webp",
       "sourceType": "local-image",
@@ -4528,6 +5560,135 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:33.785Z"
+    },
+    {
+      "id": "med-surg-axial-chest-ct-carina-t4-t5-bifurcation",
+      "key": "local:med-surg/axial-chest-ct-carina-t4-t5-bifurcation.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-chest-ct-carina-t4-t5-bifurcation.webp",
+      "url": "/clinical-lab/med-surg/axial-chest-ct-carina-t4-t5-bifurcation.webp",
+      "title": "Axial Contrast Chest CT at T4–T5 Carina Bifurcation Level",
+      "subject": "Medical-Surgical Nursing & Thoracic CT Anatomy",
+      "clinicalFinding": "Axial contrast CT slice demonstrating the tracheal bifurcation into right and left mainstem bronchi just posterior to ascending aorta/SVC and anterior to descending aorta/esophagus.",
+      "altText": "Axial contrast chest CT at T4–T5 showing paired oval bronchial openings at the carina beside ascending and descending aorta",
+      "rationaleVisualCue": "Apply the <mark>SETH posterior-to-anterior rule (Spine -> Esophagus -> Trachea -> Heart)</mark> to localize mediastinal air/structures on axial chest CTs.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 13202,
+      "sizeKB": 12.9,
+      "dimensions": {
+        "width": 387,
+        "height": 224
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:09.198Z"
+    },
+    {
+      "id": "med-surg-axial-chest-ct-heart-chambers-aortic-valve",
+      "key": "local:med-surg/axial-chest-ct-heart-chambers-aortic-valve.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-chest-ct-heart-chambers-aortic-valve.webp",
+      "url": "/clinical-lab/med-surg/axial-chest-ct-heart-chambers-aortic-valve.webp",
+      "title": "Axial Contrast Chest CT: Right/Left Atria, Right Ventricle & Aortic Valve",
+      "subject": "Medical-Surgical Nursing & Cardiovascular Diagnostics",
+      "clinicalFinding": "Labeled contrast-enhanced axial CT slice demonstrating anterior right ventricle, right atrium, trileaflet aortic valve, left atrium receiving bilateral pulmonary veins, and descending thoracic aorta.",
+      "altText": "Annotated axial chest CT image labeling right ventricle, right atrium, aortic valve, left atrium, left/right pulmonary veins, and descending aorta",
+      "rationaleVisualCue": "Note the <mark>right ventricle forms the anterior cardiac border directly behind the sternum</mark>, making it most vulnerable in anterior penetrating or blunt chest trauma.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 29250,
+      "sizeKB": 28.6,
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:08.155Z"
+    },
+    {
+      "id": "med-surg-axial-chest-ct-pulmonary-trunk-aorta-la",
+      "key": "local:med-surg/axial-chest-ct-pulmonary-trunk-aorta-la.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-chest-ct-pulmonary-trunk-aorta-la.webp",
+      "url": "/clinical-lab/med-surg/axial-chest-ct-pulmonary-trunk-aorta-la.webp",
+      "title": "Axial Contrast Chest CT: Pulmonary Trunk, Ascending/Descending Aorta & LA",
+      "subject": "Medical-Surgical Nursing & Thoracic Cross-Sectional Imaging",
+      "clinicalFinding": "Unlabeled contrast-enhanced axial CT slice at mid-thoracic level displaying pulmonary trunk bifurcation, ascending aorta, left atrium, and descending thoracic aorta anterior to the vertebral body.",
+      "altText": "Unlabeled contrast axial chest CT showing pulmonary trunk, ascending aorta, superior vena cava, left atrium, and descending aorta",
+      "rationaleVisualCue": "Recognize normal <mark>aortic diameter and sharp mediastinal fat planes</mark> vs. intimal flap dissection or mediastinal hematoma.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 27690,
+      "sizeKB": 27,
+      "dimensions": {
+        "width": 919,
+        "height": 659
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:08.865Z"
     },
     {
       "id": "med-surg-axial-ct-aortic-bifurcation-psoas-muscles",
@@ -5046,6 +6207,135 @@
       "updatedAt": "2026-12-18T22:06:48.217Z"
     },
     {
+      "id": "med-surg-axial-thoracic-inlet-ct-brachial-plexus",
+      "key": "local:med-surg/axial-thoracic-inlet-ct-brachial-plexus.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-thoracic-inlet-ct-brachial-plexus.webp",
+      "url": "/clinical-lab/med-surg/axial-thoracic-inlet-ct-brachial-plexus.webp",
+      "title": "Axial Thoracic Inlet CT: Brachial Plexus & Subclavian Neurovascular Path",
+      "subject": "Medical-Surgical Nursing & Neurovascular Assessment",
+      "clinicalFinding": "Axial contrast CT at the thoracic outlet outlining the trajectory of C5–T1 brachial plexus roots and subclavian vessels passing between clavicle, first rib, and axillary pectoralis minor.",
+      "altText": "Axial upper thoracic CT with black outline and arrows tracing the brachial plexus and subclavian neurovascular course through the axilla",
+      "rationaleVisualCue": "Screen <mark>Pancoast (apical lung) tumor or axillary lymphadenopathy</mark> clients for <mark>brachial plexopathy (C5–T1 arm pain, ulnar/hand paresthesia, grip weakness)</mark> and Horner syndrome.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 9872,
+      "sizeKB": 9.6,
+      "dimensions": {
+        "width": 260,
+        "height": 226
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.663Z"
+    },
+    {
+      "id": "med-surg-axial-thorax-ct-pectoralis-major-minor",
+      "key": "local:med-surg/axial-thorax-ct-pectoralis-major-minor.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-thorax-ct-pectoralis-major-minor.webp",
+      "url": "/clinical-lab/med-surg/axial-thorax-ct-pectoralis-major-minor.webp",
+      "title": "Axial Upper Chest CT: Pectoralis Major (5), Pectoralis Minor (6) & Mediastinum",
+      "subject": "Medical-Surgical Nursing & Breast / Chest Wall CT Anatomy",
+      "clinicalFinding": "Numbered axial upper thoracic CT locating trachea (1), clavicle (2), brachiocephalic vessels (3–4), superficial pectoralis major (5), deep pectoralis minor (6), descending aorta (8), esophagus (9), and scapula (10).",
+      "altText": "Numbered axial chest CT identifying pectoralis major (5), pectoralis minor (6), trachea (1), esophagus (9), aorta (8), clavicle, and scapula",
+      "rationaleVisualCue": "Distinguish <mark>superficial pectoralis major (5) and deeper pectoralis minor (6) underlying breast tissue</mark> when assessing tumor chest-wall fixation and post-mastectomy arm/shoulder rehabilitation.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 25096,
+      "sizeKB": 24.5,
+      "dimensions": {
+        "width": 500,
+        "height": 378
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.295Z"
+    },
+    {
+      "id": "med-surg-axial-upper-chest-ct-great-vessels-svc-esophagus",
+      "key": "local:med-surg/axial-upper-chest-ct-great-vessels-svc-esophagus.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/axial-upper-chest-ct-great-vessels-svc-esophagus.webp",
+      "url": "/clinical-lab/med-surg/axial-upper-chest-ct-great-vessels-svc-esophagus.webp",
+      "title": "Axial Upper Thorax CT: SVC, Left Brachiocephalic Vein, Aortic Arch Branches & Esophagus",
+      "subject": "Medical-Surgical Nursing & Thoracic Vascular Anatomy",
+      "clinicalFinding": "Labeled upper mediastinal CT slice identifying right SVC (contrast-bright), left brachiocephalic vein crossing anteriorly, brachiocephalic artery, left CCA, left subclavian artery, air-filled trachea, and posterior esophagus.",
+      "altText": "Annotated upper chest CT labeling SVC, left brachiocephalic vein, brachiocephalic artery, left CCA, left subclavian artery, trachea, and esophagus",
+      "rationaleVisualCue": "Verify central venous catheter tip (IJ/subclavian PICC or CVC) terminates in the <mark>lower superior vena cava (cavoatrial junction)</mark>—avoiding malposition into brachiocephalic tributaries.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 26108,
+      "sizeKB": 25.5,
+      "dimensions": {
+        "width": 512,
+        "height": 512
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:09.528Z"
+    },
+    {
       "id": "med-surg-barium-esophagram-fluoroscopy-series",
       "key": "local:med-surg/barium-esophagram-fluoroscopy-series.webp",
       "sourceType": "local-image",
@@ -5087,6 +6377,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:47.764Z"
+    },
+    {
+      "id": "med-surg-chest-ct-left-breast-mass-measurement",
+      "key": "local:med-surg/chest-ct-left-breast-mass-measurement.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/chest-ct-left-breast-mass-measurement.webp",
+      "url": "/clinical-lab/med-surg/chest-ct-left-breast-mass-measurement.webp",
+      "title": "Axial Chest CT: 17.0 mm Left Anterior Breast Lesion Anterior to Pectoralis Major",
+      "subject": "Medical-Surgical Nursing & Breast Oncology Diagnostics",
+      "clinicalFinding": "Contrast chest CT demonstrating a discrete 17.0 mm hyperdense lesion within left anterior breast parenchyma just superficial to the left pectoralis major muscle.",
+      "altText": "Axial chest CT displaying digital caliper measurement of a 17.0 mm dense mass in the left anterior breast superficial to pectoralis major",
+      "rationaleVisualCue": "Interpret axillary/pectoral depth on breast imaging: <mark>pectoralis fascia clearance (no chest wall invasion)</mark> strongly informs surgical resection and adjuvant radiation planning.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 30710,
+      "sizeKB": 30,
+      "dimensions": {
+        "width": 630,
+        "height": 620
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.794Z"
+    },
+    {
+      "id": "med-surg-chest-pa-normal-radiograph-aortic-knob-gastric-bubble",
+      "key": "local:med-surg/chest-pa-normal-radiograph-aortic-knob-gastric-bubble.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/chest-pa-normal-radiograph-aortic-knob-gastric-bubble.webp",
+      "url": "/clinical-lab/med-surg/chest-pa-normal-radiograph-aortic-knob-gastric-bubble.webp",
+      "title": "Adult PA Chest Radiograph: Aortic Knob, Right Hemidiaphragm & Gastric Bubble",
+      "subject": "Medical-Surgical Nursing & Thoracic Assessment",
+      "clinicalFinding": "High-resolution PA adult chest X-ray showing left aortic knob silhouette, slightly higher right hemidiaphragm over liver, left gastric fundal air bubble, and bilateral breast shadows.",
+      "altText": "High-resolution adult PA chest X-ray displaying aortic knob, higher right hemidiaphragm over the liver, and left gastric air bubble",
+      "rationaleVisualCue": "Verify <mark>free air crescent beneath the right hemidiaphragm</mark> indicates hollow viscus perforation (pneumoperitoneum) rather than a normal <mark>left subdiaphragmatic gastric bubble</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 37400,
+      "sizeKB": 36.5,
+      "dimensions": {
+        "width": 744,
+        "height": 793
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:09.471Z"
     },
     {
       "id": "med-surg-chest-pa-normal-radiograph-lungs-mediastinum",
@@ -5132,6 +6508,92 @@
       "updatedAt": "2026-12-18T23:02:31.457Z"
     },
     {
+      "id": "med-surg-chest-pa-radiograph-carina-t4-t5",
+      "key": "local:med-surg/chest-pa-radiograph-carina-t4-t5.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/chest-pa-radiograph-carina-t4-t5.webp",
+      "url": "/clinical-lab/med-surg/chest-pa-radiograph-carina-t4-t5.webp",
+      "title": "PA Chest Radiograph: Trachea, Carina (T4–T5) & Gastric Bubble",
+      "subject": "Medical-Surgical Nursing & Critical Care Airway Positioning",
+      "clinicalFinding": "High-contrast upright PA chest X-ray showing central air-column trachea bifurcating at the T4–T5 carina, sharp bilateral costophrenic angles, and subdiaphragmatic gastric air bubble.",
+      "altText": "Upright PA chest radiograph showing central air-column trachea bifurcating at the carina with sharp costophrenic angles",
+      "rationaleVisualCue": "Verify <mark>endotracheal tube (ETT) tip sits 3–5 cm above the carina</mark> on chest X-ray—too high risks accidental extubation; too low causes right mainstem intubation and left lung collapse.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 39228,
+      "sizeKB": 38.3,
+      "dimensions": {
+        "width": 630,
+        "height": 630
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:09.119Z"
+    },
+    {
+      "id": "med-surg-chest-pa-radiograph-fissures-hilum-heart-borders",
+      "key": "local:med-surg/chest-pa-radiograph-fissures-hilum-heart-borders.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/chest-pa-radiograph-fissures-hilum-heart-borders.webp",
+      "url": "/clinical-lab/med-surg/chest-pa-radiograph-fissures-hilum-heart-borders.webp",
+      "title": "Annotated PA Chest Radiograph: Lung Fissures, Heart Borders & Mediastinum",
+      "subject": "Medical-Surgical Nursing & Radiographic Interpretation",
+      "clinicalFinding": "Detailed overlay on PA chest X-ray delineating right horizontal and bilateral oblique fissures, manubrium, SVC, IVC, aortic arch, pulmonary trunk, RA/LA/LV borders, diaphragm, and gastric bubble.",
+      "altText": "PA chest X-ray with black anatomical contour overlay labeling right horizontal fissure, oblique fissures, SVC, aortic arch, heart chambers, diaphragm, and gastric bubble",
+      "rationaleVisualCue": "Use the <mark>right horizontal fissure border</mark> to distinguish right upper lobe from right middle lobe consolidation, and assess the <mark>left costophrenic angle</mark> for early pleural effusion blunting.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 130328,
+      "sizeKB": 127.3,
+      "dimensions": {
+        "width": 1024,
+        "height": 840
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.232Z"
+    },
+    {
       "id": "med-surg-compton-scattering-outer-shell-electron",
       "key": "local:med-surg/compton-scattering-outer-shell-electron.webp",
       "sourceType": "local-image",
@@ -5173,6 +6635,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T23:02:31.363Z"
+    },
+    {
+      "id": "med-surg-coronal-chest-ct-tracheal-bifurcation-carina",
+      "key": "local:med-surg/coronal-chest-ct-tracheal-bifurcation-carina.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/coronal-chest-ct-tracheal-bifurcation-carina.webp",
+      "url": "/clinical-lab/med-surg/coronal-chest-ct-tracheal-bifurcation-carina.webp",
+      "title": "Coronal Lung-Window CT: Trachea, Carina & Mainstem Bronchial Tree",
+      "subject": "Medical-Surgical Nursing & Pulmonary Diagnostics",
+      "clinicalFinding": "Coronal thoracic CT in lung window clearly delineating the radiolucent trachea dividing at the carina into the steep right main bronchus and longer left main bronchus.",
+      "altText": "Coronal chest CT in lung window clearly displaying the black air-filled trachea bifurcating at the carina into mainstem bronchi",
+      "rationaleVisualCue": "Check <mark>tracheal airway patency and steeper right main bronchus trajectory</mark> when evaluating foreign body aspiration or right-sided atelectasis.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 9748,
+      "sizeKB": 9.5,
+      "dimensions": {
+        "width": 262,
+        "height": 250
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:09.156Z"
     },
     {
       "id": "med-surg-ct-simulation-laser-alignment",
@@ -5904,6 +7409,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:34:34.033Z"
+    },
+    {
+      "id": "med-surg-mammogram-mlo-and-cc-screening-views",
+      "key": "local:med-surg/mammogram-mlo-and-cc-screening-views.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/mammogram-mlo-and-cc-screening-views.webp",
+      "url": "/clinical-lab/med-surg/mammogram-mlo-and-cc-screening-views.webp",
+      "title": "Screening Mammography: Mediolateral Oblique (MLO) & Craniocaudal (CC) Views",
+      "subject": "Medical-Surgical Nursing & Women’s Preventive Health",
+      "clinicalFinding": "Paired digital mammograms showing a triangular MLO view visualizing pectoral muscle/axillary tail on the left and horizontal CC compression view on the right.",
+      "altText": "Side-by-side mammogram views showing mediolateral oblique (MLO) with pectoral border on left and craniocaudal (CC) view on right",
+      "rationaleVisualCue": "Prepare clients for mammography: advise <mark>avoiding aluminum-containing deodorant, talcum powder, or lotions</mark> on exam morning because metallic flecks mimic <mark>suspicious microcalcifications</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 10676,
+      "sizeKB": 10.4,
+      "dimensions": {
+        "width": 370,
+        "height": 278
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.708Z"
     },
     {
       "id": "med-surg-open-vs-collimated-beam-scatter-reduction",
@@ -6680,6 +8228,49 @@
       "updatedAt": "2026-12-18T21:51:38.822Z"
     },
     {
+      "id": "med-surg-shoulder-ap-radiograph-ac-joint-glenohumeral",
+      "key": "local:med-surg/shoulder-ap-radiograph-ac-joint-glenohumeral.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/shoulder-ap-radiograph-ac-joint-glenohumeral.webp",
+      "url": "/clinical-lab/med-surg/shoulder-ap-radiograph-ac-joint-glenohumeral.webp",
+      "title": "AP Shoulder Radiograph: AC Joint, Glenohumeral Joint & Humeral Landmarks",
+      "subject": "Medical-Surgical Nursing & Orthopedic Imaging",
+      "clinicalFinding": "Outlined AP left shoulder radiograph delineating distal clavicle, acromioclavicular (AC) joint, acromion, coracoid process, glenoid fossa, humeral head, and greater/lesser tuberosities.",
+      "altText": "AP left shoulder radiograph with white anatomical outlines labeling distal clavicle, AC joint, acromion, coracoid, glenoid, humeral head, and tuberosities",
+      "rationaleVisualCue": "Evaluate acute shoulder trauma X-rays for <mark>AC joint separation (distal clavicle superior step-off)</mark> vs. <mark>anterior glenohumeral dislocation</mark> (squared-off shoulder contour, axillary nerve check over deltoid).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 19246,
+      "sizeKB": 18.8,
+      "dimensions": {
+        "width": 432,
+        "height": 306
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:11.893Z"
+    },
+    {
       "id": "med-surg-skull-radiograph-frontal-sinus-orbital-margins",
       "key": "local:med-surg/skull-radiograph-frontal-sinus-orbital-margins.webp",
       "sourceType": "local-image",
@@ -6895,6 +8486,92 @@
       "updatedAt": "2026-12-18T22:06:48.780Z"
     },
     {
+      "id": "med-surg-spine-ct-cervical-thoracic-lumbar-sagittal",
+      "key": "local:med-surg/spine-ct-cervical-thoracic-lumbar-sagittal.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/spine-ct-cervical-thoracic-lumbar-sagittal.webp",
+      "url": "/clinical-lab/med-surg/spine-ct-cervical-thoracic-lumbar-sagittal.webp",
+      "title": "Spine CT Composite: Axial C/T/L Vertebrae & Sagittal C7–T7–L3 Alignment",
+      "subject": "Medical-Surgical Nursing & Spinal Trauma Diagnostics",
+      "clinicalFinding": "Composite CT panel comparing axial cervical (lateral mass), thoracic (rib articulation), and lumbar (broad body, facet joints) morphology beside a sagittal spine CT showing progressive caudal enlargement (C7 -> T7 -> L3).",
+      "altText": "Four-panel spine CT composite showing axial cervical, thoracic, and lumbar vertebrae alongside a sagittal view from C7 through L3",
+      "rationaleVisualCue": "Distinguish <mark>spinal shock (temporary flaccid paralysis + areflexia below lesion)</mark> from <mark>autonomic dysreflexia (T6 or above injury -> severe pounding HTN + bradycardia from full bladder/fecal impaction)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 55350,
+      "sizeKB": 54.1,
+      "dimensions": {
+        "width": 720,
+        "height": 1070
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:12.571Z"
+    },
+    {
+      "id": "med-surg-sternum-lateral-radiograph",
+      "key": "local:med-surg/sternum-lateral-radiograph.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/sternum-lateral-radiograph.webp",
+      "url": "/clinical-lab/med-surg/sternum-lateral-radiograph.webp",
+      "title": "Lateral Sternum Radiograph: Manubrium, Body & Xiphoid Alignment",
+      "subject": "Medical-Surgical Nursing & Thoracic Trauma Assessment",
+      "clinicalFinding": "True lateral chest radiograph isolating the anterior sternal cortex without vertebral superimposition, showing manubriosternal synchondrosis and sternal body.",
+      "altText": "Lateral chest radiograph focusing on the anterior sternum showing manubrium, sternal body, and cortical alignment",
+      "rationaleVisualCue": "Assess blunt chest trauma (steering-wheel impact / post-CPR) on lateral sternum films for <mark>sternal fracture</mark>, which alerts the nurse to monitor for <mark>myocardial contusion (dysrhythmias) or pericardial tamponade</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 30092,
+      "sizeKB": 29.4,
+      "dimensions": {
+        "width": 301,
+        "height": 500
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:08.084Z"
+    },
+    {
       "id": "med-surg-tangential-breast-ct-dosimetry",
       "key": "local:med-surg/tangential-breast-ct-dosimetry.webp",
       "sourceType": "local-image",
@@ -6979,6 +8656,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:37.025Z"
+    },
+    {
+      "id": "med-surg-thoracolumbar-spine-sagittal-ct-cord-sacrum",
+      "key": "local:med-surg/thoracolumbar-spine-sagittal-ct-cord-sacrum.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/thoracolumbar-spine-sagittal-ct-cord-sacrum.webp",
+      "url": "/clinical-lab/med-surg/thoracolumbar-spine-sagittal-ct-cord-sacrum.webp",
+      "title": "Sagittal Thoracolumbar Spine CT: Vertebral Bodies, Discs, L1, Spinal Cord & Sacrum",
+      "subject": "Medical-Surgical Nursing & Neuro-Orthopedic Imaging",
+      "clinicalFinding": "Labeled sagittal CT reconstruction spanning upper thoracic spine through sacrum, identifying thoracic vertebral bodies, intervertebral discs, L1 level, intervertebral foramina, spinal canal, spinous processes, and sacral canal.",
+      "altText": "Labeled sagittal thoracolumbar spine CT identifying vertebral bodies, intervertebral discs, L1, spinal cord canal, spinous processes, and sacral canal",
+      "rationaleVisualCue": "Maintain strict <mark>log-roll spine precautions with cervical collar/head stabilization</mark> until spinal CT rules out <mark>unstable vertebral burst fracture or cord compression</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 15446,
+      "sizeKB": 15.1,
+      "dimensions": {
+        "width": 640,
+        "height": 309
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T23:21:12.848Z"
     },
     {
       "id": "med-surg-total-hip-arthroplasty-right-radiograph",
