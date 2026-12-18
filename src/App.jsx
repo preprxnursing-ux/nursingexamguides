@@ -352,8 +352,11 @@ export default function App() {
           <div className="mint-footer-grid">
             <div>
               <div className="footer-brand-row">
-                <span className="brand-mark">NEG</span>
-                <strong style={{ fontSize: 16, color: '#0B2545' }}>NursingExamGuides.com</strong>
+                <img
+                  src="/logo-transparent.png"
+                  alt="NursingExamGuides.com Official Eagle Logo"
+                  className="footer-eagle-logo"
+                />
               </div>
               <p className="footer-summary">
                 Blended Nursing Study Guides and Post-Examination Analysis Review Sets built for PN, ADN/ASN, BSN, MSN/NP, ATI, HESI, and NCLEX sitting exams.

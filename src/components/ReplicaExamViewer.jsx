@@ -323,9 +323,16 @@ export default function ReplicaExamViewer({
               <h1 className="replica-school-title">{u.name}</h1>
               <p className="replica-school-sub">{u.header_subtitle} &bull; {u.exam_platform}</p>
             </div>
-            <span className="replica-doc-pill" style={{ background: u.accent_color }}>
-              {docMode === 'guide' ? 'Blended Master Study Guide' : `Post-Exam Set ${payload.setLetter} (${payload.totalQuestions} Qs • ${payload.sataCount} SATA)`}
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <img
+                src="/favicon.png"
+                alt="NursingExamGuides.com"
+                className="replica-header-eagle"
+              />
+              <span className="replica-doc-pill" style={{ background: u.accent_color }}>
+                {docMode === 'guide' ? 'Blended Master Study Guide' : `Post-Exam Set ${payload.setLetter} (${payload.totalQuestions} Qs • ${payload.sataCount} SATA)`}
+              </span>
+            </div>
           </div>
 
           {/* Candidate Metadata Strip */}
@@ -673,6 +680,7 @@ export default function ReplicaExamViewer({
           </div>
 
           <footer className="replica-watermark">
+            <img src="/logo-transparent.png" alt="NursingExamGuides.com" style={{ height: 34, width: 'auto', display: 'block', margin: '0 auto 6px' }} />
             {u.watermark_text} &bull; Official Institutional Sitting-Exam Replica Template &bull; Support: support@nursingexamguides.com &bull; Doc ID: {payload.candidateMeta.documentCode}
           </footer>
         </div>

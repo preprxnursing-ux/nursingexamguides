@@ -466,7 +466,10 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
           <h1 class="school-name">${u.name}</h1>
           <p class="school-sub">${u.header_subtitle} | ${u.exam_platform}</p>
         </div>
-        <span class="doc-badge">${type === 'guide' ? 'Master Study Guide' : `Post-Exam Set ${payload.setLetter}`}</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="https://nursingexamguides.com/favicon.png" alt="NursingExamGuides.com" style="height:36px;width:auto;filter:drop-shadow(0 0 2px rgba(255,255,255,0.5));" />
+          <span class="doc-badge">${type === 'guide' ? 'Master Study Guide' : `Post-Exam Set ${payload.setLetter}`}</span>
+        </div>
       </div>
     </header>
     <div class="candidate-strip">
@@ -484,6 +487,7 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
     </div>
     ${bodyHtml}
     <footer class="footer-watermark">
+      <img src="https://nursingexamguides.com/logo-transparent.png" alt="NursingExamGuides.com" style="height:32px;width:auto;display:block;margin:0 auto 6px;" />
       ${u.watermark_text} &bull; Official Institutional Replica Blueprint &bull; Support: support@nursingexamguides.com &bull; Doc ID: ${meta.documentCode}
     </footer>
   </div>

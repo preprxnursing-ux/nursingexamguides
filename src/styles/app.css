@@ -97,6 +97,38 @@ button {
   flex-shrink: 0;
 }
 
+.brand-eagle-img {
+  height: 46px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.mobile-eagle-img {
+  height: 34px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
+}
+
+.footer-eagle-logo {
+  height: 58px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.replica-header-eagle {
+  height: 38px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
+}
+
 .brand-mark {
   width: 38px;
   height: 38px;
