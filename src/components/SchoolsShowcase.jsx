@@ -7,8 +7,7 @@ const TRACK_FILTERS = ['ALL', 'PN', 'ADN', 'ASN', 'BSN', 'MSN/NP', 'National'];
 
 function useGridColumns() {
   const getCols = () => {
-    if (typeof window === 'undefined') return 3;
-    if (window.innerWidth >= 1024) return 3;
+    if (typeof window === 'undefined') return 2;
     if (window.innerWidth >= 640) return 2;
     return 1;
   };
