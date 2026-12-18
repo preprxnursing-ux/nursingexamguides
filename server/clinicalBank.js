@@ -1,5 +1,11 @@
-// Clinical Knowledge Bank for Blended Unit Master Study Guides
+// Clinical Knowledge Bank for Blended Unit Master Study Guides (Complete 53-Domain Coverage)
 // Zero AI disclaimers or filler. Pure clinical pathophysiology, hold limits, comparison matrices, and priority algorithms.
+import { GUIDES_FOUNDATIONS } from './guides/guideFoundations.js';
+import { GUIDES_MEDSURG } from './guides/guideMedSurg.js';
+import { GUIDES_PHARM } from './guides/guidePharm.js';
+import { GUIDES_OB_PEDS } from './guides/guideObPeds.js';
+import { GUIDES_MENTAL_GERO } from './guides/guideMentalGero.js';
+import { GUIDES_CRITICAL } from './guides/guideCritical.js';
 
 export const DOMAIN_GUIDES = {
   'nursing-process': {
@@ -374,55 +380,20 @@ export const DOMAIN_GUIDES = {
   }
 };
 
-// Map every topic_domain in seedData to one of the deep guide profiles (or enrich dynamically with unit title & tags)
-const DOMAIN_ALIAS = {
-  'vital-signs-assessment': 'nursing-process',
-  'mobility-skin': 'asepsis-infection',
-  'safety-restraints': 'leadership-predictor',
-  'med-admin-calc': 'fluid-electrolytes',
-  'oxygenation-airway': 'respiratory',
-  'elimination': 'fluid-electrolytes',
-  'foundations-final': 'nursing-process',
-  'perioperative': 'respiratory',
-  'hematology-immune': 'asepsis-infection',
-  'gi-hepatic': 'endocrine',
-  'renal': 'fluid-electrolytes',
-  'neuro-msk': 'cardiovascular',
-  'medsurg-final': 'cardiovascular',
-  'pharm-basics': 'nursing-process',
-  'pharm-ans': 'cardiovascular',
-  'pharm-cv': 'cardiovascular',
-  'pharm-resp-gi': 'respiratory',
-  'pharm-endocrine': 'endocrine',
-  'pharm-antiinfective': 'asepsis-infection',
-  'pharm-cns': 'mh-psychopharm',
-  'pharm-high-alert': 'crit-sepsis-burns',
-  'ob-antepartum': 'ob-bleeding-pih',
-  'ob-emergencies': 'ob-intrapartum',
-  'newborn': 'ob-postpartum',
-  'peds-growth': 'peds-resp-cardiac',
-  'peds-gi-renal-neuro': 'peds-resp-cardiac',
-  'ob-peds-final': 'ob-postpartum',
-  'mh-communication': 'mh-psychopharm',
-  'mh-mood': 'mh-psychopharm',
-  'mh-psychosis': 'mh-psychopharm',
-  'mh-anxiety-personality': 'mh-psychopharm',
-  'mh-substance': 'mh-psychopharm',
-  'geriatrics-cognition': 'mh-psychopharm',
-  'geriatrics-polypharm': 'leadership-predictor',
-  'crit-cardiac': 'cardiovascular',
-  'crit-hf-shock': 'cardiovascular',
-  'crit-resp-vent': 'respiratory',
-  'crit-endocrine': 'endocrine',
-  'crit-renal': 'fluid-electrolytes',
-  'crit-neuro': 'crit-sepsis-burns'
+export const ALL_DOMAIN_GUIDES = {
+  ...DOMAIN_GUIDES,
+  ...GUIDES_FOUNDATIONS,
+  ...GUIDES_MEDSURG,
+  ...GUIDES_PHARM,
+  ...GUIDES_OB_PEDS,
+  ...GUIDES_MENTAL_GERO,
+  ...GUIDES_CRITICAL
 };
 
 export function getGuideProfile(topicDomain, unitTitle, focusTags = []) {
-  const key = DOMAIN_GUIDES[topicDomain] ? topicDomain : (DOMAIN_ALIAS[topicDomain] || 'nursing-process');
-  const base = DOMAIN_GUIDES[key];
+  const base = ALL_DOMAIN_GUIDES[topicDomain] || ALL_DOMAIN_GUIDES['nursing-process'];
   return {
-    unitFocusHeader: `${unitTitle} — High-Yield Clinical Blueprint (${focusTags.join(' • ')})`,
+    unitFocusHeader: `${unitTitle} — Strategic Proctored Unit Blueprint (${focusTags.join(' • ')})`,
     ...base
   };
 }

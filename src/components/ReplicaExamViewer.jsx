@@ -571,8 +571,8 @@ export default function ReplicaExamViewer({
                       <tbody>
                         {payload.sections.holdLimits.map((row, idx) => (
                           <tr key={idx}>
-                            <td><strong>{row.drug}</strong></td>
-                            <td>{row.className}</td>
+                            <td><strong dangerouslySetInnerHTML={{ __html: row.drug }} /></td>
+                            <td dangerouslySetInnerHTML={{ __html: row.className }} />
                             <td dangerouslySetInnerHTML={{ __html: row.holdLimit }} />
                             <td dangerouslySetInnerHTML={{ __html: row.rescue }} />
                             <td dangerouslySetInnerHTML={{ __html: row.cue }} />
@@ -584,15 +584,17 @@ export default function ReplicaExamViewer({
                 </section>
 
                 <section className="replica-guide-card">
-                  <h2 className="guide-section-title" style={{ color: u.primary_color }}>
-                    III. {payload.sections.comparisonMatrix.title}
-                  </h2>
+                  <h2
+                    className="guide-section-title"
+                    style={{ color: u.primary_color }}
+                    dangerouslySetInnerHTML={{ __html: `III. ${payload.sections.comparisonMatrix.title}` }}
+                  />
                   <div className="table-scroll">
                     <table className="clinical-table">
                       <thead>
                         <tr style={{ background: u.surface_color, color: u.primary_color }}>
                           {payload.sections.comparisonMatrix.headers.map((h, i) => (
-                            <th key={i}>{h}</th>
+                            <th key={i} dangerouslySetInnerHTML={{ __html: h }} />
                           ))}
                         </tr>
                       </thead>
