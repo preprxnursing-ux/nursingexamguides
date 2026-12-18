@@ -1,5 +1,21 @@
 import React from 'react';
 
+const OFFICIAL_LOGOS = {
+  galen: { src: '/logos/galen.svg', darkPlate: true },
+  chamberlain: { src: '/logos/chamberlain.svg', darkPlate: false },
+  herzing: { src: '/logos/herzing.svg', darkPlate: false },
+  hondros: { src: '/logos/hondros.svg', darkPlate: false },
+  nightingale: { src: '/logos/nightingale.png', darkPlate: false },
+  westcoast: { src: '/logos/westcoast.svg', darkPlate: false },
+  rasmussen: { src: '/logos/rasmussen.svg', darkPlate: true },
+  jersey: { src: '/logos/jersey.png', darkPlate: false },
+  ecpi: { src: '/logos/ecpi.svg', darkPlate: false },
+  south: { src: '/logos/south.svg', darkPlate: true },
+  arizona: { src: '/logos/arizona.svg', darkPlate: false },
+  purdue: { src: '/logos/purdue.svg', darkPlate: true },
+  national: { src: '/logos/national.svg', darkPlate: false }
+};
+
 const MONOGRAMS = {
   galen: 'GCN',
   chamberlain: 'CU',
@@ -16,10 +32,32 @@ const MONOGRAMS = {
   national: 'NGN'
 };
 
-export default function SchoolCrest({ university, size = 44 }) {
-  const code = MONOGRAMS[university.id] || university.short_name.slice(0, 3).toUpperCase();
+export default function SchoolCrest({ university, size = 44, variant = 'plate' }) {
+  const logoMeta = OFFICIAL_LOGOS[university.id];
   const primary = university.primary_color || '#0B2545';
   const accent = university.accent_color || '#C59B27';
+
+  if (logoMeta) {
+    const isCompact = variant === 'compact-plate';
+    return (
+      <div
+        className={`school-real-logo-plate ${isCompact ? 'is-compact' : ''} ${logoMeta.darkPlate ? 'is-dark-plate' : 'is-light-plate'}`}
+        style={{
+          background: logoMeta.darkPlate ? primary : '#FFFFFF',
+          borderColor: logoMeta.darkPlate ? 'rgba(255, 255, 255, 0.22)' : 'var(--border-subtle)'
+        }}
+      >
+        <img
+          src={logoMeta.src}
+          alt={`${university.name} Official Logo`}
+          className="school-real-logo-img"
+          loading="lazy"
+        />
+      </div>
+    );
+  }
+
+  const code = MONOGRAMS[university.id] || university.short_name.slice(0, 3).toUpperCase();
 
   return (
     <svg

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import CascadingSelector from './CascadingSelector.jsx';
+import SchoolCrest from './SchoolCrest.jsx';
 
 export default function CatalogPage({
   universities,
@@ -91,6 +92,9 @@ export default function CatalogPage({
 
               <div className="uni-card-body">
                 <div>
+                  <div style={{ marginBottom: 12 }}>
+                    <SchoolCrest university={uni} variant="plate" />
+                  </div>
                   <div style={{ fontWeight: 600, color: '#334155', marginBottom: 10 }}>
                     {uni.exam_platform}
                   </div>

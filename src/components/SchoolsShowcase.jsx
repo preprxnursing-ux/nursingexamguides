@@ -213,14 +213,12 @@ export default function SchoolsShowcase({
                         aria-expanded={isOpen}
                       >
                         <div className="school-card-accent-bar" />
-                        <div className="school-card-head">
-                          <SchoolCrest university={uni} size={46} />
-                          <div className="school-card-title-wrap">
-                            <span className="school-card-meta">
-                              {uni.course_count} Courses &bull; {uni.unit_count} Unit Modules
-                            </span>
-                            <h3 className="school-card-title">{uni.name}</h3>
-                          </div>
+                        <SchoolCrest university={uni} variant="plate" />
+                        <div className="school-card-title-wrap">
+                          <span className="school-card-meta">
+                            {uni.course_count} Courses &bull; {uni.unit_count} Unit Modules
+                          </span>
+                          <h3 className="school-card-title">{uni.name}</h3>
                         </div>
 
                         <p className="school-card-platform">{uni.exam_platform}</p>
@@ -258,8 +256,8 @@ export default function SchoolsShowcase({
                         background: `linear-gradient(120deg, ${activeInRow.primary_color}, ${activeInRow.secondary_color})`
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                        <SchoolCrest university={activeInRow} size={42} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+                        <SchoolCrest university={activeInRow} variant="compact-plate" />
                         <div>
                           <div style={{ fontSize: 11.5, opacity: 0.9, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                             {activeInRow.category} Course &amp; Unit Explorer
