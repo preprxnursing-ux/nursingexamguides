@@ -144,19 +144,14 @@ export default function App() {
             <div className="container">
               <div className="hero-header">
                 <span className="hero-eyebrow">
-                  <ShieldCheck size={14} /> U.S. Nursing School Replica Sitting Exams &amp; Study Guides
+                  <ShieldCheck size={14} /> Tailored to U.S. Nursing Proctored Sitting Exams
                 </span>
                 <h1 className="hero-title">
                   Train Inside Your Exact University&apos;s Sitting-Exam Blueprint Before Test Day.
                 </h1>
                 <p className="hero-lead">
-                  Blended Unit Master Study Guides and 7 Post-Examination Analysis Review Sets (Sets A–G, 25 questions &amp; 5–6 SATA items per set) styled inside authentic school-specific proctored exam templates.
+                  Pick your school, course, and upcoming unit exam to unlock tailored study guides and practice sets. Every guide and question mirrors your proctored exam format with step-by-step clinical rationales.
                 </p>
-                <div className="hero-stats-inline">
-                  <span><strong>{healthStats?.universities || 13}</strong> Nursing Universities &amp; Exam Boards</span>
-                  <span><strong>{healthStats?.courses || 63}</strong> PN, ADN, BSN &amp; MSN/NP Courses</span>
-                  <span><strong>{healthStats?.units || 510}</strong> Granular Unit Exam Modules</span>
-                </div>
               </div>
 
               {/* 3-Step Cascading Dropdown Selector Right in the Hero */}
@@ -171,15 +166,31 @@ export default function App() {
                 onAddToCart={handleAddToCart}
                 onLaunchReplica={handleLaunchReplica}
               />
+
+              {/* Slim Aligned Trust Strip */}
+              <div className="trust-strip">
+                <div className="trust-item">
+                  <strong>{healthStats?.universities || 13}</strong>
+                  <span>Universities &amp; Exam Boards</span>
+                </div>
+                <div className="trust-item">
+                  <strong>{healthStats?.courses || 63}+</strong>
+                  <span>PN, ADN, BSN &amp; MSN/NP Courses</span>
+                </div>
+                <div className="trust-item">
+                  <strong>{healthStats?.units || 510}+</strong>
+                  <span>Granular Unit Exam Modules</span>
+                </div>
+              </div>
             </div>
           </section>
 
-          {/* School-Specific Replica Exam Showcase */}
+          {/* School-Specific Exam Blueprints Showcase */}
           <section className="container page-section">
             <div className="section-heading">
               <div>
-                <h2>School-Specific Replica Exam Templates</h2>
-                <p>Each study guide and practice set renders in an authentic institutional template with yellow-highlighted clinical cues and zero disclaimers.</p>
+                <h2>School-Specific Sitting-Exam Templates</h2>
+                <p>Every study guide and practice set mirrors your university&apos;s exam format with yellow-highlighted lab values, vital signs, and medication hold parameters.</p>
               </div>
               <button className="btn-secondary" onClick={() => setActiveTab('catalog')}>
                 Browse All {universities.length} Institutions <ArrowRight size={14} />
@@ -196,6 +207,9 @@ export default function App() {
                       borderBottom: `4px solid ${uni.accent_color}`
                     }}
                   >
+                    <div style={{ fontSize: 11, opacity: 0.88, marginBottom: 4 }}>
+                      {uni.course_count} Courses &bull; {uni.unit_count} Unit Modules
+                    </div>
                     <h3 style={{ margin: 0, fontSize: 17 }}>{uni.name}</h3>
                   </div>
                   <div className="uni-card-body">
@@ -210,7 +224,7 @@ export default function App() {
                       style={{ width: '100%', background: uni.primary_color }}
                       onClick={() => handleQuickSchoolReplica(uni.id)}
                     >
-                      Launch {uni.short_name} Replica
+                      Preview {uni.short_name} Exam
                     </button>
                   </div>
                 </div>
@@ -243,18 +257,48 @@ export default function App() {
                   <span className="product-pill"><Layers size={12} /> Sets A–G (175 Qs / Unit)</span>
                   <h3 className="product-title">4-Part Post-Examination Distractor Audit Box</h3>
                   <p className="product-desc">
-                    Every question includes Correct Answer, Why This Comes First, Option-by-Option Distractor Trap Analysis, and a concise Unit Mastery Rule.
+                    Every question includes the Correct Answer, Why This Comes First, Option-by-Option Distractor Trap Analysis, and a concise Unit Mastery Rule.
                   </p>
                 </div>
               </div>
 
               <div className="product-card">
                 <div>
-                  <span className="product-pill"><Award size={12} /> Print-Perfect PDF Export</span>
-                  <h3 className="product-title">Clean Page Breaks Without Mid-Question Splits</h3>
+                  <span className="product-pill"><Award size={12} /> Clean, Print-Ready PDFs</span>
+                  <h3 className="product-title">Clean, Print-Ready PDFs</h3>
                   <p className="product-desc">
-                    Print to PDF or download standalone replica HTML directly from the Exam Engine with strict card integrity and zero filler.
+                    Formatted so questions and rationales never split awkwardly across pages—ready to print or save as standalone study packets.
                   </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 3-Step How It Works Strip */}
+          <section className="container page-section" style={{ paddingTop: 12 }}>
+            <div className="how-it-works-panel">
+              <div className="section-heading" style={{ marginBottom: 22 }}>
+                <div>
+                  <h2>How It Works</h2>
+                  <p>Go from your syllabus unit to proctored-exam readiness in three steps.</p>
+                </div>
+              </div>
+
+              <div className="how-grid">
+                <div className="how-step">
+                  <span className="how-num">1</span>
+                  <h3>Pick Your Exam</h3>
+                  <p>Select your university, course code, and unit module in the 3-step selector to unlock your exact exam shelf.</p>
+                </div>
+                <div className="how-step">
+                  <span className="how-num">2</span>
+                  <h3>Study &amp; Practice</h3>
+                  <p>Review the Blended Master Study Guide and test yourself across 25-question Sets A–G with SATA items.</p>
+                </div>
+                <div className="how-step">
+                  <span className="how-num">3</span>
+                  <h3>Master Every Distractor</h3>
+                  <p>Audit why every wrong option is unsafe or premature, then export clean, print-ready PDFs for final review.</p>
                 </div>
               </div>
             </div>
@@ -306,13 +350,20 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="no-print" style={{ background: '#071930', color: '#cbd5e1', padding: '32px 0', marginTop: 32 }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, fontSize: 13.5 }}>
+      <footer className="no-print" style={{ background: '#071930', color: '#cbd5e1', padding: '32px 0', marginTop: 40 }}>
+        <div className="container footer-inner">
           <div>
             <strong style={{ color: '#fff' }}>NursingExamGuides.com</strong> &mdash; Blended Nursing Study Guides &amp; Post-Examination Analysis Review Sets
           </div>
-          <div>
-            Support: <strong style={{ color: '#fde68a' }}>support@nursingexamguides.com</strong> &bull; Promo Codes: <strong>NCLEX15</strong> &bull; <strong>BUNDLE20</strong>
+          <div className="footer-right">
+            <span>Support: <strong style={{ color: '#fde68a' }}>support@nursingexamguides.com</strong></span>
+            <button
+              type="button"
+              className="footer-admin-link"
+              onClick={() => { setActiveTab('admin'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            >
+              Curriculum Admin
+            </button>
           </div>
         </div>
       </footer>

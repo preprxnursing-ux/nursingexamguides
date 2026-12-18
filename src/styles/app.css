@@ -53,10 +53,30 @@ button {
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 
-/* ==================== CLEAN SINGLE-ROW NAVBAR ==================== */
+/* ==================== TOP PROMO BAR & NAVBAR ==================== */
+.top-promo-bar {
+  background: #071930;
+  color: #e2e8f0;
+  font-size: 12.5px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.top-promo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.top-promo-bar strong {
+  color: #fde68a;
+}
+
 .navbar {
   position: sticky;
   top: 0;
@@ -345,6 +365,14 @@ button {
   color: #075985;
   white-space: nowrap;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.step-badge-active {
+  background: #dcfce7;
+  color: #166534;
 }
 
 .step-badge.locked {
@@ -1067,12 +1095,122 @@ button {
   color: var(--ink-secondary);
 }
 
-/* ==================== RESPONSIVE BREAKPOINTS ==================== */
-@media (max-width: 960px) {
-  .container {
-    padding: 0 16px;
-  }
+/* ==================== TRUST STRIP, HOW IT WORKS & FOOTER ==================== */
+.trust-strip {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 16px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
 
+.trust-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.trust-item strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.trust-item span {
+  font-size: 13.5px;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.how-it-works-panel {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.how-step {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.how-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--brand-navy);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13.5px;
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+
+.how-step h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--brand-navy);
+}
+
+.how-step p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13.5px;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-admin-link {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 12.5px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.footer-admin-link:hover {
+  color: #ffffff;
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 1023px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 960px) {
   .nav-links {
     display: none;
   }
@@ -1086,33 +1224,41 @@ button {
   }
 
   .hero-section {
-    padding: 36px 0 44px;
+    padding: 40px 0 48px;
   }
 
-  .selector-panel {
-    padding: 20px 16px;
+  .selector-panel,
+  .how-it-works-panel {
+    padding: 22px 18px;
   }
 
   .dropdown-grid,
   .shelf-grid,
-  .candidate-strip {
+  .candidate-strip,
+  .trust-strip,
+  .how-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .trust-item {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
   .page-section {
-    padding: 36px 0;
+    padding: 40px 0;
   }
 
   .replica-banner,
   .replica-body,
   .candidate-strip {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .replica-guide-card,
   .replica-question-card {
-    padding: 16px;
+    padding: 18px;
   }
 
   .btn-row {
@@ -1124,10 +1270,18 @@ button {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 639px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .top-promo-bar {
+    font-size: 11.5px;
+  }
+
   .navbar-inner {
     gap: 8px;
-    height: 62px;
+    height: 64px;
   }
   .brand-logo {
     flex: 1 1 auto;

@@ -110,8 +110,8 @@ export default function CascadingSelector({
         {/* Dropdown 1 */}
         <div className="dropdown-step active-step">
           <div className="step-label">
-            <span>Step 1 &bull; University / Exam Board</span>
-            <span className="step-badge"><Unlock size={10} /> Active</span>
+            <span>Step 1 &bull; University / Board</span>
+            <span className="step-badge step-badge-active"><CheckCircle2 size={11} /> Ready</span>
           </div>
           <select
             aria-label="Select Your University or Exam Board"
@@ -123,7 +123,7 @@ export default function CascadingSelector({
               setSelectedUnitId('');
             }}
           >
-            <option value="">— Select University / Exam Board —</option>
+            <option value="">Select University or Board</option>
             {universities.map((uni) => (
               <option key={uni.id} value={uni.id}>
                 {uni.name} ({uni.tracks.join(' / ')})
@@ -131,14 +131,14 @@ export default function CascadingSelector({
             ))}
           </select>
           <div className="step-hint">
-            12 U.S. Nursing Universities + ATI / HESI / NCLEX Boards
+            12 U.S. Nursing Universities + ATI / HESI / NCLEX
           </div>
         </div>
 
         {/* Dropdown 2 */}
         <div className={`dropdown-step ${selectedUniId ? 'active-step' : 'locked-step'}`}>
           <div className="step-label">
-            <span>Step 2 &bull; Program Track &amp; Course</span>
+            <span>Step 2 &bull; Program &amp; Course</span>
             <span className={`step-badge ${selectedUniId ? '' : 'locked'}`}>
               {selectedUniId ? <Unlock size={10} /> : <Lock size={10} />} {selectedUniId ? `${courses.length} Courses` : 'Locked'}
             </span>
@@ -155,10 +155,10 @@ export default function CascadingSelector({
           >
             <option value="">
               {!selectedUniId
-                ? 'Select Step 1 University first...'
+                ? 'Choose Step 1 first'
                 : loadingCourses
                   ? 'Loading courses...'
-                  : '— Select Course Code & Track —'}
+                  : 'Select Course & Track'}
             </option>
             {courses.map((course) => (
               <option key={course.id} value={course.id}>
@@ -167,14 +167,14 @@ export default function CascadingSelector({
             ))}
           </select>
           <div className="step-hint">
-            Displays all PN, ADN/ASN, BSN &amp; MSN/NP sitting-exam courses
+            PN, ADN/ASN, BSN &amp; MSN/NP sitting-exam courses
           </div>
         </div>
 
         {/* Dropdown 3 */}
         <div className={`dropdown-step ${selectedCourseId ? 'active-step' : 'locked-step'}`}>
           <div className="step-label">
-            <span>Step 3 &bull; Course Unit / Exam Module</span>
+            <span>Step 3 &bull; Unit / Exam Module</span>
             <span className={`step-badge ${selectedCourseId ? '' : 'locked'}`}>
               {selectedCourseId ? <Unlock size={10} /> : <Lock size={10} />} {selectedCourseId ? `${units.length} Units` : 'Locked'}
             </span>
@@ -188,10 +188,10 @@ export default function CascadingSelector({
           >
             <option value="">
               {!selectedCourseId
-                ? 'Select Step 2 Course first...'
+                ? 'Choose Step 2 first'
                 : loadingUnits
                   ? 'Loading exam modules...'
-                  : '— Select Unit / Exam Module —'}
+                  : 'Select Unit or Exam'}
             </option>
             {units.map((unit) => (
               <option key={unit.id} value={unit.id}>
@@ -200,7 +200,7 @@ export default function CascadingSelector({
             ))}
           </select>
           <div className="step-hint">
-            Units 1–10, Exam Blueprints &amp; Cumulative Predictor Finals
+            Weekly units, midterms &amp; cumulative predictor finals
           </div>
         </div>
       </div>
