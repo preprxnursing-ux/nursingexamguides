@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T22:31:02.354Z",
+  "syncedAt": "2026-12-18T22:34:35.850Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 121,
+  "totalAssets": 127,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -3197,6 +3197,92 @@
       "updatedAt": "2026-12-18T21:51:40.583Z"
     },
     {
+      "id": "fundamentals-wounds-osl-whole-body-dosimeter-badge",
+      "key": "local:fundamentals-wounds/osl-whole-body-dosimeter-badge.webp",
+      "sourceType": "local-image",
+      "folder": "fundamentals-wounds",
+      "file": "fundamentals-wounds/osl-whole-body-dosimeter-badge.webp",
+      "url": "/clinical-lab/fundamentals-wounds/osl-whole-body-dosimeter-badge.webp",
+      "title": "Whole-Body Personnel Radiation Dosimeter Badge (OSL/Film Monitoring)",
+      "subject": "Fundamentals of Nursing & Occupational Radiation Safety",
+      "clinicalFinding": "Whole-body personnel dosimeter badge displaying luminescent filter window, metallic attenuation dome, barcode tracking, and collar/chest clip housing used to log cumulative occupational dose equivalent (mSv/rem).",
+      "altText": "Close-up photograph of a whole-body personnel radiation dosimetry badge showing the filter window, dome attenuator, and clip housing",
+      "rationaleVisualCue": "Wear the <mark>whole-body dosimeter badge at collar/chest level outside any lead apron</mark> (or waist under apron per policy), <mark>never share badges between staff</mark>, and store away from radiation sources after shifts.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 30846,
+      "sizeKB": 30.1,
+      "dimensions": {
+        "width": 828,
+        "height": 708
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:34:34.294Z"
+    },
+    {
+      "id": "fundamentals-wounds-radiation-safety-time-distance-shielding",
+      "key": "local:fundamentals-wounds/radiation-safety-time-distance-shielding.webp",
+      "sourceType": "local-image",
+      "folder": "fundamentals-wounds",
+      "file": "fundamentals-wounds/radiation-safety-time-distance-shielding.webp",
+      "url": "/clinical-lab/fundamentals-wounds/radiation-safety-time-distance-shielding.webp",
+      "title": "ALARA Radiation Protection Triad: Time, Distance & Shielding",
+      "subject": "Fundamentals of Nursing & Radiation Safety Precautions",
+      "clinicalFinding": "Three-panel ALARA schematic illustrating reduced occupational and visitor exposure by minimizing bedside time, maximizing distance from the radioactive source, and interposing structural shielding.",
+      "altText": "Three-panel diagram illustrating Time (hourglass), Distance (moving away from source), and Shielding (standing behind protective barrier) principles of radiation protection",
+      "rationaleVisualCue": "Apply <mark>Time (limit direct care at bedside, cluster interventions)</mark>, <mark>Distance (stay ≥6 feet or behind door for internal brachytherapy)</mark>, and <mark>Shielding (lead apron / portable lead barrier)</mark> to enforce ALARA precautions.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 87852,
+      "sizeKB": 85.8,
+      "dimensions": {
+        "width": 1400,
+        "height": 559
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:34:32.248Z"
+    },
+    {
       "id": "fundamentals-wounds-supine-vs-prone-positioning",
       "key": "local:fundamentals-wounds/supine-vs-prone-positioning.webp",
       "sourceType": "local-image",
@@ -3928,6 +4014,49 @@
       "updatedAt": "2026-12-18T21:51:38.880Z"
     },
     {
+      "id": "med-surg-ct-suite-shielded-control-window",
+      "key": "local:med-surg/ct-suite-shielded-control-window.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/ct-suite-shielded-control-window.webp",
+      "url": "/clinical-lab/med-surg/ct-suite-shielded-control-window.webp",
+      "title": "CT Suite Leaded Observation Window & Exterior Operator Control Console",
+      "subject": "Medical-Surgical Nursing & Diagnostic Imaging Safety",
+      "clinicalFinding": "Clinical CT imaging bay viewed from behind the leaded glass control barrier, showing gantry, patient table, ceiling IV contrast injector, emergency stop control, and visual/aural monitoring console.",
+      "altText": "CT scanner room seen through a leaded observation window behind the dual-monitor operator control desk",
+      "rationaleVisualCue": "Maintain <mark>continuous visual and voice communication through the leaded control window</mark> while monitoring for <mark>IV iodinated contrast extravasation or anaphylaxis</mark> from outside the controlled radiation zone.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 74248,
+      "sizeKB": 72.5,
+      "dimensions": {
+        "width": 1400,
+        "height": 448
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:34:34.201Z"
+    },
+    {
       "id": "med-surg-cystogram-contrast-bladder-radiograph",
       "key": "local:med-surg/cystogram-contrast-bladder-radiograph.webp",
       "sourceType": "local-image",
@@ -4012,6 +4141,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:06:52.738Z"
+    },
+    {
+      "id": "med-surg-inverse-square-law-beam-divergence",
+      "key": "local:med-surg/inverse-square-law-beam-divergence.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/inverse-square-law-beam-divergence.webp",
+      "url": "/clinical-lab/med-surg/inverse-square-law-beam-divergence.webp",
+      "title": "Inverse Square Law Beam Divergence & Exposure Drop-Off (1/d²)",
+      "subject": "Medical-Surgical Nursing, Oncology & Radiation Biophysics",
+      "clinicalFinding": "Geometric divergence diagram demonstrating how doubling distance (1 → 2) spreads the photon beam over 4× the area (Exposure = 1/4) and tripling distance (1 → 3) spreads it over 9× the area (Exposure = 1/9).",
+      "altText": "Diagram showing radiation beam spreading from source across distances 1, 2, and 3 with areas 1, 4, and 9 and exposure dropping to 1, 1/4, and 1/9",
+      "rationaleVisualCue": "Because radiation intensity falls off as <mark>1/d² (doubling distance reduces exposure to 25%)</mark>, stepping just a few feet farther from an unshielded <mark>intracavitary brachytherapy client</mark> dramatically lowers staff dose.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 172220,
+      "sizeKB": 168.2,
+      "dimensions": {
+        "width": 978,
+        "height": 946
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:34:33.232Z"
+    },
+    {
+      "id": "med-surg-inverse-square-law-formula",
+      "key": "local:med-surg/inverse-square-law-formula.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/inverse-square-law-formula.webp",
+      "url": "/clinical-lab/med-surg/inverse-square-law-formula.webp",
+      "title": "Inverse Square Law Equation Card (I₁ / I₂ = d₂² / d₁²)",
+      "subject": "Medical-Surgical Nursing, Oncology & Radiation Biophysics",
+      "clinicalFinding": "Formula reference showing I1/I2 = (d2)^2 / (d1)^2 relating initial and final radiation intensities to initial and final distances from a point source.",
+      "altText": "Formula box presenting the Inverse Square Law equation I1 divided by I2 equals d2 squared divided by d1 squared",
+      "rationaleVisualCue": "Use <mark>I₁ / I₂ = (d₂)² / (d₁)²</mark> to verify exposure changes when shifting distance from a radiation source (e.g., <mark>2× distance = 1/4 intensity; 0.5× distance = 4× intensity</mark>).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 39582,
+      "sizeKB": 38.7,
+      "dimensions": {
+        "width": 481,
+        "height": 293
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:34:33.524Z"
     },
     {
       "id": "med-surg-kub-plain-abdominal-radiograph",
@@ -4313,6 +4528,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:19:31.201Z"
+    },
+    {
+      "id": "med-surg-linac-shielded-bunker-floorplan",
+      "key": "local:med-surg/linac-shielded-bunker-floorplan.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/linac-shielded-bunker-floorplan.webp",
+      "url": "/clinical-lab/med-surg/linac-shielded-bunker-floorplan.webp",
+      "title": "Linear Accelerator (Linac) Shielded Vault Floorplan & Maze Design",
+      "subject": "Medical-Surgical Nursing, Oncology & Radiation Safety Engineering",
+      "clinicalFinding": "Architectural floorplan of a megavoltage Linac radiotherapy vault illustrating 1–2 meter concrete primary/secondary barriers, entrance maze, warning lights, emergency off switches, and external operator console.",
+      "altText": "Floorplan of a concrete-shielded Linear Accelerator treatment room showing maze entrance, treatment table, and exterior operator console",
+      "rationaleVisualCue": "Confirm the <mark>maze door interlock is closed and operator is at the exterior shielded console</mark> before beam-on; during external beam teletherapy (EBRT), <mark>no radioactivity remains in the room or client after beam-off</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 151422,
+      "sizeKB": 147.9,
+      "dimensions": {
+        "width": 728,
+        "height": 546
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:34:34.033Z"
     },
     {
       "id": "med-surg-radiation-therapy-ap-supine-setup",
