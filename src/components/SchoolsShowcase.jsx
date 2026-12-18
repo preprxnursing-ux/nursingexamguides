@@ -211,28 +211,31 @@ export default function SchoolsShowcase({
                         onClick={() => onSelectUniversity(isOpen ? '' : uni.id)}
                         aria-expanded={isOpen}
                       >
-                        <div className="school-card-accent-bar" />
-                        <SchoolCrest university={uni} variant="plate" />
-                        <div className="school-card-title-wrap">
-                          <span className="school-card-meta">
-                            {uni.course_count} Courses &bull; {uni.unit_count} Unit Modules
-                          </span>
-                          <h3 className="school-card-title">{uni.name}</h3>
-                        </div>
-
-                        <p className="school-card-platform">{uni.exam_platform}</p>
-
-                        <div className="school-card-tracks">
-                          {uni.tracks.map((tr) => (
-                            <span key={tr} className="school-track-chip">
-                              {tr}
+                        <div className="school-card-top-banner">
+                          <SchoolCrest university={uni} variant="plate" />
+                          <div className="school-card-title-wrap">
+                            <span className="school-card-meta">
+                              {uni.course_count} Courses &bull; {uni.unit_count} Unit Modules
                             </span>
-                          ))}
+                            <h3 className="school-card-title">{uni.name}</h3>
+                          </div>
                         </div>
 
-                        <div className="school-hover-prompt">
-                          <span>{isOpen ? 'Hide course catalog' : 'Click to browse courses & units'}</span>
-                          <ChevronDown size={15} className={`prompt-chevron ${isOpen ? 'rotated' : ''}`} />
+                        <div className="school-card-lower">
+                          <p className="school-card-platform">{uni.exam_platform}</p>
+
+                          <div className="school-card-tracks">
+                            {uni.tracks.map((tr) => (
+                              <span key={tr} className="school-track-chip">
+                                {tr}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="school-hover-prompt">
+                            <span>{isOpen ? 'Hide course catalog' : 'Click to browse courses & units'}</span>
+                            <ChevronDown size={15} className={`prompt-chevron ${isOpen ? 'rotated' : ''}`} />
+                          </div>
                         </div>
                       </button>
                     );

@@ -78,15 +78,22 @@ export default function CatalogPage({
 
         <div className="uni-grid">
           {filteredUniversities.map((uni) => (
-            <div key={uni.id} className="uni-card">
+            <div
+              key={uni.id}
+              className="uni-card"
+              style={{
+                borderColor: uni.primary_color,
+                background: `linear-gradient(180deg, #FFFFFF 45%, ${uni.surface_color} 100%)`
+              }}
+            >
               <div
                 className="uni-card-top"
                 style={{
-                  background: uni.primary_color,
+                  background: `linear-gradient(135deg, ${uni.primary_color}, ${uni.secondary_color})`,
                   borderBottom: `4px solid ${uni.accent_color}`
                 }}
               >
-                <div style={{ fontSize: 11, opacity: 0.85, textTransform: 'uppercase' }}>{uni.category}</div>
+                <div style={{ fontSize: 11, opacity: 0.92, textTransform: 'uppercase', fontWeight: 700 }}>{uni.category}</div>
                 <h3 style={{ margin: '3px 0 0', fontSize: 17 }}>{uni.name}</h3>
               </div>
 
