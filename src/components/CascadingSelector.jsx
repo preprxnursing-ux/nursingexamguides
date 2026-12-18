@@ -185,7 +185,7 @@ export default function CascadingSelector({
 
         <div className="selector-tab-band">
           <div className="selector-cap-medallion" aria-hidden="true">
-            <GraduationCap size={26} strokeWidth={2.1} />
+            <GraduationCap size={20} strokeWidth={2.1} />
           </div>
           <h2 className="selector-title-3d">{title}</h2>
         </div>
@@ -213,10 +213,10 @@ export default function CascadingSelector({
             <div className="step-card-head-3d">
               <div className="step-head-left">
                 <span className="step-num-gold">1</span>
-                <span className="step-head-title">STEP 1 - UNIVERSITY / BOARD</span>
+                <span className="step-head-title">STEP 1 - UNIVERSITY</span>
               </div>
               <span className="step-pill-3d is-ready">
-                <Check size={12} strokeWidth={3} /> READY
+                <Check size={11} strokeWidth={3} /> READY
               </span>
             </div>
 
@@ -241,9 +241,9 @@ export default function CascadingSelector({
                 </select>
               </div>
               <div className="step-footer-3d">
-                <Landmark size={20} strokeWidth={1.9} className="step-footer-icon" />
+                <Landmark size={17} strokeWidth={1.9} className="step-footer-icon" />
                 <span className="step-footer-sep" aria-hidden="true" />
-                <span>12 U.S. Nursing Universities &amp; ATI / HESI / NCLEX</span>
+                <span>13 nursing schools &amp; exam boards</span>
               </div>
             </div>
           </div>
@@ -253,10 +253,10 @@ export default function CascadingSelector({
             <div className="step-card-head-3d">
               <div className="step-head-left">
                 <span className="step-num-gold">2</span>
-                <span className="step-head-title">STEP 2 - PROGRAM &amp; COURSE</span>
+                <span className="step-head-title">STEP 2 - COURSE</span>
               </div>
               <span className={`step-pill-3d ${selectedUniId ? 'is-ready' : 'is-locked'}`}>
-                {selectedUniId ? <Check size={12} strokeWidth={3} /> : <Lock size={11} strokeWidth={2.4} />}
+                {selectedUniId ? <Check size={11} strokeWidth={3} /> : <Lock size={10} strokeWidth={2.4} />}
                 {selectedUniId ? `${courses.length} READY` : 'LOCKED'}
               </span>
             </div>
@@ -288,9 +288,9 @@ export default function CascadingSelector({
                 </select>
               </div>
               <div className="step-footer-3d">
-                <BookOpen size={20} strokeWidth={1.9} className="step-footer-icon" />
+                <BookOpen size={17} strokeWidth={1.9} className="step-footer-icon" />
                 <span className="step-footer-sep" aria-hidden="true" />
-                <span>PN, ADN/ASN, BSN &amp; MSN/NP sitting-exam courses</span>
+                <span>PN, ADN/ASN, BSN &amp; MSN/NP courses</span>
               </div>
             </div>
           </div>
@@ -300,10 +300,10 @@ export default function CascadingSelector({
             <div className="step-card-head-3d">
               <div className="step-head-left">
                 <span className="step-num-gold">3</span>
-                <span className="step-head-title">STEP 3 - UNIT / EXAM MODULE</span>
+                <span className="step-head-title">STEP 3 - UNIT EXAM</span>
               </div>
               <span className={`step-pill-3d ${selectedCourseId ? 'is-ready' : 'is-locked'}`}>
-                {selectedCourseId ? <Check size={12} strokeWidth={3} /> : <Lock size={11} strokeWidth={2.4} />}
+                {selectedCourseId ? <Check size={11} strokeWidth={3} /> : <Lock size={10} strokeWidth={2.4} />}
                 {selectedCourseId ? `${units.length} READY` : 'LOCKED'}
               </span>
             </div>
@@ -332,9 +332,9 @@ export default function CascadingSelector({
                 </select>
               </div>
               <div className="step-footer-3d">
-                <ClipboardCheck size={20} strokeWidth={1.9} className="step-footer-icon" />
+                <ClipboardCheck size={17} strokeWidth={1.9} className="step-footer-icon" />
                 <span className="step-footer-sep" aria-hidden="true" />
-                <span>View units, midterms &amp; cumulative practice tests</span>
+                <span>Unit guides, midterms &amp; predictor tests</span>
               </div>
             </div>
           </div>
