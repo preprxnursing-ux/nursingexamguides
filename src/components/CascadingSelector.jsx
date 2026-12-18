@@ -12,7 +12,7 @@ export default function CascadingSelector({
   setSelectedUnitId,
   onAddToCart,
   onLaunchReplica,
-  title = '3-Step Sitting Exam Finder: University → Course → Course Unit'
+  title = 'Find Your Sitting Exam'
 }) {
   const [courses, setCourses] = useState([]);
   const [units, setUnits] = useState([]);
@@ -95,7 +95,7 @@ export default function CascadingSelector({
       <div className="selector-header">
         <div>
           <h2>{title}</h2>
-          <p>Select your nursing school, course code, and exact unit/exam module to unlock study guides and Sets A–G.</p>
+          <p>Select your university, course code, and unit module below.</p>
         </div>
         {selectedUnitId && (
           <span className="step-badge" style={{ background: '#dcfce7', color: '#166534', fontWeight: 700, padding: '5px 10px' }}>

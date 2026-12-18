@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShieldCheck, FileText, Layers, Award } from 'lucide-react';
+import { FileText, Layers, Award } from 'lucide-react';
 import { api } from './api.js';
 import Navbar from './components/Navbar.jsx';
 import LeftSidebarRail from './components/LeftSidebarRail.jsx';
@@ -243,28 +243,18 @@ export default function App() {
       {/* ==================== HOME STOREFRONT ==================== */}
       {activeTab === 'home' && (
         <>
-          {/* Deep Navy Blueprint-Grid Full-Width Hero */}
+          {/* Mint-Aqua Gradient Hero */}
           <section className="hero-blueprint">
             <div className="container">
               <div className="hero-top-row">
                 <div className="hero-header">
-                  <span className="hero-eyebrow">
-                    <ShieldCheck size={14} /> Built for U.S. Nursing Proctored Sitting Exams
-                  </span>
                   <h1 className="hero-title">
-                    Master Every Proctored Nursing Exam
-                    <span className="hero-title-sky">Inside Your University&apos;s Exact Blueprint.</span>
+                    Pass Every Nursing Exam.
+                    <span className="hero-title-sky">Study Your Exact Blueprint.</span>
                   </h1>
                   <p className="hero-lead">
-                    Select your nursing school, course code, and unit module to unlock Blended Master Study Guides and 25-question Post-Examination Analysis Sets (Sets A–G).
+                    Unit study guides &amp; practice Sets A–G across {healthStats?.universities || 13} U.S. nursing programs.
                   </p>
-                  <div className="hero-trust-inline">
-                    <span><strong>{healthStats?.universities || 13}</strong> Institutions</span>
-                    <span className="trust-sep">&bull;</span>
-                    <span><strong>{healthStats?.courses || 63}+</strong> Courses</span>
-                    <span className="trust-sep">&bull;</span>
-                    <span><strong>{healthStats?.units || 510}+</strong> Unit Modules</span>
-                  </div>
                 </div>
 
                 <a

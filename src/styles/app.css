@@ -620,7 +620,7 @@ button {
 
 .hero-top-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 14px;
@@ -681,11 +681,11 @@ button {
 }
 
 .hero-lead {
-  margin: 0 0 10px;
+  margin: 0;
   color: #1e293b;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.5;
-  max-width: 740px;
+  max-width: 680px;
 }
 
 .hero-trust-inline {
