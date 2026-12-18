@@ -1,10 +1,13 @@
 import { generateStudyGuide, generateExamSet, renderStandaloneReplicaHtml } from '../server/examEngine.js';
 import {
-  getExpectedPasscode,
+  getExpectedPassword,
+  verifyAdminPassword,
   signAdminToken,
   verifyAdminToken,
-  extractBearerOrQueryToken
+  extractAdminToken,
+  buildAdminCookieHeader
 } from '../shared/adminAuth.js';
+import { CLINICAL_EXHIBIT_CATALOG } from '../shared/clinicalExhibits.js';
 import {
   getStats,
   listUniversities,
@@ -20,7 +23,8 @@ import {
   addCourse,
   removeCourse,
   addUnit,
-  removeUnit
+  removeUnit,
+  searchCatalog
 } from './store.js';
 
 function getEnvConfig(env) {
@@ -52,13 +56,22 @@ function corsHeaders(request, cfg) {
   return headers;
 }
 
-function jsonResponse(data, status = 200, request, cfg) {
+function jsonResponse(data, status = 200, request, cfg, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      ...corsHeaders(request, cfg)
+      ...corsHeaders(request, cfg),
+      ...extraHeaders
     }
+  });
+}
+
+function getWorkerAdminToken(request, url) {
+  return extractAdminToken({
+    cookieHeader: request.headers.get('Cookie'),
+    authHeader: request.headers.get('Authorization'),
+    queryToken: url.searchParams.get('adminToken')
   });
 }
 
@@ -147,9 +160,15 @@ export default {
         return Response.redirect(`${cfg.appUrl}/?tab=library`, 302);
       }
 
-      // ==================== 3-STEP CASCADING SELECTOR & CATALOG ====================
+      // ==================== 3-STEP CASCADING SELECTOR, SEARCH & CATALOG ====================
       if (request.method === 'GET' && pathname === '/api/universities') {
         return jsonResponse(await listUniversities(env), 200, request, cfg);
+      }
+
+      if (request.method === 'GET' && pathname === '/api/search') {
+        const q = url.searchParams.get('q') || '';
+        const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit'), 10) || 12, 1), 30);
+        return jsonResponse(await searchCatalog(env, q, limit), 200, request, cfg);
       }
 
       let match;
@@ -253,23 +272,34 @@ export default {
 
       // ==================== ADMIN AUTH & EXPORT GUARD ====================
       if (request.method === 'POST' && pathname === '/api/admin/login') {
+        const expected = getExpectedPassword(env);
+        if (!expected) {
+          return jsonResponse({ error: 'ADMIN_PASSWORD secret is not configured in Cloudflare Workers.' }, 503, request, cfg);
+        }
         const body = await request.json().catch(() => ({}));
-        const passcode = (body?.passcode || '').toString();
-        if (!passcode || passcode !== getExpectedPasscode(env)) {
-          return jsonResponse({ error: 'Invalid Admin passcode.' }, 401, request, cfg);
+        const password = (body?.password ?? body?.passcode ?? '').toString();
+        const valid = await verifyAdminPassword(password, env);
+        if (!valid) {
+          return jsonResponse({ error: 'Invalid Admin password.' }, 401, request, cfg);
         }
         const token = await signAdminToken(env);
-        return jsonResponse({ authenticated: true, token }, 200, request, cfg);
+        const cookie = buildAdminCookieHeader(token, { secure: url.protocol === 'https:' });
+        return jsonResponse({ authenticated: true, token }, 200, request, cfg, { 'Set-Cookie': cookie });
+      }
+
+      if (request.method === 'POST' && pathname === '/api/admin/logout') {
+        const cookie = buildAdminCookieHeader('', { secure: url.protocol === 'https:', maxAgeSeconds: 0 });
+        return jsonResponse({ authenticated: false }, 200, request, cfg, { 'Set-Cookie': cookie });
       }
 
       if (request.method === 'GET' && pathname === '/api/admin/session') {
-        const token = extractBearerOrQueryToken(request.headers.get('Authorization'), url.searchParams.get('adminToken'));
+        const token = getWorkerAdminToken(request, url);
         const authenticated = await verifyAdminToken(token, env);
         return jsonResponse({ authenticated }, 200, request, cfg);
       }
 
       if (request.method === 'GET' && (match = pathname.match(/^\/api\/export\/html\/([^/]+)\/([^/]+)$/))) {
-        const token = extractBearerOrQueryToken(request.headers.get('Authorization'), url.searchParams.get('adminToken'));
+        const token = getWorkerAdminToken(request, url);
         if (!(await verifyAdminToken(token, env))) {
           return jsonResponse({ error: 'Admin authentication required for export and download.' }, 403, request, cfg);
         }
@@ -388,12 +418,25 @@ export default {
       }
 
       // ==================== ADMIN CURRICULUM MANAGER ====================
-      const adminOnlyPaths = pathname.startsWith('/api/admin/') && pathname !== '/api/admin/login' && pathname !== '/api/admin/session';
-      if (adminOnlyPaths) {
-        const token = extractBearerOrQueryToken(request.headers.get('Authorization'), url.searchParams.get('adminToken'));
+      const adminOnlyPaths = pathname.startsWith('/api/admin/') && pathname !== '/api/admin/login' && pathname !== '/api/admin/logout' && pathname !== '/api/admin/session';
+      if (adminOnlyPaths || pathname === '/clinical-lab/manifest.json') {
+        const token = getWorkerAdminToken(request, url);
         if (!(await verifyAdminToken(token, env))) {
           return jsonResponse({ error: 'Admin authentication required.' }, 403, request, cfg);
         }
+      }
+
+      if (request.method === 'GET' && pathname === '/api/admin/clinical-lab') {
+        let manifest = { version: 1, syncedAt: null, totalAssets: 0, items: [] };
+        if (env.ASSETS) {
+          try {
+            const mRes = await env.ASSETS.fetch(new Request(`${url.origin}/clinical-lab/manifest.json`));
+            if (mRes.ok) manifest = await mRes.json();
+          } catch {
+            // fallback empty manifest
+          }
+        }
+        return jsonResponse({ manifest, svgCatalog: CLINICAL_EXHIBIT_CATALOG }, 200, request, cfg);
       }
 
       if (request.method === 'POST' && pathname === '/api/admin/universities') {

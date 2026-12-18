@@ -8,14 +8,39 @@ import { db, initSchema } from './db.js';
 import { seedDatabase } from './seedData.js';
 import { generateStudyGuide, generateExamSet, renderStandaloneReplicaHtml } from './examEngine.js';
 import {
-  getExpectedPasscode,
+  getExpectedPassword,
+  verifyAdminPassword,
   signAdminToken,
   verifyAdminToken,
-  extractBearerOrQueryToken
+  extractAdminToken,
+  buildAdminCookieHeader
 } from '../shared/adminAuth.js';
+import { CLINICAL_EXHIBIT_CATALOG } from '../shared/clinicalExhibits.js';
+import { syncClinicalLab } from '../scripts/sync-lab.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Load local .env secrets when running Node locally (never overwrites existing process.env)
+try {
+  const envPath = path.join(__dirname, '..', '.env');
+  if (fs.existsSync(envPath)) {
+    const rawEnv = fs.readFileSync(envPath, 'utf8');
+    for (const line of rawEnv.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eqIdx = trimmed.indexOf('=');
+      if (eqIdx <= 0) continue;
+      const k = trimmed.slice(0, eqIdx).trim();
+      const v = trimmed.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+      if (!(k in process.env)) {
+        process.env[k] = v;
+      }
+    }
+  }
+} catch {
+  // ignore local .env parse issues
+}
 
 initSchema();
 seedDatabase();
@@ -459,7 +484,11 @@ app.get('/api/generate/exam-set/:unitId/:setLetter', (req, res) => {
 });
 
 async function requireAdmin(req, res, next) {
-  const token = extractBearerOrQueryToken(req.headers.authorization, req.query.adminToken);
+  const token = extractAdminToken({
+    cookieHeader: req.headers.cookie,
+    authHeader: req.headers.authorization,
+    queryToken: req.query.adminToken
+  });
   const ok = await verifyAdminToken(token, process.env);
   if (!ok) {
     return res.status(403).json({ error: 'Admin authentication required for this action.' });
@@ -468,18 +497,61 @@ async function requireAdmin(req, res, next) {
 }
 
 app.post('/api/admin/login', async (req, res) => {
-  const passcode = (req.body?.passcode || '').toString();
-  if (!passcode || passcode !== getExpectedPasscode(process.env)) {
-    return res.status(401).json({ error: 'Invalid Admin passcode.' });
+  const expected = getExpectedPassword(process.env);
+  if (!expected) {
+    return res.status(503).json({
+      error: 'ADMIN_PASSWORD is not configured on the server.'
+    });
+  }
+  const password = (req.body?.password ?? req.body?.passcode ?? '').toString();
+  const valid = await verifyAdminPassword(password, process.env);
+  if (!valid) {
+    return res.status(401).json({ error: 'Invalid Admin password.' });
   }
   const token = await signAdminToken(process.env);
+  const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'http').toLowerCase();
+  res.setHeader('Set-Cookie', buildAdminCookieHeader(token, { secure: proto === 'https' }));
   res.json({ authenticated: true, token });
 });
 
+app.post('/api/admin/logout', (req, res) => {
+  const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'http').toLowerCase();
+  res.setHeader('Set-Cookie', buildAdminCookieHeader('', { secure: proto === 'https', maxAgeSeconds: 0 }));
+  res.json({ authenticated: false });
+});
+
 app.get('/api/admin/session', async (req, res) => {
-  const token = extractBearerOrQueryToken(req.headers.authorization, req.query.adminToken);
+  const token = extractAdminToken({
+    cookieHeader: req.headers.cookie,
+    authHeader: req.headers.authorization,
+    queryToken: req.query.adminToken
+  });
   const authenticated = await verifyAdminToken(token, process.env);
   res.json({ authenticated });
+});
+
+app.get('/api/admin/clinical-lab', requireAdmin, (req, res) => {
+  const manifestPath = path.join(__dirname, '..', 'public', 'clinical-lab', 'manifest.json');
+  let manifest = { version: 1, syncedAt: null, totalAssets: 0, items: [] };
+  if (fs.existsSync(manifestPath)) {
+    try {
+      manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    } catch {
+      manifest = { version: 1, syncedAt: null, totalAssets: 0, items: [] };
+    }
+  }
+  res.json({
+    manifest,
+    svgCatalog: CLINICAL_EXHIBIT_CATALOG
+  });
+});
+
+app.post('/api/admin/clinical-lab/sync', requireAdmin, (req, res) => {
+  const manifest = syncClinicalLab();
+  res.json({
+    manifest,
+    svgCatalog: CLINICAL_EXHIBIT_CATALOG
+  });
 });
 
 app.get('/api/export/html/:type/:unitId', requireAdmin, (req, res) => {
@@ -750,6 +822,12 @@ app.delete('/api/admin/units/:id', requireAdmin, (req, res) => {
 });
 
 // ==================== PRODUCTION SPA SERVING ====================
+app.get('/clinical-lab/manifest.json', requireAdmin, (req, res) => {
+  const manifestPath = path.join(__dirname, '..', 'public', 'clinical-lab', 'manifest.json');
+  if (!fs.existsSync(manifestPath)) return res.status(404).json({ error: 'Manifest not initialized' });
+  res.sendFile(manifestPath);
+});
+
 if (!process.env.VERCEL) {
   const distDir = path.join(__dirname, '..', 'dist');
   if (fs.existsSync(distDir)) {

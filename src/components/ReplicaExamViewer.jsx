@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Printer, Download, BookOpen, CheckSquare, Clock, Award, RotateCcw, FileCheck2, Flag, ShieldCheck, ClipboardList, ChevronDown, ChevronUp } from 'lucide-react';
 import { api } from '../api.js';
 import StackedEagleLogo from './StackedEagleLogo.jsx';
+import ClinicalExhibit from './ClinicalExhibit.jsx';
 
 function loadSavedScores() {
   try {
@@ -757,6 +758,10 @@ export default function ReplicaExamViewer({
                         <span dangerouslySetInnerHTML={{ __html: item.cues }} />
                       </div>
 
+                      {item.exhibit && (
+                        <ClinicalExhibit exhibit={item.exhibit} primaryColor={u.primary_color} />
+                      )}
+
                       <div className="q-stem-text" dangerouslySetInnerHTML={{ __html: item.stem }} />
 
                       <div className="q-options-stack">
@@ -810,6 +815,13 @@ export default function ReplicaExamViewer({
                             <strong>2. Pathophysiology &amp; Priority Clinical Rationale (Why This Comes First): </strong>
                             <span dangerouslySetInnerHTML={{ __html: item.pathoRationale }} />
                           </p>
+
+                          {item.rationaleVisualCue && (
+                            <div className="visual-cue-audit-box">
+                              <strong>Visual Exhibit Landmark Cue: </strong>
+                              <span dangerouslySetInnerHTML={{ __html: item.rationaleVisualCue }} />
+                            </div>
+                          )}
 
                           <div>
                             <strong>3. Option-by-Option Distractor Trap Analysis (Why Every Wrong Option Is Unsafe/Premature):</strong>

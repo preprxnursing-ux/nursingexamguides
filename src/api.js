@@ -12,6 +12,7 @@ async function request(path, options = {}) {
   const token = getStoredAdminToken();
   const authHeader = token ? { Authorization: `Bearer ${token}` } : {};
   const res = await fetch(`${API_BASE}${path}`, {
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json', ...authHeader, ...(options.headers || {}) },
     ...options
   });
@@ -37,10 +38,13 @@ export const api = {
   validatePromo: (code) => request('/promo/validate', { method: 'POST', body: JSON.stringify({ code }) }),
   createOrder: (payload) => request('/orders', { method: 'POST', body: JSON.stringify(payload) }),
   getOrders: (email = '') => request(`/orders${email ? `?email=${encodeURIComponent(email)}` : ''}`),
-  // Admin Auth & CRUD
-  adminLogin: (passcode) => request('/admin/login', { method: 'POST', body: JSON.stringify({ passcode }) }),
+  // Admin Auth, Clinical Image Lab & CRUD
+  adminLogin: (password) => request('/admin/login', { method: 'POST', body: JSON.stringify({ password }) }),
+  adminLogout: () => request('/admin/logout', { method: 'POST' }),
   checkAdminSession: (token) =>
     request(`/admin/session${token ? `?adminToken=${encodeURIComponent(token)}` : ''}`),
+  getClinicalLabAssets: () => request('/admin/clinical-lab'),
+  syncClinicalLabAssets: () => request('/admin/clinical-lab/sync', { method: 'POST' }),
   createUniversity: (payload) => request('/admin/universities', { method: 'POST', body: JSON.stringify(payload) }),
   deleteUniversity: (id) => request(`/admin/universities/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   createCourse: (payload) => request('/admin/courses', { method: 'POST', body: JSON.stringify(payload) }),

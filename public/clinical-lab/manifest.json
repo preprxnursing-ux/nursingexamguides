@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "syncedAt": "2026-12-18T11:27:10.932Z",
+  "directory": "public/clinical-lab",
+  "totalAssets": 0,
+  "optimizationPolicy": {
+    "preferredFormats": [
+      "SVG",
+      "WebP",
+      "PNG"
+    ],
+    "targetMaxWidthPx": 1400,
+    "targetMaxRasterSizeKB": 250,
+    "zoomClarityNote": "Keep medical grids, ECG calipers, and syringe tick marks at >=1200px width (or vector SVG) and compress rasters to WebP q=88 so mobile zoom stays sharp and payload stays small."
+  },
+  "items": []
+}

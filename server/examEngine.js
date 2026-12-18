@@ -19,6 +19,8 @@ import { BANK_MENTAL_GERO_1 } from './banks/bankMentalGero1.js';
 import { BANK_MENTAL_GERO_2 } from './banks/bankMentalGero2.js';
 import { BANK_CRITICAL_1 } from './banks/bankCritical1.js';
 import { BANK_CRITICAL_2 } from './banks/bankCritical2.js';
+import { VISUAL_EXAM_QUESTIONS } from './visualExamSeeds.js';
+import { renderClinicalExhibitSvg } from '../shared/clinicalExhibits.js';
 
 function ensureCueHighlight(question) {
   const hasStemMark = question.stem && question.stem.includes('<mark>');
@@ -79,7 +81,8 @@ const ALL_QUESTIONS = [
   ...BANK_MENTAL_GERO_1,
   ...BANK_MENTAL_GERO_2,
   ...BANK_CRITICAL_1,
-  ...BANK_CRITICAL_2
+  ...BANK_CRITICAL_2,
+  ...VISUAL_EXAM_QUESTIONS
 ].map(ensureCueHighlight);
 
 const SUBJECT_POOLS = {
@@ -318,6 +321,8 @@ function permuteQuestionOptions(question, rng) {
     ncjmm: question.ncjmm,
     stem: question.stem,
     cues: question.cues,
+    exhibit: question.exhibit || null,
+    rationaleVisualCue: question.rationaleVisualCue || '',
     options: newOptions,
     correctKeys: newCorrectKeys,
     correctAnswerSummary: correctLabel,
@@ -373,7 +378,19 @@ export function generateExamSet({ university, course, unit, setLetter = 'A', can
   // by interleaving tier4 + same-subject tier3 so siblings never serve identical Set A exams!
   const buildOrderedTypePool = (itemType, targetPerSetFn) => {
     const typeItems = scored.filter((x) => x.q.type === itemType);
-    const tier4 = typeItems.filter((x) => x.rel === 4).sort((a, b) => a.tie - b.tie);
+    const rawTier4 = typeItems.filter((x) => x.rel === 4).sort((a, b) => a.tie - b.tie);
+    const visual4 = rawTier4.filter((x) => Boolean(x.q.exhibit));
+    const plain4 = rawTier4.filter((x) => !x.q.exhibit);
+    // Spread visual exhibit items across the top of Sets A -> G so every clinical set stays visually grounded
+    const tier4 = [];
+    let vi = 0;
+    let pi = 0;
+    while (vi < visual4.length || pi < plain4.length) {
+      if (vi < visual4.length) tier4.push(visual4[vi++]);
+      for (let k = 0; k < 2 && pi < plain4.length; k += 1) {
+        tier4.push(plain4[pi++]);
+      }
+    }
     const tier3 = typeItems.filter((x) => x.rel === 3).sort((a, b) => a.tie - b.tie);
     const tier2 = typeItems.filter((x) => x.rel === 2).sort((a, b) => a.tie - b.tie);
     const tier1 = typeItems.filter((x) => x.rel === 1).sort((a, b) => a.tie - b.tie);
@@ -604,6 +621,17 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
         <li><strong>Option ${opt.key}:</strong> ${item.distractorAudit[opt.key] || ''}</li>
       `).join('');
 
+      const exhibitHtml = item.exhibit
+        ? `<div class="exhibit-frame">
+            ${renderClinicalExhibitSvg(item.exhibit)}
+            ${item.exhibit.caption ? `<div class="exhibit-caption">${item.exhibit.caption}</div>` : ''}
+          </div>`
+        : '';
+
+      const visualCueHtml = item.rationaleVisualCue
+        ? `<p><strong>Visual Exhibit Landmark Cue:</strong> ${item.rationaleVisualCue}</p>`
+        : '';
+
       return `
         <article class="question-card">
           <div class="q-header">
@@ -614,12 +642,14 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
             </span>
           </div>
           <div class="q-cues"><strong>Clinical Cues:</strong> ${item.cues}</div>
+          ${exhibitHtml}
           <p class="q-stem">${item.stem}</p>
           <div class="options-list">${optionsHtml}</div>
           <div class="audit-box">
             <div class="audit-title">Post-Examination Analysis &amp; Distractor Audit Box</div>
             <p><strong>1. Correct Answer:</strong> ${item.correctAnswerSummary}</p>
             <p><strong>2. Pathophysiology &amp; Priority Clinical Rationale (Why This Comes First):</strong> ${item.pathoRationale}</p>
+            ${visualCueHtml}
             <div><strong>3. Option-by-Option Distractor Trap Analysis (Why Every Wrong Option Is Unsafe/Premature):</strong>
               <ul class="audit-list">${auditRows}</ul>
             </div>
@@ -663,6 +693,8 @@ export function renderStandaloneReplicaHtml({ type, payload }) {
   .badge-sba { background: ${u.surface_color}; color: ${u.primary_color}; }
   .badge-ncjmm { background: #e2e8f0; color: #334155; }
   .q-cues { background: #f8fafc; border-left: 3px solid ${u.accent_color}; padding: 6px 10px; margin-bottom: 10px; font-size: 12px; }
+  .exhibit-frame { margin: 10px 0 12px; padding: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; break-inside: avoid; }
+  .exhibit-caption { margin-top: 6px; font-size: 11px; color: #475569; font-style: italic; }
   .q-stem { font-weight: 600; margin: 8px 0 12px; font-size: 13.5px; }
   .options-list { display: grid; gap: 6px; margin-bottom: 12px; }
   .opt-row { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; display: flex; gap: 8px; }

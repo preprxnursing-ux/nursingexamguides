@@ -12,6 +12,7 @@
     "dev:client": "vite",
     "build": "vite build",
     "start": "node server/server.js",
+    "sync-lab": "node scripts/sync-lab.mjs",
     "cf:dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },

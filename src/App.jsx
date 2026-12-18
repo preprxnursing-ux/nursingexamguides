@@ -67,18 +67,16 @@ export default function App() {
   const [toastMsg, setToastMsg] = useState('');
 
   useEffect(() => {
-    if (!adminToken) {
-      setIsAdmin(false);
-      return;
-    }
     api.checkAdminSession(adminToken)
       .then((res) => {
         if (res.authenticated) {
           setIsAdmin(true);
         } else {
           setIsAdmin(false);
-          setAdminToken('');
-          try { sessionStorage.removeItem('neg_admin_token'); } catch { /* ignore */ }
+          if (adminToken) {
+            setAdminToken('');
+            try { sessionStorage.removeItem('neg_admin_token'); } catch { /* ignore */ }
+          }
         }
       })
       .catch(() => setIsAdmin(false));
@@ -113,7 +111,12 @@ export default function App() {
     showToast('Admin session active.');
   };
 
-  const handleAdminLogout = () => {
+  const handleAdminLogout = async () => {
+    try {
+      await api.adminLogout();
+    } catch {
+      // ignore network error on logout
+    }
     try {
       sessionStorage.removeItem('neg_admin_token');
     } catch {

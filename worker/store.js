@@ -479,3 +479,146 @@ export async function removeUnit(env, id) {
   const m = getMem();
   m.units = m.units.filter((u) => u.id !== id);
 }
+
+export async function searchCatalog(env, rawQuery, maxPerGroup = 12) {
+  const q = String(rawQuery || '').trim();
+  if (!q) {
+    return {
+      query: '',
+      counts: { universities: 0, courses: 0, units: 0, total: 0 },
+      universities: [],
+      courses: [],
+      units: []
+    };
+  }
+
+  const qLower = q.toLowerCase();
+  const qCompact = qLower.replace(/[^a-z0-9]/g, '');
+  const tokens = qLower.split(/\s+/).filter(Boolean);
+
+  const matchesTokens = (haystack) => {
+    const hLower = haystack.toLowerCase();
+    const hCompact = hLower.replace(/[^a-z0-9]/g, '');
+    if (qCompact.length >= 3 && hCompact.includes(qCompact)) return true;
+    return tokens.every((tok) => {
+      const tokCompact = tok.replace(/[^a-z0-9]/g, '');
+      return hLower.includes(tok) || (tokCompact.length >= 2 && hCompact.includes(tokCompact));
+    });
+  };
+
+  let allUniversities = [];
+  let allCourses = [];
+  let allUnits = [];
+
+  if (env.DB) {
+    await ensureD1Seeded(env.DB);
+    allUniversities = await listUniversities(env);
+    const { results: cRows } = await env.DB.prepare(`
+      SELECT c.*, u.name as university_name, u.short_name as university_short_name, u.primary_color, u.accent_color,
+        (SELECT COUNT(*) FROM course_units cu WHERE cu.course_id = c.id) as unit_count
+      FROM courses c JOIN universities u ON c.university_id = u.id
+      ORDER BY u.sort_order ASC, c.sort_order ASC, c.code ASC
+    `).all();
+    allCourses = cRows;
+    const { results: uRows } = await env.DB.prepare(`
+      SELECT cu.*, c.id as course_id, c.code as course_code, c.title as course_title, c.program_track,
+        u.id as university_id, u.name as university_name, u.short_name as university_short_name, u.primary_color, u.accent_color
+      FROM course_units cu
+      JOIN courses c ON cu.course_id = c.id
+      JOIN universities u ON c.university_id = u.id
+      ORDER BY u.sort_order ASC, c.sort_order ASC, cu.unit_number ASC
+    `).all();
+    allUnits = uRows;
+  } else {
+    const m = getMem();
+    allUniversities = await listUniversities(env);
+    const uniMap = new Map(allUniversities.map((u) => [u.id, u]));
+    const courseMap = new Map();
+    allCourses = m.courses.map((c) => {
+      const u = uniMap.get(c.university_id);
+      const unitCount = m.units.filter((cu) => cu.course_id === c.id).length;
+      const item = {
+        ...c,
+        university_name: u?.name || '',
+        university_short_name: u?.short_name || '',
+        primary_color: u?.primary_color || '#0B2545',
+        accent_color: u?.accent_color || '#C59B27',
+        unit_count: unitCount
+      };
+      courseMap.set(c.id, item);
+      return item;
+    });
+    allUnits = m.units.map((cu) => {
+      const c = courseMap.get(cu.course_id);
+      const u = c ? uniMap.get(c.university_id) : null;
+      return {
+        ...cu,
+        course_id: cu.course_id,
+        course_code: c?.code || '',
+        course_title: c?.title || '',
+        program_track: c?.program_track || '',
+        university_id: u?.id || '',
+        university_name: u?.name || '',
+        university_short_name: u?.short_name || '',
+        primary_color: u?.primary_color || '#0B2545',
+        accent_color: u?.accent_color || '#C59B27'
+      };
+    });
+  }
+
+  const matchedUniversities = allUniversities
+    .map((u) => {
+      const tracks = Array.isArray(u.tracks) ? u.tracks : parseJsonSafe(u.tracks_json);
+      const text = `${u.name} ${u.short_name} ${u.category} ${u.exam_platform} ${u.header_subtitle} ${tracks.join(' ')}`;
+      if (!matchesTokens(text)) return null;
+      let score = 1;
+      if (u.short_name.toLowerCase() === qLower || u.name.toLowerCase().startsWith(qLower)) score += 10;
+      else if (u.name.toLowerCase().includes(qLower)) score += 5;
+      return { ...u, tracks, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+
+  const matchedCourses = allCourses
+    .map((c) => {
+      const text = `${c.code} ${c.title} ${c.program_track} ${c.exam_format} ${c.university_name} ${c.university_short_name}`;
+      if (!matchesTokens(text)) return null;
+      let score = 1;
+      const codeLower = c.code.toLowerCase();
+      const codeCompact = codeLower.replace(/[^a-z0-9]/g, '');
+      if (codeLower === qLower || codeCompact === qCompact) score += 20;
+      else if (codeLower.startsWith(qLower) || (qCompact && codeCompact.includes(qCompact))) score += 12;
+      else if (c.title.toLowerCase().includes(qLower)) score += 6;
+      return { ...c, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.code.localeCompare(b.code));
+
+  const matchedUnits = allUnits
+    .map((unit) => {
+      const focusTags = Array.isArray(unit.focus_tags) ? unit.focus_tags : parseJsonSafe(unit.focus_tags_json);
+      const text = `Unit ${unit.unit_number} ${unit.title} ${unit.exam_type} ${unit.topic_domain} ${focusTags.join(' ')} ${unit.course_code} ${unit.course_title} ${unit.program_track} ${unit.university_name} ${unit.university_short_name}`;
+      if (!matchesTokens(text)) return null;
+      let score = 1;
+      if (unit.title.toLowerCase().includes(qLower)) score += 12;
+      if (focusTags.some((tag) => tag.toLowerCase().includes(qLower))) score += 9;
+      if (unit.topic_domain.toLowerCase().includes(qLower)) score += 7;
+      if (unit.course_code.toLowerCase().replace(/[^a-z0-9]/g, '').includes(qCompact) && qCompact.length >= 3) score += 5;
+      return { ...unit, focus_tags: focusTags, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.unit_number - b.unit_number);
+
+  return {
+    query: q,
+    counts: {
+      universities: matchedUniversities.length,
+      courses: matchedCourses.length,
+      units: matchedUnits.length,
+      total: matchedUniversities.length + matchedCourses.length + matchedUnits.length
+    },
+    universities: matchedUniversities.slice(0, maxPerGroup),
+    courses: matchedCourses.slice(0, maxPerGroup),
+    units: matchedUnits.slice(0, maxPerGroup)
+  };
+}
