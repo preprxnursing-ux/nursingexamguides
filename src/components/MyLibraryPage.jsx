@@ -20,10 +20,10 @@ export default function MyLibraryPage({ orders, onRefreshOrders, onLaunchReplica
           <h2>My Exam Library &amp; Purchased Replica Suites</h2>
           <p>Launch any purchased Blended Study Guide, Post-Examination Analysis Set (A–G), or Complete Unit Mastery Bundle.</p>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="library-toolbar">
           <input
             className="input-field"
-            style={{ width: 240 }}
+            style={{ width: 'auto', minWidth: 200, flex: '1 1 200px' }}
             placeholder="Filter by student email..."
             value={filterEmail}
             onChange={(e) => setFilterEmail(e.target.value)}

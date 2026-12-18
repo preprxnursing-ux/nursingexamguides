@@ -242,7 +242,7 @@ export default function CascadingSelector({
                 <span className="product-pill"><BookOpen size={12} /> 1. Master Study Guide (PDF)</span>
                 <h3 className="product-title">{shelf.products.studyGuide.title}</h3>
                 <p className="product-desc">{shelf.products.studyGuide.subtitle}</p>
-                <ul style={{ margin: '10px 0 0', paddingLeft: 18, fontSize: 12.5, color: '#334155' }}>
+                <ul className="product-bullets">
                   <li>Pathophysiology &amp; bedside priority algorithms</li>
                   <li>Pharmacology hold limits &amp; reversal antidotes</li>
                   <li>Yellow-highlighted clinical cue callouts &amp; lab alerts</li>
@@ -332,7 +332,7 @@ export default function CascadingSelector({
                 <span className="product-pill bundle"><PackageCheck size={12} /> 3. Complete Unit Mastery Bundle</span>
                 <h3 className="product-title">{shelf.products.masteryBundle.title}</h3>
                 <p className="product-desc">{shelf.products.masteryBundle.subtitle}</p>
-                <ul style={{ margin: '10px 0 0', paddingLeft: 18, fontSize: 12.5, color: '#334155' }}>
+                <ul className="product-bullets">
                   <li><strong>Blended Unit Master Study Guide</strong> (Replica PDF)</li>
                   <li><strong>All 7 Post-Exam Sets (Sets A–G)</strong> — 175 clinical items</li>
                   <li><strong>39 SATA NGN Items</strong> + Proctored Sitting Simulator</li>

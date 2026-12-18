@@ -128,7 +128,7 @@ export default function ReplicaExamViewer({
     <div className="container page-section">
       {/* Interactive Toolbar (Hidden in PDF Print) */}
       <div className="replica-controls no-print">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+        <div className="replica-toolbar-group">
           <button
             className={docMode === 'guide' ? 'btn-primary' : 'btn-secondary'}
             onClick={() => setDocMode('guide')}
@@ -143,7 +143,7 @@ export default function ReplicaExamViewer({
           </button>
 
           {docMode === 'set' && (
-            <div style={{ display: 'inline-flex', gap: 4, marginLeft: 6 }}>
+            <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 5 }}>
               {['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((letter) => (
                 <button
                   key={letter}
@@ -157,7 +157,7 @@ export default function ReplicaExamViewer({
           )}
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+        <div className="replica-toolbar-group">
           {docMode === 'set' && (
             <>
               <button
@@ -176,36 +176,36 @@ export default function ReplicaExamViewer({
           )}
 
           <button className="btn-secondary" onClick={() => window.print()}>
-            <Printer size={15} /> Print / Export PDF
+            <Printer size={15} /> Print / PDF
           </button>
-          <a className="btn-secondary" href={exportUrl} style={{ textDecoration: 'none' }}>
-            <Download size={15} /> Download Replica HTML
+          <a className="btn-secondary" href={exportUrl}>
+            <Download size={15} /> HTML Export
           </a>
         </div>
       </div>
 
       {/* Candidate Personalization Strip & Proctored Timer Bar */}
-      <div className="replica-controls no-print" style={{ padding: '10px 18px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-          <label style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>
+      <div className="replica-controls no-print" style={{ padding: '12px 20px' }}>
+        <div className="replica-candidate-inputs">
+          <label>
             Candidate Name:
             <input
               className="input-field"
-              style={{ width: 190, marginLeft: 8, padding: '5px 9px' }}
+              style={{ width: 'auto', minWidth: 170, padding: '6px 10px' }}
               value={candidateName}
               onChange={(e) => setCandidateName(e.target.value)}
             />
           </label>
-          <label style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>
+          <label>
             Cohort / Term:
             <input
               className="input-field"
-              style={{ width: 140, marginLeft: 8, padding: '5px 9px' }}
+              style={{ width: 'auto', minWidth: 130, padding: '6px 10px' }}
               value={cohortLabel}
               onChange={(e) => setCohortLabel(e.target.value)}
             />
           </label>
-          <span style={{ fontSize: 12, color: isPurchased ? '#15803d' : '#0b2545', fontWeight: 700 }}>
+          <span style={{ fontSize: 12.5, color: isPurchased ? '#15803d' : '#0b2545', fontWeight: 700 }}>
             {isPurchased ? 'Full Purchased Access Unlocked' : 'Interactive Storefront Preview (All 25 Items & Rationales Active)'}
           </span>
         </div>
@@ -316,24 +316,26 @@ export default function ReplicaExamViewer({
               <div className="rubric-bar" style={{ background: u.secondary_color }}>
                 {u.rubric_title}
               </div>
-              <table className="clinical-table">
-                <thead>
-                  <tr style={{ background: u.surface_color, color: u.primary_color }}>
-                    {payload.rubric.columns.map((col, idx) => (
-                      <th key={idx}>{col}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {payload.rubric.rows.map((row, rIdx) => (
-                    <tr key={rIdx}>
-                      {row.map((cell, cIdx) => (
-                        <td key={cIdx} dangerouslySetInnerHTML={{ __html: cell }} />
+              <div className="table-scroll">
+                <table className="clinical-table">
+                  <thead>
+                    <tr style={{ background: u.surface_color, color: u.primary_color }}>
+                      {payload.rubric.columns.map((col, idx) => (
+                        <th key={idx}>{col}</th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {payload.rubric.rows.map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td key={cIdx} dangerouslySetInnerHTML={{ __html: cell }} />
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             {/* BLENDED STUDY GUIDE RENDERER */}
@@ -357,52 +359,56 @@ export default function ReplicaExamViewer({
                   <h2 className="guide-section-title" style={{ color: u.primary_color }}>
                     II. Pharmacology &amp; Hold-Limit Safety Matrix
                   </h2>
-                  <table className="clinical-table">
-                    <thead>
-                      <tr style={{ background: u.surface_color, color: u.primary_color }}>
-                        <th>Medication</th>
-                        <th>Class</th>
-                        <th>Hold Parameter / Contraindication</th>
-                        <th>Rescue / Antidote</th>
-                        <th>Priority Bedside Cue</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {payload.sections.holdLimits.map((row, idx) => (
-                        <tr key={idx}>
-                          <td><strong>{row.drug}</strong></td>
-                          <td>{row.className}</td>
-                          <td dangerouslySetInnerHTML={{ __html: row.holdLimit }} />
-                          <td dangerouslySetInnerHTML={{ __html: row.rescue }} />
-                          <td dangerouslySetInnerHTML={{ __html: row.cue }} />
+                  <div className="table-scroll">
+                    <table className="clinical-table">
+                      <thead>
+                        <tr style={{ background: u.surface_color, color: u.primary_color }}>
+                          <th>Medication</th>
+                          <th>Class</th>
+                          <th>Hold Parameter / Contraindication</th>
+                          <th>Rescue / Antidote</th>
+                          <th>Priority Bedside Cue</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {payload.sections.holdLimits.map((row, idx) => (
+                          <tr key={idx}>
+                            <td><strong>{row.drug}</strong></td>
+                            <td>{row.className}</td>
+                            <td dangerouslySetInnerHTML={{ __html: row.holdLimit }} />
+                            <td dangerouslySetInnerHTML={{ __html: row.rescue }} />
+                            <td dangerouslySetInnerHTML={{ __html: row.cue }} />
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </section>
 
                 <section className="replica-guide-card">
                   <h2 className="guide-section-title" style={{ color: u.primary_color }}>
                     III. {payload.sections.comparisonMatrix.title}
                   </h2>
-                  <table className="clinical-table">
-                    <thead>
-                      <tr style={{ background: u.surface_color, color: u.primary_color }}>
-                        {payload.sections.comparisonMatrix.headers.map((h, i) => (
-                          <th key={i}>{h}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {payload.sections.comparisonMatrix.rows.map((r, rIdx) => (
-                        <tr key={rIdx}>
-                          {r.map((cell, cIdx) => (
-                            <td key={cIdx} dangerouslySetInnerHTML={{ __html: cell }} />
+                  <div className="table-scroll">
+                    <table className="clinical-table">
+                      <thead>
+                        <tr style={{ background: u.surface_color, color: u.primary_color }}>
+                          {payload.sections.comparisonMatrix.headers.map((h, i) => (
+                            <th key={i}>{h}</th>
                           ))}
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {payload.sections.comparisonMatrix.rows.map((r, rIdx) => (
+                          <tr key={rIdx}>
+                            {r.map((cell, cIdx) => (
+                              <td key={cIdx} dangerouslySetInnerHTML={{ __html: cell }} />
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </section>
 
                 <section className="replica-guide-card">

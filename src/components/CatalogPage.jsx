@@ -44,35 +44,34 @@ export default function CatalogPage({
         title="Catalog Exam Selector: University → Course → Course Unit"
       />
 
-      <div style={{ marginTop: 36 }}>
+      <div style={{ marginTop: 48 }}>
         <div className="section-heading">
           <div>
             <h2>All 12 U.S. Nursing Universities &amp; National Exam Boards</h2>
-            <p>Click any institution below to lock it into Step 1 and explore all PN, ADN/ASN, BSN &amp; MSN/NP courses.</p>
+            <p>Select any institution below to populate Step 1 and browse all PN, ADN/ASN, BSN &amp; MSN/NP courses.</p>
           </div>
+        </div>
 
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <div style={{ position: 'relative' }}>
-              <Search size={14} style={{ position: 'absolute', left: 10, top: 11, color: '#64748b' }} />
-              <input
-                className="input-field"
-                style={{ paddingLeft: 30, width: 220 }}
-                placeholder="Search university..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
-            <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
-              {tracks.map((tr) => (
-                <button
-                  key={tr}
-                  className={`set-pill-btn ${trackFilter === tr ? 'selected' : ''}`}
-                  onClick={() => setTrackFilter(tr)}
-                >
-                  {tr}
-                </button>
-              ))}
-            </div>
+        <div className="catalog-filters" style={{ marginBottom: 24 }}>
+          <div className="search-wrap">
+            <Search size={15} />
+            <input
+              className="input-field"
+              placeholder="Search university..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            {tracks.map((tr) => (
+              <button
+                key={tr}
+                className={`set-pill-btn ${trackFilter === tr ? 'selected' : ''}`}
+                onClick={() => setTrackFilter(tr)}
+              >
+                {tr}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -87,24 +86,26 @@ export default function CatalogPage({
                 }}
               >
                 <div style={{ fontSize: 11, opacity: 0.85, textTransform: 'uppercase' }}>{uni.category}</div>
-                <h3 style={{ margin: '2px 0 0', fontSize: 17 }}>{uni.name}</h3>
+                <h3 style={{ margin: '3px 0 0', fontSize: 17 }}>{uni.name}</h3>
               </div>
 
               <div className="uni-card-body">
-                <div style={{ fontWeight: 600, color: '#334155', marginBottom: 6 }}>
-                  {uni.exam_platform}
-                </div>
-                <div className="track-chips">
-                  {uni.tracks.map((t) => (
-                    <span key={t} className="track-chip">{t}</span>
-                  ))}
-                  <span className="track-chip" style={{ background: uni.surface_color, color: uni.primary_color }}>
-                    {uni.course_count} Courses &bull; {uni.unit_count} Units
-                  </span>
+                <div>
+                  <div style={{ fontWeight: 600, color: '#334155', marginBottom: 10 }}>
+                    {uni.exam_platform}
+                  </div>
+                  <div className="track-chips">
+                    {uni.tracks.map((t) => (
+                      <span key={t} className="track-chip">{t}</span>
+                    ))}
+                    <span className="track-chip" style={{ background: uni.surface_color, color: uni.primary_color }}>
+                      {uni.course_count} Courses &bull; {uni.unit_count} Units
+                    </span>
+                  </div>
                 </div>
                 <button
                   className="btn-primary"
-                  style={{ width: '100%', marginTop: 10 }}
+                  style={{ width: '100%' }}
                   onClick={() => {
                     setSelectedUniId(uni.id);
                     setSelectedCourseId('');

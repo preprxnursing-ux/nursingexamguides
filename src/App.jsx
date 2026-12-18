@@ -142,32 +142,20 @@ export default function App() {
         <>
           <section className="hero-section">
             <div className="container">
-              <div className="hero-top">
-                <div>
-                  <span className="hero-eyebrow">
-                    <ShieldCheck size={14} /> U.S. Nursing School Replica Sitting Exams &amp; Study Guides
-                  </span>
-                  <h1 className="hero-title">
-                    Train Inside Your Exact University&apos;s Sitting-Exam Blueprint Before Test Day.
-                  </h1>
-                  <p className="hero-lead">
-                    NursingExamGuides.com delivers Blended Unit Master Study Guides and 7 full Post-Examination Analysis Review Sets (Sets A–G | 25 Questions &amp; 5–6 SATA items per set) styled inside authentic school-specific proctored exam templates.
-                  </p>
-                </div>
-
-                <div className="hero-metrics">
-                  <div className="metric-card">
-                    <span className="metric-val">{healthStats?.universities || 13}</span>
-                    <span className="metric-lbl">Universities &amp; Exam Boards</span>
-                  </div>
-                  <div className="metric-card">
-                    <span className="metric-val">{healthStats?.courses || 52}+</span>
-                    <span className="metric-lbl">PN, ADN, BSN &amp; MSN/NP Courses</span>
-                  </div>
-                  <div className="metric-card">
-                    <span className="metric-val">{healthStats?.units || 430}+</span>
-                    <span className="metric-lbl">Granular Unit Exam Modules</span>
-                  </div>
+              <div className="hero-header">
+                <span className="hero-eyebrow">
+                  <ShieldCheck size={14} /> U.S. Nursing School Replica Sitting Exams &amp; Study Guides
+                </span>
+                <h1 className="hero-title">
+                  Train Inside Your Exact University&apos;s Sitting-Exam Blueprint Before Test Day.
+                </h1>
+                <p className="hero-lead">
+                  Blended Unit Master Study Guides and 7 Post-Examination Analysis Review Sets (Sets A–G, 25 questions &amp; 5–6 SATA items per set) styled inside authentic school-specific proctored exam templates.
+                </p>
+                <div className="hero-stats-inline">
+                  <span><strong>{healthStats?.universities || 13}</strong> Nursing Universities &amp; Exam Boards</span>
+                  <span><strong>{healthStats?.courses || 63}</strong> PN, ADN, BSN &amp; MSN/NP Courses</span>
+                  <span><strong>{healthStats?.units || 510}</strong> Granular Unit Exam Modules</span>
                 </div>
               </div>
 
@@ -190,15 +178,15 @@ export default function App() {
           <section className="container page-section">
             <div className="section-heading">
               <div>
-                <h2>School-Specific Replica Exam Design &amp; Distractor Audit Engine</h2>
-                <p>Every study guide and practice set renders in an authentic institutional template with yellow-highlighted clinical cues and zero disclaimers.</p>
+                <h2>School-Specific Replica Exam Templates</h2>
+                <p>Each study guide and practice set renders in an authentic institutional template with yellow-highlighted clinical cues and zero disclaimers.</p>
               </div>
               <button className="btn-secondary" onClick={() => setActiveTab('catalog')}>
                 Browse All {universities.length} Institutions <ArrowRight size={14} />
               </button>
             </div>
 
-            <div className="uni-grid" style={{ marginBottom: 32 }}>
+            <div className="uni-grid">
               {universities.slice(0, 4).map((uni) => (
                 <div key={uni.id} className="uni-card">
                   <div
@@ -208,34 +196,42 @@ export default function App() {
                       borderBottom: `4px solid ${uni.accent_color}`
                     }}
                   >
-                    <div style={{ fontSize: 10.5, textTransform: 'uppercase', opacity: 0.88 }}>
-                      Replica Color: {uni.primary_color}
-                    </div>
-                    <h3 style={{ margin: '2px 0 0', fontSize: 17 }}>{uni.name}</h3>
+                    <h3 style={{ margin: 0, fontSize: 17 }}>{uni.name}</h3>
                   </div>
                   <div className="uni-card-body">
-                    <p style={{ margin: '0 0 8px', color: '#334155', fontSize: 12.5 }}>{uni.rubric_title}</p>
-                    <div className="track-chips">
-                      {uni.tracks.map((t) => <span key={t} className="track-chip">{t}</span>)}
+                    <div>
+                      <p style={{ margin: '0 0 10px', color: '#334155', fontSize: 13 }}>{uni.rubric_title}</p>
+                      <div className="track-chips">
+                        {uni.tracks.map((t) => <span key={t} className="track-chip">{t}</span>)}
+                      </div>
                     </div>
                     <button
                       className="btn-primary"
-                      style={{ width: '100%', marginTop: 8, background: uni.primary_color }}
+                      style={{ width: '100%', background: uni.primary_color }}
                       onClick={() => handleQuickSchoolReplica(uni.id)}
                     >
-                      Launch {uni.short_name} Replica Exam
+                      Launch {uni.short_name} Replica
                     </button>
                   </div>
                 </div>
               ))}
             </div>
+          </section>
 
-            {/* 3-Pillar Feature Strip */}
+          {/* 3-Pillar Feature Strip */}
+          <section className="container page-section">
+            <div className="section-heading">
+              <div>
+                <h2>Built for Proctored Sitting-Exam Mastery</h2>
+                <p>Every resource pairs clinical pathophysiology with option-by-option distractor analysis.</p>
+              </div>
+            </div>
+
             <div className="shelf-grid">
               <div className="product-card">
                 <div>
                   <span className="product-pill"><FileText size={12} /> Blended Study Guides</span>
-                  <h3 className="product-title">Pathophysiology, Hold Limits &amp; Bedside Priority Algorithms</h3>
+                  <h3 className="product-title">Pathophysiology, Hold Limits &amp; Priority Algorithms</h3>
                   <p className="product-desc">
                     Each Blended Unit Master Study Guide pairs system pathophysiology with medication hold parameters, comparison tables, and yellow-highlighted clinical cues.
                   </p>
@@ -245,9 +241,9 @@ export default function App() {
               <div className="product-card">
                 <div>
                   <span className="product-pill"><Layers size={12} /> Sets A–G (175 Qs / Unit)</span>
-                  <h3 className="product-title">4-Part Post-Examination Analysis &amp; Distractor Audit Box</h3>
+                  <h3 className="product-title">4-Part Post-Examination Distractor Audit Box</h3>
                   <p className="product-desc">
-                    Every question features (1) Correct Answer, (2) Why This Comes First, (3) Option-by-Option Distractor Trap Analysis, and (4) Unit Mastery Rule.
+                    Every question includes Correct Answer, Why This Comes First, Option-by-Option Distractor Trap Analysis, and a concise Unit Mastery Rule.
                   </p>
                 </div>
               </div>
@@ -255,9 +251,9 @@ export default function App() {
               <div className="product-card">
                 <div>
                   <span className="product-pill"><Award size={12} /> Print-Perfect PDF Export</span>
-                  <h3 className="product-title">Strict <code>break-inside: avoid</code> Item &amp; Rationale Cards</h3>
+                  <h3 className="product-title">Clean Page Breaks Without Mid-Question Splits</h3>
                   <p className="product-desc">
-                    Print to PDF or download standalone HTML directly from the Replica Exam Engine without mid-question page splits or conversational filler.
+                    Print to PDF or download standalone replica HTML directly from the Exam Engine with strict card integrity and zero filler.
                   </p>
                 </div>
               </div>
@@ -310,13 +306,13 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="no-print" style={{ background: '#071930', color: '#cbd5e1', padding: '26px 0', marginTop: 48 }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 14, fontSize: 13 }}>
+      <footer className="no-print" style={{ background: '#071930', color: '#cbd5e1', padding: '32px 0', marginTop: 32 }}>
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, fontSize: 13.5 }}>
           <div>
             <strong style={{ color: '#fff' }}>NursingExamGuides.com</strong> &mdash; Blended Nursing Study Guides &amp; Post-Examination Analysis Review Sets
           </div>
           <div>
-            Support &amp; Institutional Licensing: <strong style={{ color: '#fde68a' }}>support@nursingexamguides.com</strong>
+            Support: <strong style={{ color: '#fde68a' }}>support@nursingexamguides.com</strong> &bull; Promo Codes: <strong>NCLEX15</strong> &bull; <strong>BUNDLE20</strong>
           </div>
         </div>
       </footer>

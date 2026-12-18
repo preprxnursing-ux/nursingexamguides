@@ -148,7 +148,7 @@ export default function AdminCurriculumPage({ universities, onCurriculumChanged 
         {statusMsg && <span className="save-tag" style={{ padding: '6px 12px', fontSize: 12.5 }}>{statusMsg}</span>}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 18 }}>
+      <div className="admin-grid">
         {/* Panel 1: Add University */}
         <form className="selector-panel" onSubmit={handleAddUniversity}>
           <h3 style={{ margin: '0 0 12px', color: '#0b2545', display: 'flex', alignItems: 'center', gap: 7 }}>
@@ -158,13 +158,13 @@ export default function AdminCurriculumPage({ universities, onCurriculumChanged 
             <label>Institution Full Name</label>
             <input className="input-field" required placeholder="e.g., Walden University" value={uniForm.name} onChange={(e) => setUniForm({ ...uniForm, name: e.target.value })} />
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '0.92fr 1.08fr', gap: 10, alignItems: 'end' }}>
             <div className="form-group">
               <label>Short Code</label>
               <input className="input-field" required placeholder="e.g., Walden" value={uniForm.short_name} onChange={(e) => setUniForm({ ...uniForm, short_name: e.target.value })} />
             </div>
             <div className="form-group">
-              <label>Tracks (comma-separated)</label>
+              <label>Tracks</label>
               <input className="input-field" value={uniForm.tracks} onChange={(e) => setUniForm({ ...uniForm, tracks: e.target.value })} />
             </div>
           </div>
@@ -276,9 +276,9 @@ export default function AdminCurriculumPage({ universities, onCurriculumChanged 
               <input className="input-field" required placeholder="e.g., Unit 9: Renal Crises" value={unitForm.title} onChange={(e) => setUnitForm({ ...unitForm, title: e.target.value })} />
             </div>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '0.92fr 1.08fr', gap: 10, alignItems: 'end' }}>
             <div className="form-group">
-              <label>Clinical Domain Engine Mapping</label>
+              <label>Topic Domain</label>
               <select className="input-field" value={unitForm.topic_domain} onChange={(e) => setUnitForm({ ...unitForm, topic_domain: e.target.value })}>
                 {DOMAIN_OPTIONS.map((d) => <option key={d} value={d}>{d}</option>)}
               </select>
