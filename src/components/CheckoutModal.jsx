@@ -55,7 +55,7 @@ export default function CheckoutModal({ open, onClose, cart, onOrderComplete }) 
     <div className="modal-backdrop no-print" onClick={onClose}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-          <h2 style={{ margin: 0, fontSize: 19, color: '#0b2545' }}>
+          <h2 style={{ margin: 0, fontSize: 19, color: '#090D16' }}>
             {receipt ? 'Order Confirmed & Unlocked' : 'NursingExamGuides.com Checkout'}
           </h2>
           <button className="btn-secondary" style={{ padding: '6px 10px' }} onClick={() => { setReceipt(null); onClose(); }}>
@@ -120,7 +120,7 @@ export default function CheckoutModal({ open, onClose, cart, onOrderComplete }) 
               {promoError && <div style={{ fontSize: 12, color: '#b91c1c', marginTop: 4 }}>{promoError}</div>}
             </div>
 
-            <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: 10, padding: 12, marginBottom: 14, fontSize: 13 }}>
+            <div style={{ background: '#EEF5FF', border: '1px solid #B7D2FA', borderRadius: 10, padding: 12, marginBottom: 14, fontSize: 13 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>Subtotal ({cart.length} items)</span>
                 <span>${subtotal.toFixed(2)}</span>

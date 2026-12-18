@@ -428,17 +428,20 @@ export default function App() {
         />
       )}
 
-      {/* ==================== MINT-ACCENTED (#DDF5F0) STRUCTURED FOOTER ==================== */}
+      {/* ==================== EAGLE OBSIDIAN-COBALT FOOTER ==================== */}
       <footer id="site-footer" className="mint-footer no-print">
         <div className="container">
           <div className="mint-footer-grid">
             <div>
               <div className="footer-brand-row">
                 <img
-                  src="/logo-transparent.png"
+                  src="/favicon.png"
                   alt="NursingExamGuides.com Official Eagle Logo"
-                  className="footer-eagle-logo"
+                  className="footer-brand-eagle"
                 />
+                <span className="footer-brand-wordmark">
+                  Nursing<span className="footer-brand-exam">Exam</span>Guides.com
+                </span>
               </div>
               <p className="footer-summary">
                 Blended Nursing Study Guides and Post-Examination Analysis Review Sets built for PN, ADN/ASN, BSN, MSN/NP, ATI, HESI, and NCLEX sitting exams.

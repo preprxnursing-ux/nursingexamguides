@@ -142,11 +142,22 @@ export default function ReplicaExamViewer({
   if (!unitId) {
     return (
       <div className="container page-section">
+        <div className="page-accent-banner">
+          <div>
+            <span className="page-accent-eyebrow">
+              <FileCheck2 size={13} /> Proctored Sitting Simulator &amp; Guide Reader
+            </span>
+            <h1>School-Specific Replica Exam Engine</h1>
+            <p>
+              Use the 3-Step Cascading Selector on the Storefront or Catalog page to select any University, Course Code, and Course Unit to launch its authentic proctored replica template.
+            </p>
+          </div>
+        </div>
         <div className="selector-panel" style={{ textAlign: 'center', padding: 48 }}>
-          <FileCheck2 size={40} color="#0b2545" />
-          <h2 style={{ margin: '12px 0 6px', color: '#0b2545' }}>School-Specific Replica Exam Engine</h2>
-          <p style={{ color: '#64748b', maxWidth: 560, margin: '0 auto 18px' }}>
-            Use the 3-Step Cascading Selector on the Storefront or Catalog page to select any University, Course Code, and Course Unit to launch its authentic proctored replica template.
+          <FileCheck2 size={40} color="#1249B8" />
+          <h2 style={{ margin: '12px 0 6px', color: '#090D16' }}>Select a Course Unit to Launch</h2>
+          <p style={{ color: '#4A5A75', maxWidth: 560, margin: '0 auto' }}>
+            Once selected, you can toggle seamlessly between the Blended Master Study Guide and Post-Examination Analysis Sets (A–G).
           </p>
         </div>
       </div>
@@ -171,6 +182,20 @@ export default function ReplicaExamViewer({
 
   return (
     <div className="container page-section">
+      <div className="page-accent-banner no-print">
+        <div>
+          <span className="page-accent-eyebrow">
+            <FileCheck2 size={13} /> Interactive Study Guide &amp; Exam Simulator
+          </span>
+          <h1>{u ? `${u.short_name} — ${c?.code}: ${unit?.title}` : 'School-Specific Replica Exam Engine'}</h1>
+          <p>
+            {docMode === 'guide'
+              ? 'High-yield Blended Master Study Guide rendered inside your school’s official exam blueprint layout.'
+              : `Post-Examination Analysis Set ${setLetter} (${examMode === 'proctored' ? 'Proctored Sitting Simulator' : 'Study Audit View'})`}
+          </p>
+        </div>
+      </div>
+
       {/* Interactive Toolbar (Hidden in PDF Print) */}
       <div className="replica-controls no-print">
         <div className="replica-toolbar-group">
@@ -257,14 +282,14 @@ export default function ReplicaExamViewer({
               onChange={(e) => setCohortLabel(e.target.value)}
             />
           </label>
-          <span style={{ fontSize: 12.5, color: isPurchased ? '#15803d' : '#0b2545', fontWeight: 700 }}>
+          <span style={{ fontSize: 12.5, color: isPurchased ? '#1249B8' : '#090D16', fontWeight: 700 }}>
             {isPurchased ? 'Full Purchased Access Unlocked' : 'Interactive Storefront Preview (All 25 Items & Rationales Active)'}
           </span>
         </div>
 
         {docMode === 'set' && examMode === 'proctored' && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ fontWeight: 800, fontSize: 14, color: secondsLeft < 300 ? '#b91c1c' : '#0b2545' }}>
+            <span style={{ fontWeight: 800, fontSize: 14, color: secondsLeft < 300 ? '#b91c1c' : '#090D16' }}>
               <Clock size={14} style={{ verticalAlign: '-2px', marginRight: 4 }} />
               {formatTimer(secondsLeft)}
             </span>

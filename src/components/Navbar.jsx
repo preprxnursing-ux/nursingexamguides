@@ -60,7 +60,7 @@ export default function Navbar({
                 className="brand-eagle-img"
               />
               <span>
-                <span className="brand-name">NursingExamGuides.com</span>
+                <span className="brand-name">Nursing<span className="brand-exam-span">Exam</span>Guides.com</span>
                 <span className="brand-tag">U.S. Proctored Sitting Exam Prep</span>
               </span>
             </button>
@@ -202,9 +202,9 @@ export default function Navbar({
         <div className="mobile-drawer-backdrop" onClick={() => setMobileDrawerOpen(false)}>
           <div className="mobile-slide-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-drawer-head">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 800, color: '#0B2545', fontSize: 15 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 800, color: '#090D16', fontSize: 15 }}>
                 <img src="/favicon.png" alt="NursingExamGuides.com" style={{ height: 28, width: 'auto' }} />
-                NursingExamGuides.com
+                <span>Nursing<span className="brand-exam-span">Exam</span>Guides.com</span>
               </span>
               <button
                 type="button"

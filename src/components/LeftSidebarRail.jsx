@@ -86,7 +86,7 @@ export default function LeftSidebarRail({
           aria-expanded={unisOpen}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Building2 size={14} color="#0B6BDB" /> Universities &amp; Boards ({universities.length})
+            <Building2 size={14} color="#1D63ED" /> Universities &amp; Boards ({universities.length})
           </span>
           {unisOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
         </button>
@@ -117,7 +117,7 @@ export default function LeftSidebarRail({
           aria-expanded={tracksOpen}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Filter size={14} color="#0B6BDB" /> Filter by Track
+            <Filter size={14} color="#1D63ED" /> Filter by Track
           </span>
           {tracksOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
         </button>
