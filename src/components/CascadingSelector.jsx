@@ -1,5 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Lock, Unlock, BookOpen, Layers, PackageCheck, Eye, ShoppingCart, CheckCircle2 } from 'lucide-react';
+import {
+  GraduationCap,
+  Check,
+  Lock,
+  Landmark,
+  BookOpen,
+  ClipboardCheck,
+  Layers,
+  PackageCheck,
+  Eye,
+  ShoppingCart,
+  CheckCircle2
+} from 'lucide-react';
 import { api } from '../api.js';
 
 export default function CascadingSelector({
@@ -91,119 +103,242 @@ export default function CascadingSelector({
   const activeSetObj = shelf?.products?.reviewSets?.find((s) => s.setLetter === selectedSetLetter) || shelf?.products?.reviewSets?.[0];
 
   return (
-    <div className="selector-panel">
-      <div className="selector-header">
-        <div>
-          <h2>{title}</h2>
-          <p>Select your university, course code, and unit module below.</p>
+    <div className="selector-panel selector-panel-3d">
+      {/* 3D Curved Top Header Bar Matching Reference */}
+      <div className="selector-header-3d">
+        {/* Curved Metallic Navy, Gold & Ice-Blue 3D Hardware Header */}
+        <svg
+          className="selector-wave-svg"
+          viewBox="0 0 1200 84"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="negChassisNavy" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#051b3f" />
+              <stop offset="50%" stopColor="#0a3375" />
+              <stop offset="100%" stopColor="#06204a" />
+            </linearGradient>
+            <linearGradient id="negTabNavy" x1="0" y1="0" x2="0.85" y2="1">
+              <stop offset="0%" stopColor="#0b367a" />
+              <stop offset="38%" stopColor="#0f4799" />
+              <stop offset="78%" stopColor="#072759" />
+              <stop offset="100%" stopColor="#051b3f" />
+            </linearGradient>
+            <linearGradient id="negGoldRibbon" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#d97706" />
+              <stop offset="30%" stopColor="#facc15" />
+              <stop offset="65%" stopColor="#fef08a" />
+              <stop offset="88%" stopColor="#eab308" />
+              <stop offset="100%" stopColor="#b45309" />
+            </linearGradient>
+            <linearGradient id="negIceCrescent" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#cfe7ff" />
+              <stop offset="45%" stopColor="#ffffff" />
+              <stop offset="85%" stopColor="#bfdbfe" />
+              <stop offset="100%" stopColor="#93c5fd" />
+            </linearGradient>
+            <linearGradient id="negTrayTopFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#eaf3ff" />
+              <stop offset="100%" stopColor="#f7fbff" />
+            </linearGradient>
+          </defs>
+
+          {/* 1. Outer Dark Navy Bezel Silhouette (with raised left tab + lowered right rim) */}
+          <path
+            d="M 0,84 L 0,24 Q 0,0 24,0 L 604,0 C 648,0 658,18 706,18 L 1176,18 Q 1200,18 1200,42 L 1200,84 Z"
+            fill="url(#negChassisNavy)"
+          />
+
+          {/* 2. Frosted Ice-Blue Metallic Chrome Liner inside outer navy bezel */}
+          <path
+            d="M 4,84 L 4,66 L 560,66 C 632,66 664,40 780,32 C 920,23 1075,22 1176,22 Q 1196,22 1196,42 L 1196,84 Z"
+            fill="url(#negIceCrescent)"
+          />
+
+          {/* 3. Seamless Inner White/Ice Tray Transition */}
+          <path
+            d="M 8,84 L 8,71 L 565,71 C 635,71 676,58 795,52 C 930,45 1080,33 1192,29 L 1192,84 Z"
+            fill="url(#negTrayTopFill)"
+          />
+
+          {/* 4. Sweeping Metallic Gold S-Wave Ribbon */}
+          <path
+            d="M 555,66 C 625,66 662,48 775,44 C 915,39 1075,30 1185,22 L 1187,28 C 1075,38 920,48 782,53 C 668,57 628,71 555,71 Z"
+            fill="url(#negGoldRibbon)"
+          />
+
+          {/* 5. Main Glossy Dark Navy Left Tab + Sweeping Upper Right Arch */}
+          <path
+            d="M 4,66 L 4,24 Q 4,4 24,4 L 602,4 C 644,4 654,22 704,22 L 1176,22 Q 1184,22 1188,24 C 1075,31 918,40 778,45 C 665,49 628,66 560,66 Z"
+            fill="url(#negTabNavy)"
+          />
+
+          {/* 6. Crisp Top-Edge Specular Rim on Left Tab */}
+          <path
+            d="M 24,5 L 600,5 C 642,5 653,23 704,23 L 1170,23"
+            fill="none"
+            stroke="rgba(186, 230, 253, 0.55)"
+            strokeWidth="1.4"
+          />
+        </svg>
+
+        <div className="selector-tab-band">
+          <div className="selector-cap-medallion" aria-hidden="true">
+            <GraduationCap size={26} strokeWidth={2.1} />
+          </div>
+          <h2 className="selector-title-3d">{title}</h2>
         </div>
-        {selectedUnitId && (
-          <span className="step-badge" style={{ background: '#dcfce7', color: '#166534', fontWeight: 700, padding: '5px 10px' }}>
-            <CheckCircle2 size={13} style={{ verticalAlign: '-2px', marginRight: 4 }} />
-            Product Shelf Unlocked
-          </span>
-        )}
       </div>
 
-      {/* 3-Step Cascading Dropdowns */}
-      <div className="dropdown-grid">
-        {/* Dropdown 1 */}
-        <div className="dropdown-step active-step">
-          <div className="step-label">
-            <span>Step 1 &bull; University / Board</span>
-            <span className="step-badge step-badge-active"><CheckCircle2 size={11} /> Ready</span>
+      {/* Inner 3D Frosted Tray */}
+      <div className="selector-inner-tray">
+        <div className="selector-subbar">
+          <div className="selector-instruction-line">
+            <span className="selector-gold-pill" aria-hidden="true" />
+            <p>Select your university, course code, and unit module below.</p>
           </div>
-          <select
-            aria-label="Select Your University or Exam Board"
-            className="step-select"
-            value={selectedUniId}
-            onChange={(e) => {
-              setSelectedUniId(e.target.value);
-              setSelectedCourseId('');
-              setSelectedUnitId('');
-            }}
-          >
-            <option value="">Select University or Board</option>
-            {universities.map((uni) => (
-              <option key={uni.id} value={uni.id}>
-                {uni.name} ({uni.tracks.join(' / ')})
-              </option>
-            ))}
-          </select>
-          <div className="step-hint">
-            12 U.S. Nursing Universities + ATI / HESI / NCLEX
-          </div>
+          {selectedUnitId && (
+            <span className="step-badge step-badge-ready-3d">
+              <CheckCircle2 size={13} />
+              Product Shelf Unlocked
+            </span>
+          )}
         </div>
 
-        {/* Dropdown 2 */}
-        <div className={`dropdown-step ${selectedUniId ? 'active-step' : 'locked-step'}`}>
-          <div className="step-label">
-            <span>Step 2 &bull; Program &amp; Course</span>
-            <span className={`step-badge ${selectedUniId ? '' : 'locked'}`}>
-              {selectedUniId ? <Unlock size={10} /> : <Lock size={10} />} {selectedUniId ? `${courses.length} Courses` : 'Locked'}
-            </span>
-          </div>
-          <select
-            aria-label="Select Program Track and Course Code"
-            className="step-select"
-            disabled={!selectedUniId || loadingCourses}
-            value={selectedCourseId}
-            onChange={(e) => {
-              setSelectedCourseId(e.target.value);
-              setSelectedUnitId('');
-            }}
-          >
-            <option value="">
-              {!selectedUniId
-                ? 'Choose Step 1 first'
-                : loadingCourses
-                  ? 'Loading courses...'
-                  : 'Select Course & Track'}
-            </option>
-            {courses.map((course) => (
-              <option key={course.id} value={course.id}>
-                [{course.program_track}] {course.code} — {course.title}
-              </option>
-            ))}
-          </select>
-          <div className="step-hint">
-            PN, ADN/ASN, BSN &amp; MSN/NP sitting-exam courses
-          </div>
-        </div>
+        {/* 3-Step Cascading 3D Cards */}
+        <div className="dropdown-grid dropdown-grid-3d">
+          {/* Card 1: University / Board */}
+          <div className="dropdown-step step-card-3d active-step">
+            <div className="step-card-head-3d">
+              <div className="step-head-left">
+                <span className="step-num-gold">1</span>
+                <span className="step-head-title">STEP 1 - UNIVERSITY / BOARD</span>
+              </div>
+              <span className="step-pill-3d is-ready">
+                <Check size={12} strokeWidth={3} /> READY
+              </span>
+            </div>
 
-        {/* Dropdown 3 */}
-        <div className={`dropdown-step ${selectedCourseId ? 'active-step' : 'locked-step'}`}>
-          <div className="step-label">
-            <span>Step 3 &bull; Unit / Exam Module</span>
-            <span className={`step-badge ${selectedCourseId ? '' : 'locked'}`}>
-              {selectedCourseId ? <Unlock size={10} /> : <Lock size={10} />} {selectedCourseId ? `${units.length} Units` : 'Locked'}
-            </span>
+            <div className="step-card-body-3d">
+              <div className="step-select-wrap-3d">
+                <select
+                  aria-label="Select Your University or Exam Board"
+                  className="step-select step-select-3d"
+                  value={selectedUniId}
+                  onChange={(e) => {
+                    setSelectedUniId(e.target.value);
+                    setSelectedCourseId('');
+                    setSelectedUnitId('');
+                  }}
+                >
+                  <option value="">Select University or Board</option>
+                  {universities.map((uni) => (
+                    <option key={uni.id} value={uni.id}>
+                      {uni.name} ({uni.tracks.join(' / ')})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="step-footer-3d">
+                <Landmark size={20} strokeWidth={1.9} className="step-footer-icon" />
+                <span className="step-footer-sep" aria-hidden="true" />
+                <span>12 U.S. Nursing Universities &amp; ATI / HESI / NCLEX</span>
+              </div>
+            </div>
           </div>
-          <select
-            aria-label="Select Specific Course Unit or Exam Module"
-            className="step-select"
-            disabled={!selectedCourseId || loadingUnits}
-            value={selectedUnitId}
-            onChange={(e) => setSelectedUnitId(e.target.value)}
-          >
-            <option value="">
-              {!selectedCourseId
-                ? 'Choose Step 2 first'
-                : loadingUnits
-                  ? 'Loading exam modules...'
-                  : 'Select Unit or Exam'}
-            </option>
-            {units.map((unit) => (
-              <option key={unit.id} value={unit.id}>
-                {unit.title}
-              </option>
-            ))}
-          </select>
-          <div className="step-hint">
-            Weekly units, midterms &amp; cumulative predictor finals
+
+          {/* Card 2: Program & Course */}
+          <div className={`dropdown-step step-card-3d ${selectedUniId ? 'active-step' : 'locked-step'}`}>
+            <div className="step-card-head-3d">
+              <div className="step-head-left">
+                <span className="step-num-gold">2</span>
+                <span className="step-head-title">STEP 2 - PROGRAM &amp; COURSE</span>
+              </div>
+              <span className={`step-pill-3d ${selectedUniId ? 'is-ready' : 'is-locked'}`}>
+                {selectedUniId ? <Check size={12} strokeWidth={3} /> : <Lock size={11} strokeWidth={2.4} />}
+                {selectedUniId ? `${courses.length} READY` : 'LOCKED'}
+              </span>
+            </div>
+
+            <div className="step-card-body-3d">
+              <div className="step-select-wrap-3d">
+                <select
+                  aria-label="Select Program Track and Course Code"
+                  className="step-select step-select-3d"
+                  disabled={!selectedUniId || loadingCourses}
+                  value={selectedCourseId}
+                  onChange={(e) => {
+                    setSelectedCourseId(e.target.value);
+                    setSelectedUnitId('');
+                  }}
+                >
+                  <option value="">
+                    {!selectedUniId
+                      ? 'Choose Step 1 first'
+                      : loadingCourses
+                        ? 'Loading courses...'
+                        : 'Select Course & Track'}
+                  </option>
+                  {courses.map((course) => (
+                    <option key={course.id} value={course.id}>
+                      [{course.program_track}] {course.code} — {course.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="step-footer-3d">
+                <BookOpen size={20} strokeWidth={1.9} className="step-footer-icon" />
+                <span className="step-footer-sep" aria-hidden="true" />
+                <span>PN, ADN/ASN, BSN &amp; MSN/NP sitting-exam courses</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 3: Unit / Exam Module */}
+          <div className={`dropdown-step step-card-3d ${selectedCourseId ? 'active-step' : 'locked-step'}`}>
+            <div className="step-card-head-3d">
+              <div className="step-head-left">
+                <span className="step-num-gold">3</span>
+                <span className="step-head-title">STEP 3 - UNIT / EXAM MODULE</span>
+              </div>
+              <span className={`step-pill-3d ${selectedCourseId ? 'is-ready' : 'is-locked'}`}>
+                {selectedCourseId ? <Check size={12} strokeWidth={3} /> : <Lock size={11} strokeWidth={2.4} />}
+                {selectedCourseId ? `${units.length} READY` : 'LOCKED'}
+              </span>
+            </div>
+
+            <div className="step-card-body-3d">
+              <div className="step-select-wrap-3d">
+                <select
+                  aria-label="Select Specific Course Unit or Exam Module"
+                  className="step-select step-select-3d"
+                  disabled={!selectedCourseId || loadingUnits}
+                  value={selectedUnitId}
+                  onChange={(e) => setSelectedUnitId(e.target.value)}
+                >
+                  <option value="">
+                    {!selectedCourseId
+                      ? 'Choose Step 2 first'
+                      : loadingUnits
+                        ? 'Loading exam modules...'
+                        : 'Select Unit or Exam'}
+                  </option>
+                  {units.map((unit) => (
+                    <option key={unit.id} value={unit.id}>
+                      {unit.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="step-footer-3d">
+                <ClipboardCheck size={20} strokeWidth={1.9} className="step-footer-icon" />
+                <span className="step-footer-sep" aria-hidden="true" />
+                <span>View units, midterms &amp; cumulative practice tests</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
       {/* Unlocked Product Shelf */}
       {loadingShelf && (
@@ -369,6 +504,7 @@ export default function CascadingSelector({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
