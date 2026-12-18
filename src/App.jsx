@@ -347,53 +347,12 @@ export default function App() {
 
       {/* ==================== HOME STOREFRONT ==================== */}
       {activeTab === 'home' && (
-        <>
-          {/* Mint-Aqua Gradient Hero */}
-          <section className="hero-blueprint">
-            <div className="container">
-              <div className="hero-top-row">
-                <div className="hero-header">
-                  <h1 className="hero-title">
-                    Pass Every Nursing Exam.
-                    <span className="hero-title-sky">Study Your Exact Blueprint.</span>
-                  </h1>
-                  <p className="hero-lead">
-                    Unit study guides &amp; practice Sets A–G across {healthStats?.universities || 13} U.S. nursing programs.
-                  </p>
-                </div>
+        <div className="home-grid-wrapper">
+          {/* Full-bleed Changing Mint-Aqua Hero Backdrop */}
+          <div className="hero-mint-backdrop" aria-hidden="true" />
 
-                <a
-                  href="/"
-                  className="hero-logo-link"
-                  aria-label="NursingExamGuides.com Home"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setActiveTab('home');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                >
-                  <StackedEagleLogo surface="light" size="hero" />
-                </a>
-              </div>
-
-              <div id="exam-finder-section">
-                <CascadingSelector
-                  universities={universities}
-                  selectedUniId={selectedUniId}
-                  setSelectedUniId={setSelectedUniId}
-                  selectedCourseId={selectedCourseId}
-                  setSelectedCourseId={setSelectedCourseId}
-                  selectedUnitId={selectedUnitId}
-                  setSelectedUnitId={setSelectedUnitId}
-                  onAddToCart={handleAddToCart}
-                  onLaunchReplica={handleLaunchReplica}
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* Main Workspace Below Hero: Collapsible Left-Margin Sidebar Rail + Unified Schools & Supporting Sections */}
-          <div className="container main-shell">
+          {/* Left Margin Quick Navigator: starts directly below navbar logo */}
+          <div className="home-rail-slot no-print">
             <LeftSidebarRail
               universities={universities}
               activeTrack={activeTrack}
@@ -403,8 +362,52 @@ export default function App() {
               onNavigateTab={setActiveTab}
               onScrollToSection={scrollToSection}
             />
+          </div>
 
-            <main className="main-content">
+          {/* Right Column Row 1: Hero Headline, Eagle Logo & 3D Exam Finder */}
+          <section className="hero-blueprint-content">
+            <div className="hero-top-row">
+              <div className="hero-header">
+                <h1 className="hero-title">
+                  Pass Every Nursing Exam.
+                  <span className="hero-title-sky">Study Your Exact Blueprint.</span>
+                </h1>
+                <p className="hero-lead">
+                  Unit study guides &amp; practice Sets A–G across {healthStats?.universities || 13} U.S. nursing programs.
+                </p>
+              </div>
+
+              <a
+                href="/"
+                className="hero-logo-link"
+                aria-label="NursingExamGuides.com Home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveTab('home');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                <StackedEagleLogo surface="light" size="hero" />
+              </a>
+            </div>
+
+            <div id="exam-finder-section">
+              <CascadingSelector
+                universities={universities}
+                selectedUniId={selectedUniId}
+                setSelectedUniId={setSelectedUniId}
+                selectedCourseId={selectedCourseId}
+                setSelectedCourseId={setSelectedCourseId}
+                selectedUnitId={selectedUnitId}
+                setSelectedUnitId={setSelectedUnitId}
+                onAddToCart={handleAddToCart}
+                onLaunchReplica={handleLaunchReplica}
+              />
+            </div>
+          </section>
+
+          {/* Right Column Row 2: Search Results, Schools Showcase & Supporting Sections */}
+          <main className="main-content home-main-slot">
               {/* Live Search Results Panel wired to Navbar Searchbar */}
               {searchQuery.trim() && (
                 <section id="search-results-section" className="global-search-panel">
@@ -586,8 +589,7 @@ export default function App() {
                 </div>
               </section>
             </main>
-          </div>
-        </>
+        </div>
       )}
 
       {/* ==================== CATALOG PAGE ==================== */}

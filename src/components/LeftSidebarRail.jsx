@@ -85,8 +85,8 @@ export default function LeftSidebarRail({
           onClick={() => setUnisOpen((prev) => !prev)}
           aria-expanded={unisOpen}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Building2 size={14} color="#0B6BDB" /> Universities &amp; Boards ({universities.length})
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <Building2 size={13} color="#0B6BDB" /> Universities ({universities.length})
           </span>
           {unisOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
         </button>
@@ -116,8 +116,8 @@ export default function LeftSidebarRail({
           onClick={() => setTracksOpen((prev) => !prev)}
           aria-expanded={tracksOpen}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Filter size={14} color="#0B6BDB" /> Filter by Track
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <Filter size={13} color="#0B6BDB" /> Filter by Track
           </span>
           {tracksOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
         </button>
@@ -163,7 +163,7 @@ export default function LeftSidebarRail({
             setTimeout(() => onScrollToSection('included-section'), 60);
           }}
         >
-          Promo: NCLEX15 &bull; BUNDLE20
+          NCLEX15 &bull; BUNDLE20
         </button>
         <button
           type="button"
