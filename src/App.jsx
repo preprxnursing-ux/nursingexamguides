@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ShieldCheck, Sparkles, FileText, Layers, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, FileText, Layers, Award } from 'lucide-react';
 import { api } from './api.js';
 import Navbar from './components/Navbar.jsx';
+import LeftSidebarRail from './components/LeftSidebarRail.jsx';
 import CascadingSelector from './components/CascadingSelector.jsx';
+import SchoolsShowcase from './components/SchoolsShowcase.jsx';
 import ReplicaExamViewer from './components/ReplicaExamViewer.jsx';
 import CatalogPage from './components/CatalogPage.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
@@ -22,6 +24,11 @@ export default function App() {
   const [selectedUniId, setSelectedUniId] = useState(initialParams.get('uni') || '');
   const [selectedCourseId, setSelectedCourseId] = useState(initialParams.get('course') || '');
   const [selectedUnitId, setSelectedUnitId] = useState(initialParams.get('unit') || '');
+
+  // Unified Schools Showcase + Left Sidebar state
+  const [activeTrack, setActiveTrack] = useState('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showcaseUniId, setShowcaseUniId] = useState(initialParams.get('uni') || '');
 
   // Replica Engine active target
   const [replicaTarget, setReplicaTarget] = useState({
@@ -82,6 +89,13 @@ export default function App() {
     setTimeout(() => setToastMsg(''), 3000);
   };
 
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const handleAddToCart = (item) => {
     setCart((prev) => {
       if (prev.some((p) => p.sku === item.sku)) {
@@ -110,48 +124,44 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleQuickSchoolReplica = async (uniId) => {
-    const courses = await api.getCourses(uniId);
-    if (courses.length > 0) {
-      const units = await api.getUnits(courses[0].id);
-      if (units.length > 0) {
-        setSelectedUniId(uniId);
-        setSelectedCourseId(courses[0].id);
-        setSelectedUnitId(units[0].id);
-        handleLaunchReplica({ unitId: units[0].id, mode: 'set', setLetter: 'A' });
-      }
-    }
+  const handleQuickSelectUniversity = (uniId) => {
+    setActiveTrack('ALL');
+    setActiveTab('home');
+    setShowcaseUniId(uniId);
+    setSelectedUniId(uniId);
+    setTimeout(() => {
+      const target = document.getElementById(`school-drawer-${uniId}`) || document.getElementById('all-schools-section');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 90);
+  };
+
+  const handleSearchSubmit = (q) => {
+    setSearchQuery(q);
+    setActiveTrack('ALL');
+    setActiveTab('home');
+    setTimeout(() => scrollToSection('all-schools-section'), 60);
   };
 
   const libraryItemCount = orders.reduce((sum, o) => sum + (o.items?.length || 0), 0);
 
   return (
-    <div>
+    <div className="app-root">
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         cartCount={cart.length}
         onOpenCart={() => setCartOpen(true)}
         libraryCount={libraryItemCount}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        onSearchSubmit={handleSearchSubmit}
+        onScrollToSection={scrollToSection}
+        universities={universities}
+        onQuickSelectUniversity={handleQuickSelectUniversity}
       />
 
       {toastMsg && !cartOpen && (
-        <div
-          className="no-print"
-          style={{
-            position: 'fixed',
-            bottom: 20,
-            left: 20,
-            zIndex: 80,
-            background: '#0b2545',
-            color: '#fff',
-            padding: '10px 16px',
-            borderRadius: 10,
-            fontWeight: 700,
-            fontSize: 13,
-            boxShadow: '0 8px 24px rgba(0,0,0,0.2)'
-          }}
-        >
+        <div className="toast-banner no-print">
           {toastMsg}
         </div>
       )}
@@ -159,169 +169,137 @@ export default function App() {
       {/* ==================== HOME STOREFRONT ==================== */}
       {activeTab === 'home' && (
         <>
-          <section className="hero-section">
+          {/* Deep Navy Blueprint-Grid Hero */}
+          <section className="hero-blueprint">
             <div className="container">
               <div className="hero-header">
                 <span className="hero-eyebrow">
-                  <ShieldCheck size={14} /> Tailored to U.S. Nursing Proctored Sitting Exams
+                  <ShieldCheck size={14} /> Built for U.S. Nursing Proctored Sitting Exams
                 </span>
                 <h1 className="hero-title">
-                  Train Inside Your Exact University&apos;s Sitting-Exam Blueprint Before Test Day.
+                  Master Every Proctored Nursing Exam
+                  <span className="hero-title-sky">Inside Your University&apos;s Exact Blueprint.</span>
                 </h1>
                 <p className="hero-lead">
-                  Pick your school, course, and upcoming unit exam to unlock tailored study guides and practice sets. Every guide and question mirrors your proctored exam format with step-by-step clinical rationales.
+                  Select your nursing school, course code, and unit module to unlock Blended Master Study Guides and 25-question Post-Examination Analysis Sets (Sets A–G).
                 </p>
+                <div className="hero-trust-inline">
+                  <span><strong>{healthStats?.universities || 13}</strong> Institutions</span>
+                  <span className="trust-sep">&bull;</span>
+                  <span><strong>{healthStats?.courses || 63}+</strong> Courses</span>
+                  <span className="trust-sep">&bull;</span>
+                  <span><strong>{healthStats?.units || 510}+</strong> Unit Modules</span>
+                </div>
               </div>
 
-              {/* 3-Step Cascading Dropdown Selector Right in the Hero */}
-              <CascadingSelector
+              <div id="exam-finder-section">
+                <CascadingSelector
+                  universities={universities}
+                  selectedUniId={selectedUniId}
+                  setSelectedUniId={setSelectedUniId}
+                  selectedCourseId={selectedCourseId}
+                  setSelectedCourseId={setSelectedCourseId}
+                  selectedUnitId={selectedUnitId}
+                  setSelectedUnitId={setSelectedUnitId}
+                  onAddToCart={handleAddToCart}
+                  onLaunchReplica={handleLaunchReplica}
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* Main Workspace: Collapsible Left-Margin Sidebar Rail + Unified Schools & Supporting Sections */}
+          <div className="container main-shell">
+            <LeftSidebarRail
+              universities={universities}
+              activeTrack={activeTrack}
+              onSelectTrack={setActiveTrack}
+              activeUniId={showcaseUniId}
+              onQuickSelectUniversity={handleQuickSelectUniversity}
+              onNavigateTab={setActiveTab}
+              onScrollToSection={scrollToSection}
+            />
+
+            <main className="main-content">
+              {/* Unified "All Nursing Schools Together" Section */}
+              <SchoolsShowcase
                 universities={universities}
-                selectedUniId={selectedUniId}
-                setSelectedUniId={setSelectedUniId}
-                selectedCourseId={selectedCourseId}
-                setSelectedCourseId={setSelectedCourseId}
-                selectedUnitId={selectedUnitId}
-                setSelectedUnitId={setSelectedUnitId}
+                activeTrack={activeTrack}
+                onSelectTrack={setActiveTrack}
+                searchQuery={searchQuery}
+                activeUniId={showcaseUniId}
+                onSelectUniversity={setShowcaseUniId}
                 onAddToCart={handleAddToCart}
                 onLaunchReplica={handleLaunchReplica}
               />
 
-              {/* Slim Aligned Trust Strip */}
-              <div className="trust-strip">
-                <div className="trust-item">
-                  <strong>{healthStats?.universities || 13}</strong>
-                  <span>Universities &amp; Exam Boards</span>
-                </div>
-                <div className="trust-item">
-                  <strong>{healthStats?.courses || 63}+</strong>
-                  <span>PN, ADN, BSN &amp; MSN/NP Courses</span>
-                </div>
-                <div className="trust-item">
-                  <strong>{healthStats?.units || 510}+</strong>
-                  <span>Granular Unit Exam Modules</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* School-Specific Exam Blueprints Showcase */}
-          <section className="container page-section">
-            <div className="section-heading">
-              <div>
-                <h2>School-Specific Sitting-Exam Templates</h2>
-                <p>Every study guide and practice set mirrors your university&apos;s exam format with yellow-highlighted lab values, vital signs, and medication hold parameters.</p>
-              </div>
-              <button className="btn-secondary" onClick={() => setActiveTab('catalog')}>
-                Browse All {universities.length} Institutions <ArrowRight size={14} />
-              </button>
-            </div>
-
-            <div className="uni-grid">
-              {universities.slice(0, 4).map((uni) => (
-                <div key={uni.id} className="uni-card">
-                  <div
-                    className="uni-card-top"
-                    style={{
-                      background: uni.primary_color,
-                      borderBottom: `4px solid ${uni.accent_color}`
-                    }}
-                  >
-                    <div style={{ fontSize: 11, opacity: 0.88, marginBottom: 4 }}>
-                      {uni.course_count} Courses &bull; {uni.unit_count} Unit Modules
-                    </div>
-                    <h3 style={{ margin: 0, fontSize: 17 }}>{uni.name}</h3>
+              {/* What's Included in Every Unit Pack */}
+              <section id="included-section" className="supporting-section">
+                <div className="section-heading">
+                  <div>
+                    <h2>What&apos;s Included in Every Unit Pack</h2>
+                    <p>Every guide and practice set mirrors your university&apos;s exam format with yellow-highlighted lab values, vital signs, and medication hold parameters.</p>
                   </div>
-                  <div className="uni-card-body">
+                </div>
+
+                <div className="included-grid">
+                  <div className="included-card">
+                    <span className="product-pill"><FileText size={12} /> Study Guides</span>
+                    <h3>Blended Unit Master Study Guides</h3>
+                    <p>
+                      High-yield system pathophysiology paired with medication hold limits, clinical comparison matrices, and bedside priority algorithms.
+                    </p>
+                  </div>
+
+                  <div className="included-card">
+                    <span className="product-pill"><Layers size={12} /> Sets A–G with Audits</span>
+                    <h3>Post-Exam Analysis Sets (25 Qs / Set)</h3>
+                    <p>
+                      Includes 5–6 SATA items per set plus a shaded Distractor Audit Box explaining the correct answer and why every wrong option is unsafe or premature.
+                    </p>
+                  </div>
+
+                  <div className="included-card">
+                    <span className="product-pill"><Award size={12} /> Print-Ready PDFs</span>
+                    <h3>Clean, Print-Ready PDFs</h3>
+                    <p>
+                      Formatted so questions and rationales never split awkwardly across pages—ready to print or download for final exam review.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              {/* Simple 3-Step How It Works Strip */}
+              <section id="how-it-works-section" className="supporting-section">
+                <div className="how-it-works-panel">
+                  <div className="section-heading" style={{ marginBottom: 20 }}>
                     <div>
-                      <p style={{ margin: '0 0 10px', color: '#334155', fontSize: 13 }}>{uni.rubric_title}</p>
-                      <div className="track-chips">
-                        {uni.tracks.map((t) => <span key={t} className="track-chip">{t}</span>)}
-                      </div>
+                      <h2>How It Works</h2>
+                      <p>Move from syllabus unit to proctored-exam confidence in three straightforward steps.</p>
                     </div>
-                    <button
-                      className="btn-primary"
-                      style={{ width: '100%', background: uni.primary_color }}
-                      onClick={() => handleQuickSchoolReplica(uni.id)}
-                    >
-                      Preview {uni.short_name} Exam
-                    </button>
+                  </div>
+
+                  <div className="how-grid">
+                    <div className="how-step">
+                      <span className="how-num">1</span>
+                      <h3>Choose Your University &amp; Unit</h3>
+                      <p>Click your nursing school card or use the 3-step selector to open your exact course code and unit exam module.</p>
+                    </div>
+                    <div className="how-step">
+                      <span className="how-num">2</span>
+                      <h3>Review Guides &amp; Take Sets A–G</h3>
+                      <p>Study the Blended Master Guide, then drill 25-question Sets A–G in Study Audit or timed Sitting Simulator mode.</p>
+                    </div>
+                    <div className="how-step">
+                      <span className="how-num">3</span>
+                      <h3>Audit Distractors &amp; Export PDFs</h3>
+                      <p>Master every distractor trap using the 4-part rationale box and export clean, print-ready PDFs for test week.</p>
+                    </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </section>
-
-          {/* 3-Pillar Feature Strip */}
-          <section className="container page-section">
-            <div className="section-heading">
-              <div>
-                <h2>Built for Proctored Sitting-Exam Mastery</h2>
-                <p>Every resource pairs clinical pathophysiology with option-by-option distractor analysis.</p>
-              </div>
-            </div>
-
-            <div className="shelf-grid">
-              <div className="product-card">
-                <div>
-                  <span className="product-pill"><FileText size={12} /> Blended Study Guides</span>
-                  <h3 className="product-title">Pathophysiology, Hold Limits &amp; Priority Algorithms</h3>
-                  <p className="product-desc">
-                    Each Blended Unit Master Study Guide pairs system pathophysiology with medication hold parameters, comparison tables, and yellow-highlighted clinical cues.
-                  </p>
-                </div>
-              </div>
-
-              <div className="product-card">
-                <div>
-                  <span className="product-pill"><Layers size={12} /> Sets A–G (175 Qs / Unit)</span>
-                  <h3 className="product-title">4-Part Post-Examination Distractor Audit Box</h3>
-                  <p className="product-desc">
-                    Every question includes the Correct Answer, Why This Comes First, Option-by-Option Distractor Trap Analysis, and a concise Unit Mastery Rule.
-                  </p>
-                </div>
-              </div>
-
-              <div className="product-card">
-                <div>
-                  <span className="product-pill"><Award size={12} /> Clean, Print-Ready PDFs</span>
-                  <h3 className="product-title">Clean, Print-Ready PDFs</h3>
-                  <p className="product-desc">
-                    Formatted so questions and rationales never split awkwardly across pages—ready to print or save as standalone study packets.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 3-Step How It Works Strip */}
-          <section className="container page-section" style={{ paddingTop: 12 }}>
-            <div className="how-it-works-panel">
-              <div className="section-heading" style={{ marginBottom: 22 }}>
-                <div>
-                  <h2>How It Works</h2>
-                  <p>Go from your syllabus unit to proctored-exam readiness in three steps.</p>
-                </div>
-              </div>
-
-              <div className="how-grid">
-                <div className="how-step">
-                  <span className="how-num">1</span>
-                  <h3>Pick Your Exam</h3>
-                  <p>Select your university, course code, and unit module in the 3-step selector to unlock your exact exam shelf.</p>
-                </div>
-                <div className="how-step">
-                  <span className="how-num">2</span>
-                  <h3>Study &amp; Practice</h3>
-                  <p>Review the Blended Master Study Guide and test yourself across 25-question Sets A–G with SATA items.</p>
-                </div>
-                <div className="how-step">
-                  <span className="how-num">3</span>
-                  <h3>Master Every Distractor</h3>
-                  <p>Audit why every wrong option is unsafe or premature, then export clean, print-ready PDFs for final review.</p>
-                </div>
-              </div>
-            </div>
-          </section>
+              </section>
+            </main>
+          </div>
         </>
       )}
 
@@ -368,14 +346,51 @@ export default function App() {
         />
       )}
 
-      {/* Footer */}
-      <footer className="no-print" style={{ background: '#071930', color: '#cbd5e1', padding: '32px 0', marginTop: 40 }}>
-        <div className="container footer-inner">
-          <div>
-            <strong style={{ color: '#fff' }}>NursingExamGuides.com</strong> &mdash; Blended Nursing Study Guides &amp; Post-Examination Analysis Review Sets
+      {/* ==================== MINT-ACCENTED (#DDF5F0) STRUCTURED FOOTER ==================== */}
+      <footer id="site-footer" className="mint-footer no-print">
+        <div className="container">
+          <div className="mint-footer-grid">
+            <div>
+              <div className="footer-brand-row">
+                <span className="brand-mark">NEG</span>
+                <strong style={{ fontSize: 16, color: '#0B2545' }}>NursingExamGuides.com</strong>
+              </div>
+              <p className="footer-summary">
+                Blended Nursing Study Guides and Post-Examination Analysis Review Sets built for PN, ADN/ASN, BSN, MSN/NP, ATI, HESI, and NCLEX sitting exams.
+              </p>
+            </div>
+
+            <div>
+              <div className="footer-col-title">Quick Links</div>
+              <div className="footer-links-list">
+                <button type="button" onClick={() => { setActiveTab('home'); setTimeout(() => scrollToSection('all-schools-section'), 60); }}>
+                  All Universities &amp; Boards
+                </button>
+                <button type="button" onClick={() => { setActiveTab('home'); setTimeout(() => scrollToSection('exam-finder-section'), 60); }}>
+                  3-Step Exam Finder
+                </button>
+                <button type="button" onClick={() => { setActiveTab('replica'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                  Exam Engine
+                </button>
+                <button type="button" onClick={() => { setActiveTab('library'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                  My Exam Library
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div className="footer-col-title">Student Support &amp; Promos</div>
+              <p className="footer-meta-line">
+                Email: <strong>support@nursingexamguides.com</strong>
+              </p>
+              <p className="footer-meta-line">
+                Promo Codes: <strong>NCLEX15</strong> (15% off) &bull; <strong>BUNDLE20</strong> (20% off)
+              </p>
+            </div>
           </div>
-          <div className="footer-right">
-            <span>Support: <strong style={{ color: '#fde68a' }}>support@nursingexamguides.com</strong></span>
+
+          <div className="mint-footer-bottom">
+            <span>&copy; {new Date().getFullYear()} NursingExamGuides.com. All rights reserved.</span>
             <button
               type="button"
               className="footer-admin-link"
