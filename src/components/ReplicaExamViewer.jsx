@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Printer, Download, BookOpen, CheckSquare, Clock, Award, RotateCcw, FileCheck2 } from 'lucide-react';
+import { Printer, Download, BookOpen, CheckSquare, Clock, Award, RotateCcw, FileCheck2, Flag } from 'lucide-react';
 import { api } from '../api.js';
+
+function loadSavedScores() {
+  try {
+    return JSON.parse(localStorage.getItem('neg_exam_scores_v1') || '{}');
+  } catch {
+    return {};
+  }
+}
 
 export default function ReplicaExamViewer({
   unitId,
@@ -20,6 +28,9 @@ export default function ReplicaExamViewer({
 
   // Interactive Proctored Sitting Simulator state
   const [answers, setAnswers] = useState({}); // { [questionNumber]: ['A', ...] }
+  const [flagged, setFlagged] = useState({}); // { [questionNumber]: true }
+  const [itemFilter, setItemFilter] = useState('all'); // 'all' | 'sata' | 'missed'
+  const [savedScores, setSavedScores] = useState(loadSavedScores);
   const [submitted, setSubmitted] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(45 * 60);
 
@@ -37,6 +48,8 @@ export default function ReplicaExamViewer({
     setLoading(true);
     setError('');
     setAnswers({});
+    setFlagged({});
+    setItemFilter('all');
     setSubmitted(false);
     setSecondsLeft(45 * 60);
 
@@ -96,6 +109,28 @@ export default function ReplicaExamViewer({
     };
   };
 
+  const toggleFlag = (qNum) => {
+    setFlagged((prev) => ({ ...prev, [qNum]: !prev[qNum] }));
+  };
+
+  const handleSubmitExam = () => {
+    setSubmitted(true);
+    const summary = computeScore();
+    const key = `${unitId}::${setLetter}`;
+    const nextScores = { ...savedScores, [key]: summary.pct };
+    setSavedScores(nextScores);
+    try {
+      localStorage.setItem('neg_exam_scores_v1', JSON.stringify(nextScores));
+    } catch {
+      // ignore storage quota errors
+    }
+  };
+
+  const jumpToQuestion = (qNum) => {
+    const el = document.getElementById(`exam-q-${qNum}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const formatTimer = (sec) => {
     const m = Math.floor(sec / 60).toString().padStart(2, '0');
     const s = (sec % 60).toString().padStart(2, '0');
@@ -144,15 +179,18 @@ export default function ReplicaExamViewer({
 
           {docMode === 'set' && (
             <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 5 }}>
-              {['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((letter) => (
-                <button
-                  key={letter}
-                  className={`set-pill-btn ${setLetter === letter ? 'selected' : ''}`}
-                  onClick={() => setSetLetter(letter)}
-                >
-                  {letter}
-                </button>
-              ))}
+              {['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((letter) => {
+                const scoreBadge = savedScores[`${unitId}::${letter}`];
+                return (
+                  <button
+                    key={letter}
+                    className={`set-pill-btn ${setLetter === letter ? 'selected' : ''}`}
+                    onClick={() => setSetLetter(letter)}
+                  >
+                    {letter}{scoreBadge !== undefined ? ` (${scoreBadge}%)` : ''}
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -217,11 +255,11 @@ export default function ReplicaExamViewer({
               {formatTimer(secondsLeft)}
             </span>
             {!submitted ? (
-              <button className="btn-primary" onClick={() => setSubmitted(true)}>
+              <button className="btn-primary" onClick={handleSubmitExam}>
                 Submit Sitting Exam
               </button>
             ) : (
-              <button className="btn-secondary" onClick={() => { setSubmitted(false); setAnswers({}); setSecondsLeft(45 * 60); }}>
+              <button className="btn-secondary" onClick={() => { setSubmitted(false); setAnswers({}); setFlagged({}); setItemFilter('all'); setSecondsLeft(45 * 60); }}>
                 <RotateCcw size={14} /> Retake Set {setLetter}
               </button>
             )}
@@ -438,22 +476,110 @@ export default function ReplicaExamViewer({
                     borderRadius: 6,
                     marginBottom: 16,
                     fontSize: 13,
-                    fontWeight: 600
+                    fontWeight: 600,
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: 10
                   }}
                 >
-                  {payload.setLabel} &bull; {payload.totalQuestions} Proctored Items ({payload.sataCount} SATA Items) &bull; Critical patient cues, abnormal labs, vital signs &amp; hold limits highlighted in yellow.
+                  <span>
+                    {payload.setLabel} &bull; {payload.totalQuestions} Items ({payload.sataCount} SATA) &bull; Yellow-highlighted clinical cues &amp; hold limits.
+                  </span>
+                  <div className="no-print" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className={`set-pill-btn ${itemFilter === 'all' ? 'selected' : ''}`}
+                      onClick={() => setItemFilter('all')}
+                    >
+                      All ({payload.items.length})
+                    </button>
+                    <button
+                      type="button"
+                      className={`set-pill-btn ${itemFilter === 'sata' ? 'selected' : ''}`}
+                      onClick={() => setItemFilter('sata')}
+                    >
+                      SATA Only ({payload.sataCount})
+                    </button>
+                    {submitted && (
+                      <button
+                        type="button"
+                        className={`set-pill-btn ${itemFilter === 'missed' ? 'selected' : ''}`}
+                        onClick={() => setItemFilter('missed')}
+                      >
+                        Missed Only
+                      </button>
+                    )}
+                  </div>
                 </div>
 
-                {payload.items.map((item) => {
+                {/* Proctored Question Navigator Grid */}
+                {examMode === 'proctored' && (
+                  <div className="q-nav-panel no-print">
+                    <div style={{ fontSize: 12, fontWeight: 700, color: '#334155', marginBottom: 8 }}>
+                      Sitting Exam Navigator &bull; Answered {Object.keys(answers).filter((k) => (answers[k] || []).length > 0).length} / {payload.items.length}
+                    </div>
+                    <div className="q-nav-grid">
+                      {payload.items.map((it) => {
+                        const ans = answers[it.questionNumber] || [];
+                        const isAnswered = ans.length > 0;
+                        const isFlagged = Boolean(flagged[it.questionNumber]);
+                        const isCorrect = [...ans].sort().join(',') === [...it.correctKeys].sort().join(',');
+                        let dotCls = 'q-nav-dot';
+                        if (submitted) {
+                          dotCls += isCorrect ? ' dot-correct' : ' dot-missed';
+                        } else if (isFlagged) {
+                          dotCls += ' dot-flagged';
+                        } else if (isAnswered) {
+                          dotCls += ' dot-answered';
+                        }
+                        return (
+                          <button
+                            type="button"
+                            key={it.questionNumber}
+                            className={dotCls}
+                            onClick={() => jumpToQuestion(it.questionNumber)}
+                            title={`Jump to Question ${it.questionNumber}`}
+                          >
+                            {it.questionNumber}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {payload.items
+                  .filter((item) => {
+                    if (itemFilter === 'sata') return item.type === 'sata';
+                    if (itemFilter === 'missed' && submitted) {
+                      const ans = [...(answers[item.questionNumber] || [])].sort().join(',');
+                      const truth = [...item.correctKeys].sort().join(',');
+                      return ans !== truth;
+                    }
+                    return true;
+                  })
+                  .map((item) => {
                   const selectedKeys = answers[item.questionNumber] || [];
 
                   return (
-                    <article key={`${payload.setLetter}-${item.questionNumber}`} className="replica-question-card">
+                    <article id={`exam-q-${item.questionNumber}`} key={`${payload.setLetter}-${item.questionNumber}`} className="replica-question-card">
                       <div className="q-meta-bar">
                         <strong style={{ color: u.primary_color, fontSize: 14 }}>
                           Question {item.questionNumber} of {payload.totalQuestions}
                         </strong>
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                          {examMode === 'proctored' && !submitted && (
+                            <button
+                              type="button"
+                              className={`set-pill-btn no-print ${flagged[item.questionNumber] ? 'selected' : ''}`}
+                              style={{ padding: '3px 8px', fontSize: 11, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                              onClick={() => toggleFlag(item.questionNumber)}
+                            >
+                              <Flag size={11} /> {flagged[item.questionNumber] ? 'Flagged' : 'Flag'}
+                            </button>
+                          )}
                           <span className={`q-type-badge ${item.type === 'sata' ? 'q-type-sata' : 'q-type-sba'}`}>
                             {item.type === 'sata' ? 'SATA — Select All That Apply' : 'Single Best Answer'}
                           </span>

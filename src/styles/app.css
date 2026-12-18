@@ -1008,6 +1008,55 @@ button {
   font-weight: 600;
 }
 
+.q-nav-panel {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.q-nav-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.q-nav-dot {
+  width: 34px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.q-nav-dot.dot-answered {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #ffffff;
+}
+
+.q-nav-dot.dot-flagged {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.q-nav-dot.dot-correct {
+  background: #dcfce7;
+  border-color: #10b981;
+  color: #166534;
+}
+
+.q-nav-dot.dot-missed {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
 .replica-watermark {
   text-align: center;
   font-size: 12px;

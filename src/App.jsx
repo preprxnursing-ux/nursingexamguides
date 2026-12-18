@@ -31,11 +31,17 @@ export default function App() {
     purchased: false
   });
 
-  // Cart & Orders
+  // Cart & Orders (persisted locally + synced with backend API)
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [orders, setOrders] = useState([]);
+  const [orders, setOrders] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('neg_orders_v1') || '[]');
+    } catch {
+      return [];
+    }
+  });
   const [toastMsg, setToastMsg] = useState('');
 
   const loadCurriculum = async () => {
@@ -46,8 +52,21 @@ export default function App() {
 
   const refreshOrders = async () => {
     try {
-      const data = await api.getOrders();
-      setOrders(data);
+      const serverOrders = await api.getOrders();
+      setOrders((prevLocal) => {
+        const mergedMap = new Map();
+        for (const o of [...serverOrders, ...prevLocal]) {
+          const key = o.order_number || o.id;
+          if (!mergedMap.has(key)) mergedMap.set(key, o);
+        }
+        const merged = Array.from(mergedMap.values());
+        try {
+          localStorage.setItem('neg_orders_v1', JSON.stringify(merged));
+        } catch {
+          // ignore storage quota errors
+        }
+        return merged;
+      });
     } catch (err) {
       console.error(err);
     }
@@ -384,8 +403,29 @@ export default function App() {
           if (goToLibrary === true) setActiveTab('library');
         }}
         cart={cart}
-        onOrderComplete={() => {
+        onOrderComplete={(newOrder) => {
           setCart([]);
+          if (newOrder) {
+            const normalizedOrder = {
+              id: newOrder.id,
+              order_number: newOrder.orderNumber,
+              customer_name: newOrder.customerName,
+              customer_email: newOrder.customerEmail,
+              cohort_label: newOrder.cohortLabel,
+              total: newOrder.total,
+              created_at: newOrder.createdAt,
+              items: newOrder.items || []
+            };
+            setOrders((prev) => {
+              const next = [normalizedOrder, ...prev.filter((o) => (o.order_number || o.id) !== normalizedOrder.order_number)];
+              try {
+                localStorage.setItem('neg_orders_v1', JSON.stringify(next));
+              } catch {
+                // ignore
+              }
+              return next;
+            });
+          }
           refreshOrders();
         }}
       />

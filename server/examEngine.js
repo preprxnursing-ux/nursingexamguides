@@ -2,11 +2,13 @@ import { getGuideProfile } from './clinicalBank.js';
 import { QUESTION_BANK } from './questionSeeds.js';
 import { QUESTION_BANK_EXTRA } from './questionSeedsExtra.js';
 import { QUESTION_BANK_CLINICAL } from './questionSeedsClinical.js';
+import { QUESTION_BANK_BOOST } from './questionSeedsDomainBoost.js';
 
 const ALL_QUESTIONS = [
   ...QUESTION_BANK,
   ...QUESTION_BANK_EXTRA,
-  ...QUESTION_BANK_CLINICAL
+  ...QUESTION_BANK_CLINICAL,
+  ...QUESTION_BANK_BOOST
 ];
 
 const RELATED_DOMAINS = {
