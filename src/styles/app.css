@@ -78,7 +78,7 @@ button {
   display: block;
   position: relative;
   background: #f8fbff;
-  border-bottom: 5px solid var(--brand-cobalt);
+  border-bottom: 4px solid #047857;
 }
 
 .desktop-nav-shell {
@@ -121,7 +121,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   min-height: 54px;
   padding: 6px 0 6px 24px;
   background: #f8fbff;
@@ -142,22 +142,22 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   min-height: 48px;
-  padding: 4px 0 4px 24px;
-  background: var(--brand-mint);
-  border-top: 3px solid var(--brand-cobalt);
+  padding: 5px 0 5px 24px;
+  background: var(--brand-emerald);
+  border-top: 2px solid #047857;
 }
 
 .nav-row-2-strip::after {
   content: '';
   position: absolute;
-  top: -3px;
+  top: -2px;
   bottom: 0;
   left: 100%;
   width: 50vw;
-  background: var(--brand-mint);
-  border-top: 3px solid var(--brand-cobalt);
+  background: var(--brand-emerald);
+  border-top: 2px solid #047857;
 }
 
 .brand-logo {
@@ -296,10 +296,12 @@ button {
 }
 
 .utility-icon-links {
+  flex: 1 1 0%;
+  min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
+  justify-content: space-evenly;
+  gap: 12px;
 }
 
 .utility-icon-btn {
@@ -388,41 +390,35 @@ button {
 }
 
 .mint-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  display: contents;
 }
 
 .mint-nav-link {
   background: none;
   border: none;
-  padding: 6px 2px;
+  padding: 6px 4px;
   font-size: 13.5px;
   font-weight: 800;
-  color: var(--ink-primary);
+  color: #ffffff;
   white-space: nowrap;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2.5px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .mint-nav-link:hover,
 .mint-nav-link.active {
-  color: var(--brand-cobalt);
-  border-bottom-color: var(--brand-cobalt);
+  color: #ecfdf5;
+  border-bottom-color: #ffffff;
 }
 
 .mint-nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  display: contents;
 }
 
 .exam-engine-pill {
-  background: #0f172a;
+  background: #0b2545;
   color: #ffffff;
-  border: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
   border-radius: 999px;
   padding: 7px 16px;
   font-size: 12px;
@@ -433,13 +429,14 @@ button {
 
 .exam-engine-pill:hover,
 .exam-engine-pill.active {
-  background: var(--brand-cobalt);
+  background: #0f172a;
+  border-color: #ffffff;
 }
 
 .mint-cart-btn {
   background: #ffffff;
-  color: #0f172a;
-  border: 1.5px solid #0f172a;
+  color: #0b2545;
+  border: 1.5px solid #047857;
   border-radius: 999px;
   padding: 6px 13px;
   font-size: 12.5px;
@@ -2384,7 +2381,18 @@ button {
     padding-left: 12px;
   }
   .mint-nav-links {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
+  }
+  .mint-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
   .mint-nav-link {
     font-size: 11.5px;
