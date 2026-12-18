@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-18T22:19:41.749Z",
+  "syncedAt": "2026-12-18T22:31:02.354Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 119,
+  "totalAssets": 121,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -4442,6 +4442,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T21:51:36.927Z"
+    },
+    {
+      "id": "med-surg-res-ipsa-retained-surgical-hemostat-abdomen",
+      "key": "local:med-surg/res-ipsa-retained-surgical-hemostat-abdomen.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/res-ipsa-retained-surgical-hemostat-abdomen.webp",
+      "url": "/clinical-lab/med-surg/res-ipsa-retained-surgical-hemostat-abdomen.webp",
+      "title": "Supine Abdominal Radiograph: Retained Surgical Hemostat (Res Ipsa Loquitur)",
+      "subject": "Medical-Surgical, Perioperative Safety & Nursing Law",
+      "clinicalFinding": "AP abdominal X-ray demonstrating a radiopaque metallic surgical clamp (hemostat) overlying the lumbar spine following abdominal surgery (perioperative surgical count never-event).",
+      "altText": "Abdominal radiograph showing a retained metallic surgical hemostat clamp superimposed over the mid-lumbar spine",
+      "rationaleVisualCue": "Verify <mark>two-person surgical instrument counts before cavity closure</mark>; any <mark>retained radiopaque surgical clamp on postoperative X-ray</mark> establishes negligence under <mark>res ipsa loquitur</mark> (\"the thing speaks for itself\").",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 12390,
+      "sizeKB": 12.1,
+      "dimensions": {
+        "width": 350,
+        "height": 348
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:30:51.469Z"
+    },
+    {
+      "id": "med-surg-res-ipsa-retained-surgical-sponge-pelvis",
+      "key": "local:med-surg/res-ipsa-retained-surgical-sponge-pelvis.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/res-ipsa-retained-surgical-sponge-pelvis.webp",
+      "url": "/clinical-lab/med-surg/res-ipsa-retained-surgical-sponge-pelvis.webp",
+      "title": "AP Pelvic Radiograph: Retained Radiopaque Surgical Sponge (Gossypiboma)",
+      "subject": "Medical-Surgical, Perioperative Safety & Nursing Law",
+      "clinicalFinding": "AP pelvic radiograph with directional arrow identifying a coiled radiopaque filament marker inside the right lower pelvic cavity consistent with a retained surgical sponge.",
+      "altText": "Pelvic X-ray with an arrow pointing to a coiled radiopaque surgical sponge marker inside the right pelvis",
+      "rationaleVisualCue": "Recognize the <mark>serpentine radiopaque filament marker (arrow) in the pelvic cavity</mark> as a retained sponge (<mark>gossypiboma</mark>); reconcile any sponge count discrepancy before wound closure and notify the surgeon immediately.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 7462,
+      "sizeKB": 7.3,
+      "dimensions": {
+        "width": 200,
+        "height": 255
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "NursingExamGuides.com",
+      "licenseType": "Proprietary / Owned",
+      "sourceAttribution": "© NursingExamGuides.com",
+      "attribution": "© NursingExamGuides.com",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-18T22:30:51.506Z"
     },
     {
       "id": "med-surg-sagittal-brain-mri-brainstem-outlined",
