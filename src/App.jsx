@@ -242,20 +242,10 @@ export default function App() {
 
       {/* ==================== HOME STOREFRONT ==================== */}
       {activeTab === 'home' && (
-        <div className="container main-shell home-top-shell">
-          <LeftSidebarRail
-            universities={universities}
-            activeTrack={activeTrack}
-            onSelectTrack={setActiveTrack}
-            activeUniId={showcaseUniId}
-            onQuickSelectUniversity={handleQuickSelectUniversity}
-            onNavigateTab={setActiveTab}
-            onScrollToSection={scrollToSection}
-          />
-
-          <main className="main-content">
-            {/* Eagle Obsidian-Cobalt Blueprint Hero */}
-            <section className="hero-blueprint">
+        <>
+          {/* Deep Navy Blueprint-Grid Full-Width Hero */}
+          <section className="hero-blueprint">
+            <div className="container">
               <div className="hero-top-row">
                 <div className="hero-header">
                   <span className="hero-eyebrow">
@@ -304,87 +294,102 @@ export default function App() {
                   onLaunchReplica={handleLaunchReplica}
                 />
               </div>
-            </section>
+            </div>
+          </section>
 
-            {/* Unified "All Nursing Schools Together" Section */}
-            <SchoolsShowcase
+          {/* Main Workspace Below Hero: Collapsible Left-Margin Sidebar Rail + Unified Schools & Supporting Sections */}
+          <div className="container main-shell">
+            <LeftSidebarRail
               universities={universities}
               activeTrack={activeTrack}
               onSelectTrack={setActiveTrack}
-              searchQuery={searchQuery}
               activeUniId={showcaseUniId}
-              onSelectUniversity={setShowcaseUniId}
-              onAddToCart={handleAddToCart}
-              onLaunchReplica={handleLaunchReplica}
+              onQuickSelectUniversity={handleQuickSelectUniversity}
+              onNavigateTab={setActiveTab}
+              onScrollToSection={scrollToSection}
             />
 
-            {/* What's Included in Every Unit Pack */}
-            <section id="included-section" className="supporting-section">
-              <div className="section-heading">
-                <div>
-                  <h2>What&apos;s Included in Every Unit Pack</h2>
-                  <p>Every guide and practice set mirrors your university&apos;s exam format with yellow-highlighted lab values, vital signs, and medication hold parameters.</p>
-                </div>
-              </div>
+            <main className="main-content">
+              {/* Unified "All Nursing Schools Together" Section */}
+              <SchoolsShowcase
+                universities={universities}
+                activeTrack={activeTrack}
+                onSelectTrack={setActiveTrack}
+                searchQuery={searchQuery}
+                activeUniId={showcaseUniId}
+                onSelectUniversity={setShowcaseUniId}
+                onAddToCart={handleAddToCart}
+                onLaunchReplica={handleLaunchReplica}
+              />
 
-              <div className="included-grid">
-                <div className="included-card">
-                  <span className="product-pill"><FileText size={12} /> Study Guides</span>
-                  <h3>Blended Unit Master Study Guides</h3>
-                  <p>
-                    High-yield system pathophysiology paired with medication hold limits, clinical comparison matrices, and bedside priority algorithms.
-                  </p>
-                </div>
-
-                <div className="included-card">
-                  <span className="product-pill"><Layers size={12} /> Sets A–G with Audits</span>
-                  <h3>Post-Exam Analysis Sets (25 Qs / Set)</h3>
-                  <p>
-                    Includes 5–6 SATA items per set plus a shaded Distractor Audit Box explaining the correct answer and why every wrong option is unsafe or premature.
-                  </p>
-                </div>
-
-                <div className="included-card">
-                  <span className="product-pill"><Award size={12} /> 24/7 Online Access</span>
-                  <h3>24/7 Interactive Online Library</h3>
-                  <p>
-                    Access your blended study guides, timed practice sets A–G, and distractor audits anytime on desktop, tablet, or mobile.
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            {/* Simple 3-Step How It Works Strip */}
-            <section id="how-it-works-section" className="supporting-section">
-              <div className="how-it-works-panel">
-                <div className="section-heading" style={{ marginBottom: 20 }}>
+              {/* What's Included in Every Unit Pack */}
+              <section id="included-section" className="supporting-section">
+                <div className="section-heading">
                   <div>
-                    <h2>How It Works</h2>
-                    <p>Move from syllabus unit to proctored-exam confidence in three straightforward steps.</p>
+                    <h2>What&apos;s Included in Every Unit Pack</h2>
+                    <p>Every guide and practice set mirrors your university&apos;s exam format with yellow-highlighted lab values, vital signs, and medication hold parameters.</p>
                   </div>
                 </div>
 
-                <div className="how-grid">
-                  <div className="how-step">
-                    <span className="how-num">1</span>
-                    <h3>Choose Your University &amp; Unit</h3>
-                    <p>Click your nursing school card or use the 3-step selector to open your exact course code and unit exam module.</p>
+                <div className="included-grid">
+                  <div className="included-card">
+                    <span className="product-pill"><FileText size={12} /> Study Guides</span>
+                    <h3>Blended Unit Master Study Guides</h3>
+                    <p>
+                      High-yield system pathophysiology paired with medication hold limits, clinical comparison matrices, and bedside priority algorithms.
+                    </p>
                   </div>
-                  <div className="how-step">
-                    <span className="how-num">2</span>
-                    <h3>Review Guides &amp; Take Sets A–G</h3>
-                    <p>Study the Blended Master Guide, then drill 25-question Sets A–G in Study Audit or timed Sitting Simulator mode.</p>
+
+                  <div className="included-card">
+                    <span className="product-pill"><Layers size={12} /> Sets A–G with Audits</span>
+                    <h3>Post-Exam Analysis Sets (25 Qs / Set)</h3>
+                    <p>
+                      Includes 5–6 SATA items per set plus a shaded Distractor Audit Box explaining the correct answer and why every wrong option is unsafe or premature.
+                    </p>
                   </div>
-                  <div className="how-step">
-                    <span className="how-num">3</span>
-                    <h3>Audit Distractors &amp; Track Mastery</h3>
-                    <p>Master every distractor trap using the 4-part rationale box and save your exam scores online across any device.</p>
+
+                  <div className="included-card">
+                    <span className="product-pill"><Award size={12} /> 24/7 Online Access</span>
+                    <h3>24/7 Interactive Online Library</h3>
+                    <p>
+                      Access your blended study guides, timed practice sets A–G, and distractor audits anytime on desktop, tablet, or mobile.
+                    </p>
                   </div>
                 </div>
-              </div>
-            </section>
-          </main>
-        </div>
+              </section>
+
+              {/* Simple 3-Step How It Works Strip */}
+              <section id="how-it-works-section" className="supporting-section">
+                <div className="how-it-works-panel">
+                  <div className="section-heading" style={{ marginBottom: 20 }}>
+                    <div>
+                      <h2>How It Works</h2>
+                      <p>Move from syllabus unit to proctored-exam confidence in three straightforward steps.</p>
+                    </div>
+                  </div>
+
+                  <div className="how-grid">
+                    <div className="how-step">
+                      <span className="how-num">1</span>
+                      <h3>Choose Your University &amp; Unit</h3>
+                      <p>Click your nursing school card or use the 3-step selector to open your exact course code and unit exam module.</p>
+                    </div>
+                    <div className="how-step">
+                      <span className="how-num">2</span>
+                      <h3>Review Guides &amp; Take Sets A–G</h3>
+                      <p>Study the Blended Master Guide, then drill 25-question Sets A–G in Study Audit or timed Sitting Simulator mode.</p>
+                    </div>
+                    <div className="how-step">
+                      <span className="how-num">3</span>
+                      <h3>Audit Distractors &amp; Track Mastery</h3>
+                      <p>Master every distractor trap using the 4-part rationale box and save your exam scores online across any device.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </main>
+          </div>
+        </>
       )}
 
       {/* ==================== CATALOG PAGE ==================== */}
