@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-19T08:37:51.150Z",
+  "syncedAt": "2026-12-19T09:09:49.226Z",
   "directory": "public/clinical-lab",
-  "totalAssets": 286,
+  "totalAssets": 306,
   "optimizationPolicy": {
     "preferredFormats": [
       "SVG",
@@ -4702,6 +4702,135 @@
       "updatedAt": "2026-12-18T22:19:28.946Z"
     },
     {
+      "id": "critical-care-ards-alveolar-capillary-fluid-leak",
+      "key": "local:critical-care/ards-alveolar-capillary-fluid-leak.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/ards-alveolar-capillary-fluid-leak.webp",
+      "url": "/clinical-lab/critical-care/ards-alveolar-capillary-fluid-leak.webp",
+      "title": "Acute Respiratory Distress Syndrome (ARDS): Normal vs. Fluid-Filled Alveoli",
+      "subject": "Critical Care Respiratory Failure & Sepsis Complications",
+      "clinicalFinding": "Side-by-side comparison of air-filled alveoli versus ARDS showing capillary permeability leak filling alveoli with proteinaceous exudate and collapsing alveolar gas exchange.",
+      "altText": "Comparison diagram of healthy air-filled alveoli and ARDS alveoli filled with inflammatory pulmonary fluid",
+      "rationaleVisualCue": "Identify <mark>non-cardiogenic alveolar flooding (refractory hypoxemia unresponsive to O2 alone)</mark> in ARDS; priority ventilator strategy is <mark>low tidal volume (6 mL/kg IBW) + PEEP</mark> to recruit alveoli alongside <mark>prone positioning</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 152522,
+      "sizeKB": 148.9,
+      "dimensions": {
+        "width": 636,
+        "height": 340
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:35.283Z"
+    },
+    {
+      "id": "critical-care-arterial-line-radial-transducer-waveform",
+      "key": "local:critical-care/arterial-line-radial-transducer-waveform.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/arterial-line-radial-transducer-waveform.webp",
+      "url": "/clinical-lab/critical-care/arterial-line-radial-transducer-waveform.webp",
+      "title": "Radial Arterial Line (A-Line) Circuit, Pressure Bag & Waveform Monitor",
+      "subject": "Hemodynamic Monitoring & Arterial Blood Gas Sampling",
+      "clinicalFinding": "Complete arterial line assembly showing 300-mmHg pressurized flush bag, non-compliant pressure tubing, 3-way stopcock, phlebostatic-leveled transducer, and crisp radial arterial waveform reading 123/58 (MAP 76).",
+      "altText": "Diagram of a radial arterial catheter connected via rigid pressure tubing to a transducer, 300 mmHg pressure bag, and monitor reading 123/58",
+      "rationaleVisualCue": "Enforce arterial-line safety: perform <mark>modified Allen test</mark> prior to radial insertion, keep <mark>pressure bag inflated to 300 mmHg</mark> (prevents arterial backflow), <mark>level & zero transducer at the phlebostatic axis (4th ICS, mid-axillary)</mark>, and <mark>NEVER inject medications into an arterial line</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 103656,
+      "sizeKB": 101.2,
+      "dimensions": {
+        "width": 671,
+        "height": 1114
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:37.766Z"
+    },
+    {
+      "id": "critical-care-baroreceptors-carotid-sinus-aortic-arch",
+      "key": "local:critical-care/baroreceptors-carotid-sinus-aortic-arch.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/baroreceptors-carotid-sinus-aortic-arch.webp",
+      "url": "/clinical-lab/critical-care/baroreceptors-carotid-sinus-aortic-arch.webp",
+      "title": "Arterial Baroreceptors: Carotid Sinus & Aortic Arch Shock Reflex",
+      "subject": "Shock Pathophysiology & Autonomic Compensation",
+      "clinicalFinding": "Anatomical schematic locating carotid sinus baroreceptors at the internal carotid bifurcation and aortic arch baroreceptors mediating compensatory tachycardia and vasoconstriction during early shock.",
+      "altText": "Diagram showing location of carotid sinus and aortic arch baroreceptors above the heart",
+      "rationaleVisualCue": "Connect <mark>baroreceptor stretch drop</mark> in early hypovolemic/cardiogenic shock to sympathetic <mark>tachycardia and peripheral vasoconstriction (narrowed pulse pressure)</mark>; explain why <mark>beta-blockers can mask early compensatory tachycardia</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 80040,
+      "sizeKB": 78.2,
+      "dimensions": {
+        "width": 583,
+        "height": 595
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:34.770Z"
+    },
+    {
       "id": "critical-care-chest-drain-system-ocean-oasis-chambers",
       "key": "local:critical-care/chest-drain-system-ocean-oasis-chambers.webp",
       "sourceType": "local-image",
@@ -4743,6 +4872,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T22:53:07.105Z"
+    },
+    {
+      "id": "critical-care-cirrhosis-abdominal-ascites-sagittal",
+      "key": "local:critical-care/cirrhosis-abdominal-ascites-sagittal.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/cirrhosis-abdominal-ascites-sagittal.webp",
+      "url": "/clinical-lab/critical-care/cirrhosis-abdominal-ascites-sagittal.webp",
+      "title": "Hepatic Failure & Portal Hypertension: Peritoneal Ascites Accumulation",
+      "subject": "Hepatic Cirrhosis, Third-Spacing & Paracentesis Care",
+      "clinicalFinding": "Sagittal torso view illustrating massive serous fluid accumulation within the peritoneal cavity compressing the diaphragm and abdominal viscera.",
+      "altText": "Sagittal illustration of large peritoneal ascites fluid accumulation surrounding bowel loops below the liver",
+      "rationaleVisualCue": "Observe <mark>upward diaphragmatic displacement causing dyspnea</mark> and <mark>intravascular hypovolemia from third-spacing</mark>; before <mark>paracentesis, verify client voids (empty bladder), obtain baseline weight/girth, and infuse IV albumin</mark> post-large-volume tap to prevent shock.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 82192,
+      "sizeKB": 80.3,
+      "dimensions": {
+        "width": 365,
+        "height": 499
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:35.677Z"
     },
     {
       "id": "critical-care-coronary-arteries-anterior-anatomy",
@@ -5089,6 +5261,135 @@
       "updatedAt": "2026-12-19T08:34:14.593Z"
     },
     {
+      "id": "critical-care-endotracheal-tube-tracheal-cuff-placement",
+      "key": "local:critical-care/endotracheal-tube-tracheal-cuff-placement.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/endotracheal-tube-tracheal-cuff-placement.webp",
+      "url": "/clinical-lab/critical-care/endotracheal-tube-tracheal-cuff-placement.webp",
+      "title": "Endotracheal Intubation: Passing Vocal Cords with Tracheal Cuff Seal",
+      "subject": "Airway Management & Mechanical Ventilation",
+      "clinicalFinding": "Sagittal airway view demonstrating an endotracheal tube passing orally through the glottis/vocal cords with its distal inflated cuff resting in the mid-trachea above the carina.",
+      "altText": "Sagittal airway diagram showing an endotracheal tube passing between vocal cords with its cuff inflated inside the trachea",
+      "rationaleVisualCue": "Verify immediate post-intubation confirmation: <mark>1) continuous waveform capnography (ETCO2 35–45 mmHg)</mark>, <mark>2) bilateral equal breath sounds & symmetric chest rise</mark>, <mark>3) CXR tip 2–5 cm above the carina</mark>; keep cuff pressure <mark>20–30 cm H2O</mark> and check cm marking at teeth/lips every shift.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 64824,
+      "sizeKB": 63.3,
+      "dimensions": {
+        "width": 678,
+        "height": 519
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:38.862Z"
+    },
+    {
+      "id": "critical-care-icu-sepsis-multimodality-bedside-setup",
+      "key": "local:critical-care/icu-sepsis-multimodality-bedside-setup.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/icu-sepsis-multimodality-bedside-setup.webp",
+      "url": "/clinical-lab/critical-care/icu-sepsis-multimodality-bedside-setup.webp",
+      "title": "ICU Sepsis & Neuro-Critical Care Bedside Monitoring Array (Labeled)",
+      "subject": "Critical Care Instrumentation, Sepsis & Neuro-ICU Safety",
+      "clinicalFinding": "Labeled ICU patient setup showing mechanical ventilator, ICP EVD monitor, Licox/Hemedex brain probes, EEG, central venous line, enteral feeding pump, multi-channel IV pumps, SCD boots, Foley catheter, and pulse oximeter.",
+      "altText": "Labeled diagram of an intubated critically ill ICU patient connected to ventilator, ICP monitor, EEG, central line, IV pumps, feeding pump, SCD boots, and Foley catheter",
+      "rationaleVisualCue": "Prioritize ICU safety bundles: keep <mark>HOB 30–45° (unless contraindicated)</mark> for VAP prevention, verify <mark>ICP transducer leveled to the tragus (foramen of Monro)</mark>, monitor <mark>hourly Foley urine output (>= 30 mL/hr)</mark>, and maintain <mark>SCD DVT prophylaxis</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 145400,
+      "sizeKB": 142,
+      "dimensions": {
+        "width": 1301,
+        "height": 1030
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:36.999Z"
+    },
+    {
+      "id": "critical-care-pulmonary-artery-swan-ganz-catheter",
+      "key": "local:critical-care/pulmonary-artery-swan-ganz-catheter.webp",
+      "sourceType": "local-image",
+      "folder": "critical-care",
+      "file": "critical-care/pulmonary-artery-swan-ganz-catheter.webp",
+      "url": "/clinical-lab/critical-care/pulmonary-artery-swan-ganz-catheter.webp",
+      "title": "Pulmonary Artery (Swan-Ganz) Catheter Ports & Anatomical Placement",
+      "subject": "Advanced Hemodynamic Monitoring (CVP, PAP, PAWP)",
+      "clinicalFinding": "Multi-lumen Swan-Ganz catheter threading via SVC, right atrium, and right ventricle into the pulmonary artery, labeling thermistor connector, distal PA port, proximal CVP port, and balloon inflation port.",
+      "altText": "Diagram of a pulmonary artery catheter coursing through right heart chambers into the pulmonary artery with labeled distal, proximal, thermistor, and balloon ports",
+      "rationaleVisualCue": "Match ports to pressures: <mark>Proximal lumen (RA) measures CVP (normal 2–8 mmHg)</mark>; <mark>Distal lumen (PA) measures PAP & PAWP/PCWP (normal 6–12 mmHg)</mark> — <mark>NEVER leave balloon inflated</mark> after PAWP reading (risks pulmonary infarction/rupture) and <mark>NEVER infuse drips through distal PA port</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 161134,
+      "sizeKB": 157.4,
+      "dimensions": {
+        "width": 967,
+        "height": 637
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:38.496Z"
+    },
+    {
       "id": "fundamentals-wounds-abdominal-four-quadrants-assessment",
       "key": "local:fundamentals-wounds/abdominal-four-quadrants-assessment.webp",
       "sourceType": "local-image",
@@ -5132,6 +5433,49 @@
       "updatedAt": "2026-12-18T21:51:40.583Z"
     },
     {
+      "id": "fundamentals-wounds-atopic-dermatitis-flexural-crusty-rash",
+      "key": "local:fundamentals-wounds/atopic-dermatitis-flexural-crusty-rash.webp",
+      "sourceType": "local-image",
+      "folder": "fundamentals-wounds",
+      "file": "fundamentals-wounds/atopic-dermatitis-flexural-crusty-rash.webp",
+      "url": "/clinical-lab/fundamentals-wounds/atopic-dermatitis-flexural-crusty-rash.webp",
+      "title": "Atopic Dermatitis (Eczema): Erythematous Excoriated Flexural Rash",
+      "subject": "Integumentary Disorders & Pediatric/Adult Dermatology",
+      "clinicalFinding": "Popliteal/flexural skin plaque showing diffuse erythema, fine scaling, excoriation, and crusting characteristic of atopic dermatitis flare.",
+      "altText": "Clinical photograph of erythematous scaly crusty atopic dermatitis plaques behind the knee",
+      "rationaleVisualCue": "Identify <mark>flexural erythematous, pruritic, crusty plaques (antecubital/popliteal fossae)</mark>; educate client to <mark>apply fragrance-free emollients immediately after lukewarm baths (\"soak and seal\")</mark>, use <mark>low-potency topical corticosteroids</mark> for flares, and keep nails trimmed to prevent <mark>secondary Staph infection</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 72602,
+      "sizeKB": 70.9,
+      "dimensions": {
+        "width": 701,
+        "height": 467
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "CDC Public Health Image Library (PHIL ID# 4506) via OpenStax",
+      "licenseType": "public-domain",
+      "sourceAttribution": "CDC Public Health Image Library (PHIL ID# 4506, Public Domain) via OpenStax Medical-Surgical Nursing",
+      "attribution": "CDC Public Health Image Library (PHIL ID# 4506, Public Domain) via OpenStax Medical-Surgical Nursing",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:38.965Z"
+    },
+    {
       "id": "fundamentals-wounds-body-fluid-compartments-icf-ecf-distribution",
       "key": "local:fundamentals-wounds/body-fluid-compartments-icf-ecf-distribution.webp",
       "sourceType": "local-image",
@@ -5173,6 +5517,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-19T08:34:12.200Z"
+    },
+    {
+      "id": "fundamentals-wounds-burn-injury-jackson-three-zones",
+      "key": "local:fundamentals-wounds/burn-injury-jackson-three-zones.webp",
+      "sourceType": "local-image",
+      "folder": "fundamentals-wounds",
+      "file": "fundamentals-wounds/burn-injury-jackson-three-zones.webp",
+      "url": "/clinical-lab/fundamentals-wounds/burn-injury-jackson-three-zones.webp",
+      "title": "Jackson Burn Zones: Coagulation, Stasis & Hyperemia Across Skin Layers",
+      "subject": "Burn Pathophysiology & Resuscitation Nursing",
+      "clinicalFinding": "Cross-sectional skin block mapping the central necrotic zone of coagulation, surrounding salvageable ischemic zone of stasis, and outer vasodilated zone of hyperemia.",
+      "altText": "Cross-sectional skin diagram illustrating concentric burn zones of coagulation, stasis, and hyperemia",
+      "rationaleVisualCue": "Protect the <mark>zone of stasis</mark> from converting into necrosis: initiate timely <mark>Parkland fluid resuscitation (4 mL x kg x %TBSA LR, half in first 8 hrs from burn time)</mark>, avoid vasoconstrictors/ice, and prevent hypothermia/infection.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 174236,
+      "sizeKB": 170.2,
+      "dimensions": {
+        "width": 999,
+        "height": 392
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:39.467Z"
     },
     {
       "id": "fundamentals-wounds-capillary-hydrostatic-vs-osmotic-pressure",
@@ -8357,6 +8744,92 @@
       "updatedAt": "2026-12-18T23:33:41.037Z"
     },
     {
+      "id": "med-surg-brain-ct-subdural-hematoma-midline-shift",
+      "key": "local:med-surg/brain-ct-subdural-hematoma-midline-shift.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/brain-ct-subdural-hematoma-midline-shift.webp",
+      "url": "/clinical-lab/med-surg/brain-ct-subdural-hematoma-midline-shift.webp",
+      "title": "Non-Contrast Head CT: Acute Subdural Hematoma with Midline Shift",
+      "subject": "Neurologic Emergencies, Herniation & Increased ICP",
+      "clinicalFinding": "Axial non-contrast brain CT showing a hyperdense crescent-shaped subdural hematoma (single arrows) compressing the ipsilateral ventricle and displacing midline falx structures (double arrows).",
+      "altText": "Axial brain CT scan demonstrating a crescent-shaped left subdural hematoma causing ventricular compression and midline shift",
+      "rationaleVisualCue": "Recognize the <mark>concave/crescent hyperdense bleed crossing suture lines</mark> (subdural hematoma from torn bridging veins) and <mark>marked midline shift</mark>; watch for <mark>Cushing triad (widening pulse pressure + bradycardia + irregular respirations)</mark> and blown pupil indicating impending <mark>brain herniation</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 32660,
+      "sizeKB": 31.9,
+      "dimensions": {
+        "width": 649,
+        "height": 793
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "Wikimedia Commons / OpenStax Medical-Surgical Nursing",
+      "licenseType": "public-domain",
+      "sourceAttribution": "Glitzy queen00 / Wikimedia Commons (Public Domain) via OpenStax Medical-Surgical Nursing",
+      "attribution": "Glitzy queen00 / Wikimedia Commons (Public Domain) via OpenStax Medical-Surgical Nursing",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:41.883Z"
+    },
+    {
+      "id": "med-surg-cardiac-conduction-system-sa-av-purkinje",
+      "key": "local:med-surg/cardiac-conduction-system-sa-av-purkinje.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/cardiac-conduction-system-sa-av-purkinje.webp",
+      "url": "/clinical-lab/med-surg/cardiac-conduction-system-sa-av-purkinje.webp",
+      "title": "Cardiac Electrical Conduction Pathway: SA Node to Purkinje Fibers",
+      "subject": "Cardiac Electrophysiology & Dysrhythmias",
+      "clinicalFinding": "Frontal heart cross-section tracing impulse initiation at the SA node (60–100 bpm), internodal tracts, AV node delay (40–60 bpm), Bundle of His, bundle branches, and Purkinje network (20–40 bpm).",
+      "altText": "Frontal cross-section diagram of the heart showing SA node, AV node, Bundle of His, bundle branches, and Purkinje fibers",
+      "rationaleVisualCue": "Correlate intrinsic pacemaker rates: <mark>SA node (60–100 bpm)</mark> drives normal sinus rhythm; <mark>AV junction backup (40–60 bpm)</mark> delays conduction (creating the <mark>PR interval 0.12–0.20 sec</mark>); <mark>Ventricular/Purkinje escape (20–40 bpm)</mark> produces wide-QRS escape beats in <mark>3rd-degree heart block</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 106754,
+      "sizeKB": 104.3,
+      "dimensions": {
+        "width": 1333,
+        "height": 870
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:40.581Z"
+    },
+    {
       "id": "med-surg-chest-ct-left-breast-mass-measurement",
       "key": "local:med-surg/chest-ct-left-breast-mass-measurement.webp",
       "sourceType": "local-image",
@@ -8916,6 +9389,49 @@
       "updatedAt": "2026-12-18T22:44:09.058Z"
     },
     {
+      "id": "med-surg-ecg-normal-sinus-rhythm-pqrst-labeled",
+      "key": "local:med-surg/ecg-normal-sinus-rhythm-pqrst-labeled.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/ecg-normal-sinus-rhythm-pqrst-labeled.webp",
+      "url": "/clinical-lab/med-surg/ecg-normal-sinus-rhythm-pqrst-labeled.webp",
+      "title": "Normal Sinus Rhythm ECG Tracing with Labeled P, Q, R, S & T Waves",
+      "subject": "Cardiac Telemetry & Waveform Interpretation",
+      "clinicalFinding": "Six-second standard ECG tracing labeling P wave (atrial depolarization), QRS complex (ventricular depolarization), and T wave (ventricular repolarization) at ~60–75 bpm.",
+      "altText": "Standard red-grid ECG tracing showing regular normal sinus rhythm with P, Q, R, S, and T waves labeled",
+      "rationaleVisualCue": "Verify electrical events: <mark>P wave = atrial depolarization</mark>, <mark>QRS complex (< 0.12 sec) = ventricular depolarization</mark>, <mark>T wave = ventricular repolarization</mark> (tall peaked T waves signal <mark>hyperkalemia</mark>; flat T / U wave signals <mark>hypokalemia</mark>).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 73650,
+      "sizeKB": 71.9,
+      "dimensions": {
+        "width": 1301,
+        "height": 273
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:40.866Z"
+    },
+    {
       "id": "med-surg-focal-spot-magnification-geometric-unsharpness",
       "key": "local:med-surg/focal-spot-magnification-geometric-unsharpness.webp",
       "sourceType": "local-image",
@@ -9088,6 +9604,92 @@
       "updatedAt": "2026-12-18T23:33:41.181Z"
     },
     {
+      "id": "med-surg-hemorrhagic-stroke-subarachnoid-intracerebral",
+      "key": "local:med-surg/hemorrhagic-stroke-subarachnoid-intracerebral.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/hemorrhagic-stroke-subarachnoid-intracerebral.webp",
+      "url": "/clinical-lab/med-surg/hemorrhagic-stroke-subarachnoid-intracerebral.webp",
+      "title": "Hemorrhagic Stroke Compartments: Subarachnoid vs. Intracerebral Bleed",
+      "subject": "Cerebrovascular Emergencies & Increased ICP",
+      "clinicalFinding": "Coronal meninges diagram contrasting subarachnoid hemorrhage beneath the arachnoid membrane (CSF space) against deep intraparenchymal intracerebral hematoma.",
+      "altText": "Coronal diagram of skull, meninges, and cerebral cortex contrasting subarachnoid hemorrhage and intracerebral hemorrhage",
+      "rationaleVisualCue": "Contrast presentation: <mark>Subarachnoid hemorrhage (\"worst thunderclap headache of life\" + nuchal rigidity)</mark> from ruptured aneurysm receives <mark>nimodipine</mark> for vasospasm; <mark>tPA/thrombolytics are ABSOLUTELY CONTRAINDICATED in all hemorrhagic strokes</mark> (always obtain non-contrast head CT first!).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 61332,
+      "sizeKB": 59.9,
+      "dimensions": {
+        "width": 1136,
+        "height": 622
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:41.797Z"
+    },
+    {
+      "id": "med-surg-herpes-simplex-hsv1-perioral-vesicles",
+      "key": "local:med-surg/herpes-simplex-hsv1-perioral-vesicles.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/herpes-simplex-hsv1-perioral-vesicles.webp",
+      "url": "/clinical-lab/med-surg/herpes-simplex-hsv1-perioral-vesicles.webp",
+      "title": "Herpes Simplex Virus (HSV-1) Grouped Perioral Vesicular Lesions",
+      "subject": "Infectious Diseases, Dermatology & Antiviral Therapy",
+      "clinicalFinding": "Clustered erythematous vesicles and shallow crusted ulcers along the vermilion border and perioral skin characteristic of HSV-1.",
+      "altText": "Clinical photograph of grouped vesicular and crusted HSV-1 cold sore lesions around the lips",
+      "rationaleVisualCue": "Identify <mark>grouped painful vesicles on an erythematous base</mark>; initiate <mark>oral acyclovir/valacyclovir within 48–72 hours</mark> of prodromal tingling, maintain <mark>contact isolation if disseminated or in immunocompromised/neonatal contacts</mark>, and prevent <mark>autoinoculation to eyes (herpetic keratitis)</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 47236,
+      "sizeKB": 46.1,
+      "dimensions": {
+        "width": 934,
+        "height": 647
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "Robert E. Sumpter / CDC PHIL via OpenStax",
+      "licenseType": "public-domain",
+      "sourceAttribution": "Robert E. Sumpter / CDC Public Health Image Library (Public Domain) via OpenStax Medical-Surgical Nursing",
+      "attribution": "Robert E. Sumpter / CDC Public Health Image Library (Public Domain) via OpenStax Medical-Surgical Nursing",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:41.999Z"
+    },
+    {
       "id": "med-surg-igrt-linear-accelerator-obi-console",
       "key": "local:med-surg/igrt-linear-accelerator-obi-console.webp",
       "sourceType": "local-image",
@@ -9129,6 +9731,49 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-18T23:44:20.370Z"
+    },
+    {
+      "id": "med-surg-insulin-receptor-cellular-glucose-uptake",
+      "key": "local:med-surg/insulin-receptor-cellular-glucose-uptake.webp",
+      "sourceType": "local-image",
+      "folder": "med-surg",
+      "file": "med-surg/insulin-receptor-cellular-glucose-uptake.webp",
+      "url": "/clinical-lab/med-surg/insulin-receptor-cellular-glucose-uptake.webp",
+      "title": "Insulin Receptor Binding & Cellular Glucose Channel Transport",
+      "subject": "Endocrine Pathophysiology (Type 1 vs. Type 2 Diabetes & DKA)",
+      "clinicalFinding": "Cellular diagram showing insulin binding membrane tyrosine-kinase receptors to open GLUT-4 channels for intracellular glucose uptake.",
+      "altText": "Diagram showing insulin binding to a cell-surface insulin receptor to open glucose transport channels",
+      "rationaleVisualCue": "Link to <mark>DKA vs. Type 2 insulin resistance</mark>: absence of insulin locks glucose out of cells, forcing <mark>lipolysis and ketone/acid accumulation (Kussmaul respirations + fruity breath)</mark>; note <mark>IV regular insulin also drives extracellular K+ back INTO cells</mark>, requiring serum potassium monitoring before/during DKA drips!",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 109036,
+      "sizeKB": 106.5,
+      "dimensions": {
+        "width": 1294,
+        "height": 348
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Medical-Surgical Nursing (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:42.532Z"
     },
     {
       "id": "med-surg-intravenous-pyelogram-ivp-ureters-bladder",
@@ -11582,6 +12227,135 @@
       "updatedAt": "2026-12-18T23:44:20.563Z"
     },
     {
+      "id": "pharmacology-asthma-airway-bronchoconstriction-mucus",
+      "key": "local:pharmacology/asthma-airway-bronchoconstriction-mucus.webp",
+      "sourceType": "local-image",
+      "folder": "pharmacology",
+      "file": "pharmacology/asthma-airway-bronchoconstriction-mucus.webp",
+      "url": "/clinical-lab/pharmacology/asthma-airway-bronchoconstriction-mucus.webp",
+      "title": "Asthma Airway Pathophysiology: Smooth Muscle Constriction & Mucus",
+      "subject": "Respiratory Pharmacology (Bronchodilators & Inhaled Corticosteroids)",
+      "clinicalFinding": "Comparison of patent normal bronchiole versus inflamed asthmatic bronchiole showing thickened edematous wall, smooth muscle constriction, and intraluminal mucus narrowing.",
+      "altText": "Cross-sectional airway comparison contrasting a wide normal bronchiole with a constricted mucus-filled asthmatic airway",
+      "rationaleVisualCue": "Sequence respiratory inhalers by target: give <mark>SABA (albuterol) FIRST</mark> to relax constricted <mark>bronchial smooth muscle</mark>, wait 5 min, then give <mark>ICS (budesonide/fluticasone) to reduce airway inflammation/mucus</mark> — always <mark>rinse mouth after ICS</mark> to prevent <mark>oral candidiasis (thrush)</mark>!",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 61210,
+      "sizeKB": 59.8,
+      "dimensions": {
+        "width": 772,
+        "height": 539
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:43.216Z"
+    },
+    {
+      "id": "pharmacology-coagulation-cascade-intrinsic-extrinsic-common",
+      "key": "local:pharmacology/coagulation-cascade-intrinsic-extrinsic-common.webp",
+      "sourceType": "local-image",
+      "folder": "pharmacology",
+      "file": "pharmacology/coagulation-cascade-intrinsic-extrinsic-common.webp",
+      "url": "/clinical-lab/pharmacology/coagulation-cascade-intrinsic-extrinsic-common.webp",
+      "title": "Coagulation Cascade: Intrinsic (aPTT / Heparin) vs. Extrinsic (PT/INR / Warfarin) & Xa",
+      "subject": "Anticoagulant Pharmacology & Lab Monitoring",
+      "clinicalFinding": "Flowchart depicting Intrinsic (XII–VIII), Extrinsic (Tissue Factor III / VII), and Common (Xa → Thrombin IIa → Fibrin Ia) pathways with calcium cofactors.",
+      "altText": "Coagulation cascade diagram displaying intrinsic, extrinsic, and common pathways converging at Factor Xa and Thrombin",
+      "rationaleVisualCue": "Correlate drug monitoring & antidotes: <mark>UFH (Heparin)</mark> inhibits IIa & Xa via antithrombin (<mark>monitor aPTT 1.5–2.5x control; antidote Protamine Sulfate</mark>); <mark>Warfarin</mark> inhibits Vit-K factors II, VII, IX, X (<mark>monitor INR 2.0–3.0; antidote Vitamin K</mark>); <mark>Apixaban/Rivaroxaban</mark> directly block <mark>Factor Xa</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 142940,
+      "sizeKB": 139.6,
+      "dimensions": {
+        "width": 1400,
+        "height": 1016
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:46.519Z"
+    },
+    {
+      "id": "pharmacology-diuretic-classes-nephron-sites-of-action",
+      "key": "local:pharmacology/diuretic-classes-nephron-sites-of-action.webp",
+      "sourceType": "local-image",
+      "folder": "pharmacology",
+      "file": "pharmacology/diuretic-classes-nephron-sites-of-action.webp",
+      "url": "/clinical-lab/pharmacology/diuretic-classes-nephron-sites-of-action.webp",
+      "title": "Renal Nephron Targets of Diuretics: Osmotic, Loop, Thiazide & K+-Sparing",
+      "subject": "Renal & Heart Failure Pharmacology",
+      "clinicalFinding": "Nephron map pinpointing PCT/descending loop (osmotic diuretics), thick ascending loop of Henle (loop diuretics), DCT (thiazide diuretics), and collecting duct (potassium-sparing diuretics).",
+      "altText": "Labeled nephron diagram mapping sites of action for osmotic, loop, thiazide, and potassium-sparing diuretics",
+      "rationaleVisualCue": "Prevent electrolyte crises: <mark>Loop (furosemide, ascending limb — most potent) & Thiazides (DCT)</mark> cause <mark>hypokalemia & hypomagnesemia</mark> (risking <mark>digoxin toxicity</mark> + furosemide <mark>ototoxicity</mark> if IV pushed fast); <mark>Spironolactone (collecting duct)</mark> causes <mark>HYPERkalemia</mark> (avoid salt substitutes!).",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 85340,
+      "sizeKB": 83.3,
+      "dimensions": {
+        "width": 995,
+        "height": 1052
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:47.311Z"
+    },
+    {
       "id": "pharmacology-dual-channel-iv-smart-infusion-pump",
       "key": "local:pharmacology/dual-channel-iv-smart-infusion-pump.webp",
       "sourceType": "local-image",
@@ -12225,6 +12999,92 @@
       "hotspot": null,
       "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
       "updatedAt": "2026-12-19T08:34:20.760Z"
+    },
+    {
+      "id": "pharmacology-platelet-activation-antiplatelet-targets",
+      "key": "local:pharmacology/platelet-activation-antiplatelet-targets.webp",
+      "sourceType": "local-image",
+      "folder": "pharmacology",
+      "file": "pharmacology/platelet-activation-antiplatelet-targets.webp",
+      "url": "/clinical-lab/pharmacology/platelet-activation-antiplatelet-targets.webp",
+      "title": "Platelet Aggregation Pathway & Antiplatelet Drug Receptors (TXA2, P2Y12, GPIIb/IIIa)",
+      "subject": "Cardiovascular & Hematologic Pharmacology",
+      "clinicalFinding": "Cellular schematic showing exposed collagen/vWF, Thromboxane A2 release, ADP binding P2Y12 receptors, and fibrinogen cross-linking activated GPIIb/IIIa receptors.",
+      "altText": "Diagram of platelet activation depicting Thromboxane A2, ADP P2Y12 receptor, and GPIIb/IIIa fibrinogen cross-linking",
+      "rationaleVisualCue": "Match dual antiplatelet therapy (DAPT): <mark>Aspirin</mark> irreversibly blocks <mark>COX-1 / Thromboxane A2</mark>; <mark>Clopidogrel / Ticagrelor / Prasugrel</mark> block <mark>P2Y12 ADP receptors</mark>; <mark>Eptifibatide / Abciximab</mark> inhibit <mark>GPIIb/IIIa fibrinogen cross-linking</mark> — hold before elective surgery & monitor for <mark>bleeding/tarry stools</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 239398,
+      "sizeKB": 233.8,
+      "dimensions": {
+        "width": 1400,
+        "height": 985
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:45.394Z"
+    },
+    {
+      "id": "pharmacology-subcutaneous-insulin-injection-rotation-sites",
+      "key": "local:pharmacology/subcutaneous-insulin-injection-rotation-sites.webp",
+      "sourceType": "local-image",
+      "folder": "pharmacology",
+      "file": "pharmacology/subcutaneous-insulin-injection-rotation-sites.webp",
+      "url": "/clinical-lab/pharmacology/subcutaneous-insulin-injection-rotation-sites.webp",
+      "title": "Subcutaneous Insulin Injection Sites & Lipodystrophy Rotation Map",
+      "subject": "Endocrine Pharmacology & Safe Insulin Administration",
+      "clinicalFinding": "Anterior and posterior body map highlighting subcutaneous insulin zones: abdomen (fastest absorption, 2 inches away from umbilicus), posterior upper arms, anterior/lateral thighs, and upper buttocks/flanks.",
+      "altText": "Anterior and posterior body diagram highlighting shaded subcutaneous insulin injection zones",
+      "rationaleVisualCue": "Teach <mark>site rotation within ONE anatomical region</mark> (e.g., rotating within the abdomen before moving to thigh) to maintain <mark>consistent absorption rates</mark> and prevent <mark>lipohypertrophy</mark>; remember <mark>Abdomen absorbs fastest, followed by Arms → Thighs → Buttocks</mark>.",
+      "category": "clinical-image",
+      "format": "WEBP",
+      "sizeBytes": 143820,
+      "sizeKB": 140.4,
+      "dimensions": {
+        "width": 1080,
+        "height": 1170
+      },
+      "optimizeStatus": "optimal",
+      "sourceName": "OpenStax / Medicine LibreTexts",
+      "licenseType": "cc-by",
+      "sourceAttribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "attribution": "Rice University & OpenStax, Pharmacology for Nurses (CC BY 4.0) via Medicine LibreTexts",
+      "legalFlagged": false,
+      "criteriaPassed": {
+        "relevance": false,
+        "significance": false,
+        "accuracy": false,
+        "specificity": false,
+        "examInclusion": false
+      },
+      "auditStatus": "pending",
+      "reviewLabel": "Pending 5/5 Admin Review",
+      "assignedUnitIds": [],
+      "assignedSets": [
+        "A"
+      ],
+      "hotspot": null,
+      "recommendation": "Compact raster asset (<=250 KB); loads quickly on mobile networks.",
+      "updatedAt": "2026-12-19T09:09:44.188Z"
     },
     {
       "id": "pharmacology-syringe-needle-sterile-zones-labeled",
